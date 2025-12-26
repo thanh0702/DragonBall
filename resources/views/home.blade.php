@@ -38,9 +38,9 @@
         /* Product Card Button Styles */
         .product-detail-btn {
             background-color: transparent;
-            border: 1px solid #000;
+            border: 0.5px solid #000;
             color: #000;
-            padding: 10px 24px;
+            padding: 6px 16px;
             border-radius: 4px;
             text-decoration: none;
             display: block;
