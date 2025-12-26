@@ -40,7 +40,7 @@
             background-color: transparent;
             border: 0.5px solid #000;
             color: #000;
-            padding: 6px 16px;
+            padding: 6px 12px;
             border-radius: 4px;
             text-decoration: none;
             display: block;
@@ -219,7 +219,7 @@
             <div class="col">
                 <div class="card h-100 position-relative product-card">
                     <div class="card-header d-flex justify-content-between align-items-center p-2">
-                        <span class="badge bg-primary">{{ $product->category->name }}</span>
+                        <span class="badge bg-dark">{{ $product->category->name }}</span>
                         @if(Auth::check())
                         <button class="btn p-0 wishlist-btn" data-product-id="{{ $product->id }}" style="background: none; border: none; z-index: 10;">
                             <i class="bi bi-heart{{ in_array($product->id, $wishlists) ? '-fill text-danger' : '' }}" style="font-size: 1.5rem;"></i>
