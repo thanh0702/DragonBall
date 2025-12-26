@@ -197,31 +197,37 @@
             @foreach ($category->products->take(8) as $product)
             <div class="col">
                 <div class="card h-100 position-relative product-card">
-                    @if(Auth::check())
-                    <button class="btn position-absolute top-0 end-0 m-2 p-0 wishlist-btn" data-product-id="{{ $product->id }}" style="background: none; border: none; z-index: 10;">
-                        <i class="bi bi-heart{{ in_array($product->id, $wishlists) ? '-fill text-danger' : '' }}" style="font-size: 1.5rem;"></i>
-                    </button>
-                    @endif
-                    <a href="{{ route('product.show', $product->slug) }}" class="text-decoration-none">
-                        <div class="product-image-container">
-                            @if ($product->images && is_array($product->images) && count($product->images) > 1)
-                            <img src="{{ $product->images[0] }}" class="card-img-top product-image first" alt="{{ $product->name }}" />
-                            <img src="{{ $product->images[1] }}" class="card-img-top product-image second" alt="{{ $product->name }}" />
-                            @elseif ($product->images && is_array($product->images) && count($product->images) > 0)
-                            <img src="{{ $product->images[0] }}" class="card-img-top product-image first" alt="{{ $product->name }}" />
-                            @elseif ($product->image_url)
-                            <img src="{{ $product->image_url }}" class="card-img-top product-image first" alt="{{ $product->name }}" />
-                            @else
-                            <div class="card-img-top bg-light d-flex align-items-center justify-content-center" style="height: 200px;">
-                                No Image
-                            </div>
-                            @endif
+                    <div class="card-header d-flex justify-content-between align-items-center p-2">
+                        <span class="badge bg-primary">{{ $product->category->name }}</span>
+                        @if(Auth::check())
+                        <button class="btn p-0 wishlist-btn" data-product-id="{{ $product->id }}" style="background: none; border: none; z-index: 10;">
+                            <i class="bi bi-heart{{ in_array($product->id, $wishlists) ? '-fill text-danger' : '' }}" style="font-size: 1.5rem;"></i>
+                        </button>
+                        @endif
+                    </div>
+                    <div class="product-image-container">
+                        @if ($product->images && is_array($product->images) && count($product->images) > 1)
+                        <img src="{{ $product->images[0] }}" class="card-img-top product-image first" alt="{{ $product->name }}" />
+                        <img src="{{ $product->images[1] }}" class="card-img-top product-image second" alt="{{ $product->name }}" />
+                        @elseif ($product->images && is_array($product->images) && count($product->images) > 0)
+                        <img src="{{ $product->images[0] }}" class="card-img-top product-image first" alt="{{ $product->name }}" />
+                        @elseif ($product->image_url)
+                        <img src="{{ $product->image_url }}" class="card-img-top product-image first" alt="{{ $product->name }}" />
+                        @else
+                        <div class="card-img-top bg-light d-flex align-items-center justify-content-center" style="height: 200px;">
+                            No Image
                         </div>
-                        <div class="card-body text-center">
-                            <h5 class="card-title text-dark">{{ $product->name }}</h5>
-                            <p class="card-text text-danger fw-bold">{{ number_format($product->price, 0, ',', '.') }} VND</p>
+                        @endif
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title text-dark">{{ $product->name }}</h5>
+                        <p class="card-text text-muted">Size: {{ $product->size }}</p>
+                        <p class="card-text text-danger fw-bold">{{ number_format($product->price, 0, ',', '.') }} VND</p>
+                        <div class="d-flex justify-content-between">
+                            <a href="{{ route('product.show', $product->slug) }}" class="btn btn-outline-primary btn-sm">Chi tiết</a>
+                            <button class="btn btn-success btn-sm add-to-cart-btn" data-product-id="{{ $product->id }}">Mua ngay</button>
                         </div>
-                    </a>
+                    </div>
                 </div>
             </div>
             @endforeach
@@ -302,6 +308,31 @@
                                 icon.className = 'bi bi-heart';
                                 updateWishlistBadge(-1);
                             }
+                        }
+                    })
+                    .catch(error => console.error('Error:', error));
+                });
+            });
+
+            document.querySelectorAll('.add-to-cart-btn').forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const productId = this.getAttribute('data-product-id');
+                    fetch('/cart/add', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
+                        },
+                        body: JSON.stringify({ product_id: productId, quantity: 1 })
+                    })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.success) {
+                            alert('Sản phẩm đã được thêm vào giỏ hàng!');
+                            // Optionally update cart count badge if exists
+                        } else {
+                            alert('Có lỗi xảy ra khi thêm sản phẩm vào giỏ hàng.');
                         }
                     })
                     .catch(error => console.error('Error:', error));

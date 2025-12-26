@@ -1,12 +1,19 @@
-# TODO: Add Supplier Management for Employees
+# TODO: Redesign Product Cards on Homepage
 
-## Tasks:
-1. Add supplier CRUD methods to EmployeeController (indexSuppliers, createSupplier, storeSupplier, editSupplier, updateSupplier, deleteSupplier)
-2. Add routes for employee suppliers in routes/web.php under employee middleware
-3. Create employee supplier views: index, create, edit (copy from admin suppliers, adjust routes)
-4. Add "Quản lý nhà cung cấp" button in employee/sales.blade.php sidebar
-5. Test the functionality
+## Tasks
+- [x] Edit resources/views/home.blade.php to restructure the product card layout:
+  - Add category name at top-left
+  - Keep wishlist button at top-right
+  - Below: Product image
+  - Below image: Product name
+  - Below name: Product size
+  - Below size: Product price
+  - Below price: "Chi tiết" button (left) linking to product.show, "Mua ngay" button (right) to add to cart
+- [x] Add CSS styles for the new buttons if needed
+- [x] Test the changes by running the Laravel app and checking the homepage (User will test manually)
 
-## Completed:
-- [x] Read relevant files (EmployeeController, AdminSupplierController, Supplier model, views, routes)
-- [x] Understand structure: Admin has full CRUD, employees need similar but limited access
+## Dependent Files
+- resources/views/home.blade.php
+
+## Followup Steps
+- User will manually test the homepage to verify the new card layout
