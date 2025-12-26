@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>Shop - Shop Thời Trang</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" />
@@ -32,6 +33,27 @@
         }
         .product-card:hover .product-image.second {
             opacity: 1;
+        }
+
+        /* Product Card Button Styles */
+        .product-detail-btn {
+            background-color: transparent;
+            border: 0.5px solid #000;
+            color: #000;
+            padding: 6px 12px;
+            border-radius: 4px;
+            text-decoration: none;
+            display: block;
+            text-align: center;
+            width: 100%;
+            transition: all 0.3s ease;
+        }
+        .product-detail-btn:hover {
+            background-color: #000;
+            color: white;
+            text-decoration: none;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
         }
     </style>
 </head>
@@ -102,27 +124,37 @@
                 <div class="row row-cols-1 row-cols-md-3 g-4">
                     @foreach ($products as $product)
                     <div class="col">
-                        <div class="card h-100 product-card">
-                            <a href="{{ route('product.show', $product->slug) }}" class="text-decoration-none">
-                                <div class="product-image-container">
-                                    @if ($product->images && is_array($product->images) && count($product->images) > 1)
-                                    <img src="{{ $product->images[0] }}" class="card-img-top product-image first" alt="{{ $product->name }}" />
-                                    <img src="{{ $product->images[1] }}" class="card-img-top product-image second" alt="{{ $product->name }}" />
-                                    @elseif ($product->images && is_array($product->images) && count($product->images) > 0)
-                                    <img src="{{ $product->images[0] }}" class="card-img-top product-image first" alt="{{ $product->name }}" />
-                                    @elseif ($product->image_url)
-                                    <img src="{{ $product->image_url }}" class="card-img-top product-image first" alt="{{ $product->name }}" />
-                                    @else
-                                    <div class="card-img-top bg-light d-flex align-items-center justify-content-center" style="height: 200px;">
-                                        No Image
-                                    </div>
-                                    @endif
+                        <div class="card h-100 position-relative product-card">
+                            <div class="card-header d-flex justify-content-between align-items-center p-2">
+                                <span class="badge bg-dark">{{ $product->category->name }}</span>
+                                @if(Auth::check())
+                                <button class="btn p-0 wishlist-btn" data-product-id="{{ $product->id }}" style="background: none; border: none; z-index: 10;">
+                                    <i class="bi bi-heart{{ in_array($product->id, $wishlists ?? []) ? '-fill text-danger' : '' }}" style="font-size: 1.5rem;"></i>
+                                </button>
+                                @endif
+                            </div>
+                            <div class="product-image-container">
+                                @if ($product->images && is_array($product->images) && count($product->images) > 1)
+                                <img src="{{ $product->images[0] }}" class="card-img-top product-image first" alt="{{ $product->name }}" />
+                                <img src="{{ $product->images[1] }}" class="card-img-top product-image second" alt="{{ $product->name }}" />
+                                @elseif ($product->images && is_array($product->images) && count($product->images) > 0)
+                                <img src="{{ $product->images[0] }}" class="card-img-top product-image first" alt="{{ $product->name }}" />
+                                @elseif ($product->image_url)
+                                <img src="{{ $product->image_url }}" class="card-img-top product-image first" alt="{{ $product->name }}" />
+                                @else
+                                <div class="card-img-top bg-light d-flex align-items-center justify-content-center" style="height: 200px;">
+                                    No Image
                                 </div>
-                                <div class="card-body">
-                                    <h5 class="card-title text-dark">{{ $product->name }}</h5>
-                                    <p class="card-text text-danger fw-bold">{{ number_format($product->price, 0, ',', '.') }} VND</p>
+                                @endif
+                            </div>
+                            <div class="card-body">
+                                <h5 class="card-title text-dark">{{ $product->name }}</h5>
+                                <p class="card-text text-muted">Size: {{ $product->size }}</p>
+                                <p class="card-text text-danger fw-bold">{{ number_format($product->price, 0, ',', '.') }} VND</p>
+                                <div class="text-center">
+                                    <a href="{{ route('product.show', $product->slug) }}" class="product-detail-btn">Chi tiết</a>
                                 </div>
-                            </a>
+                            </div>
                         </div>
                     </div>
                     @endforeach
@@ -132,6 +164,36 @@
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelectorAll('.wishlist-btn').forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const productId = this.getAttribute('data-product-id');
+                    const icon = this.querySelector('i');
+                    fetch('/wishlist/toggle', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
+                        },
+                        body: JSON.stringify({ product_id: productId })
+                    })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.success) {
+                            if (data.added) {
+                                icon.className = 'bi bi-heart-fill text-danger';
+                            } else {
+                                icon.className = 'bi bi-heart';
+                            }
+                        }
+                    })
+                    .catch(error => console.error('Error:', error));
+                });
+            });
+        });
+    </script>
      @include('partials.footer')
 </body>
 </html>
