@@ -35,6 +35,27 @@
             opacity: 1;
         }
 
+        /* Product Card Button Styles */
+        .product-detail-btn {
+            background-color: transparent;
+            border: 1px solid #000;
+            color: #000;
+            padding: 10px 24px;
+            border-radius: 4px;
+            text-decoration: none;
+            display: block;
+            text-align: center;
+            width: 100%;
+            transition: all 0.3s ease;
+        }
+        .product-detail-btn:hover {
+            background-color: #000;
+            color: white;
+            text-decoration: none;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+        }
+
         /* Chatbot Styles */
         .chatbot-icon {
             position: fixed;
@@ -223,9 +244,8 @@
                         <h5 class="card-title text-dark">{{ $product->name }}</h5>
                         <p class="card-text text-muted">Size: {{ $product->size }}</p>
                         <p class="card-text text-danger fw-bold">{{ number_format($product->price, 0, ',', '.') }} VND</p>
-                        <div class="d-flex justify-content-between">
-                            <a href="{{ route('product.show', $product->slug) }}" class="btn btn-outline-primary btn-sm">Chi tiết</a>
-                            <button class="btn btn-success btn-sm add-to-cart-btn" data-product-id="{{ $product->id }}">Mua ngay</button>
+                        <div class="text-center">
+                            <a href="{{ route('product.show', $product->slug) }}" class="product-detail-btn">Chi tiết</a>
                         </div>
                     </div>
                 </div>
@@ -314,30 +334,7 @@
                 });
             });
 
-            document.querySelectorAll('.add-to-cart-btn').forEach(btn => {
-                btn.addEventListener('click', function(e) {
-                    e.preventDefault();
-                    const productId = this.getAttribute('data-product-id');
-                    fetch('/cart/add', {
-                        method: 'POST',
-                        headers: {
-                            'Content-Type': 'application/json',
-                            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
-                        },
-                        body: JSON.stringify({ product_id: productId, quantity: 1 })
-                    })
-                    .then(response => response.json())
-                    .then(data => {
-                        if (data.success) {
-                            alert('Sản phẩm đã được thêm vào giỏ hàng!');
-                            // Optionally update cart count badge if exists
-                        } else {
-                            alert('Có lỗi xảy ra khi thêm sản phẩm vào giỏ hàng.');
-                        }
-                    })
-                    .catch(error => console.error('Error:', error));
-                });
-            });
+
         });
     </script>
     @endif
