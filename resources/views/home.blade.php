@@ -214,7 +214,7 @@
     @foreach ($categories as $category)
     <div class="container my-5">
         <h2 class="text-center mb-4"><a href="{{ route('category.show', $category->slug) }}" class="text-decoration-none fw-bold text-dark">{{ $category->name }}</a></h2>
-        <div class="row row-cols-1 row-cols-md-4 g-4">
+        <div class="row row-cols-1 row-cols-md-5 g-4">
             @foreach ($category->products->take(8) as $product)
             <div class="col">
                 <div class="card h-100 position-relative product-card">
