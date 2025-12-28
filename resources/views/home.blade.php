@@ -156,6 +156,32 @@
         .chatbot-input button:hover {
             background-color: #7a1a1a;
         }
+
+        /* Zalo Icon Styles */
+        .zalo-icon {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            width: 60px;
+            height: 60px;
+            background-color: #0084FF;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+            z-index: 1000;
+            transition: transform 0.3s ease;
+        }
+        .zalo-icon:hover {
+            transform: scale(1.1);
+        }
+        .zalo-icon a {
+            color: white;
+            text-decoration: none;
+            font-size: 24px;
+        }
     </style>
 </head>
 <body>
