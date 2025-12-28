@@ -373,7 +373,7 @@
     <!-- Zalo Icon -->
     <div class="zalo-icon">
         <a href="https://zalo.me/0912499715" target="_blank">
-            <i class="bi bi-chat-dots"></i>
+            <img src="https://upload.wikimedia.org/wikipedia/commons/9/91/Icon_of_Zalo.svg" alt="Zalo" style="width: 30px; height: 30px;">
         </a>
     </div>
 
