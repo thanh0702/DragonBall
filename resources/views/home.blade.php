@@ -370,6 +370,13 @@
     </script>
     @endif
 
+    <!-- Zalo Icon -->
+    <div class="zalo-icon">
+        <a href="https://zalo.me/0912499715" target="_blank">
+            <i class="bi bi-chat-dots"></i>
+        </a>
+    </div>
+
     <!-- Chatbot HTML -->
     <div class="chatbot-icon" id="chatbotIcon">
         <i class="bi bi-chat-dots"></i>
