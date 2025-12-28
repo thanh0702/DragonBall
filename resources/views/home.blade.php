@@ -19,6 +19,10 @@
         .product-card .card-title {
             font-size: 16px;
             font-weight: bold;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
         }
         .product-card {
             transition: transform 0.3s ease, box-shadow 0.3s ease;
