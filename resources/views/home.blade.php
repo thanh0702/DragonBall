@@ -426,7 +426,7 @@
                 "giờ làm việc": "Cửa hàng hoạt động từ 8h00 đến 21h00 mỗi ngày.",
                 "tư vấn": "Bạn muốn mình tư vấn sản phẩm nào ạ? 👗👕👞",
                 "giá": "Giá sản phẩm sẽ hiển thị ở phần chi tiết, bạn nói tên sản phẩm nhé!",
-                "MLB - Áo sweatshirt unisex cổ tròn tay dài University Logo": "Thương hiệu: MLB Xuất xứ thương hiệu: Hàn Quốc Giới tính: Unisex Kiểu dáng: Áo sweatshirt Màu sắc: Black, Cream Chất liệu: 59% Polyester, 39% Cotton, 2% Elastane Hoạ tiết: Trơn một màu Phom áo: Rộng rãi, thoải mái Thích hợp mặc trong các dịp: Đi chơi, đi làm,.... Xu hướng theo mùa: Sử dụng được tất cả các mùa trong năm",
+                "Áo sweatshirt unisex cổ tròn tay dài University Logo": "Thương hiệu: MLB Xuất xứ thương hiệu: Hàn Quốc Giới tính: Unisex Kiểu dáng: Áo sweatshirt Màu sắc: Black, Cream Chất liệu: 59% Polyester, 39% Cotton, 2% Elastane Hoạ tiết: Trơn một màu Phom áo: Rộng rãi, thoải mái Thích hợp mặc trong các dịp: Đi chơi, đi làm,.... Xu hướng theo mùa: Sử dụng được tất cả các mùa trong năm",
                 "tạm biệt": "Cảm ơn bạn đã trò chuyện! Hẹn gặp lại ❤️"
             };
 
