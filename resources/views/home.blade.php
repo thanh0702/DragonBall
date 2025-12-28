@@ -426,7 +426,7 @@
                 "giờ làm việc": "Cửa hàng hoạt động từ 8h00 đến 21h00 mỗi ngày.",
                 "tư vấn": "Bạn muốn mình tư vấn sản phẩm nào ạ? 👗👕👞",
                 "giá": "Giá sản phẩm sẽ hiển thị ở phần chi tiết, bạn nói tên sản phẩm nhé!",
-                "Áo sweatshirt unisex cổ tròn tay dài University Logo": "Áo sweatshirt Màu sắc: Black,",
+                "Áo": "Áo sweatshirt Màu sắc: Black,",
                 "tạm biệt": "Cảm ơn bạn đã trò chuyện! Hẹn gặp lại ❤️"
             };
 
