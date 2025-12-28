@@ -222,22 +222,22 @@
     
     <div class="container py-4" style="background-color: #4a0b0b; color: white; min-height: 200px; margin: 20px auto 0 auto; max-width: 1140px;">
         <div class="row text-center align-items-center">
-            <div class="col-12 col-md-3 mb-3">
+            <div class="col-6 col-md-3 mb-3">
                 <i class="bi bi-truck" style="font-size: 2rem;"></i>
                 <h5 class="fw-bold mt-2">GIAO HÀNG TOÀN QUỐC</h5>
                 <p class="mb-0">Miễn phí vận chuyển với các đơn hàng trị giá trên 1.000.000Đ</p>
             </div>
-            <div class="col-12 col-md-3 mb-3">
+            <div class="col-6 col-md-3 mb-3">
                 <i class="bi bi-telephone" style="font-size: 2rem;"></i>
                 <h5 class="fw-bold mt-2">HỖ TRỢ ONLINE</h5>
                 <p class="mb-0">Đội ngũ hỗ trợ hoạt động tất cả các ngày trong tuần, từ 9am->9pm</p>
             </div>
-            <div class="col-12 col-md-3 mb-3">
+            <div class="col-6 col-md-3 mb-3">
                 <i class="bi bi-arrow-repeat" style="font-size: 2rem;"></i>
                 <h5 class="fw-bold mt-2">ĐỔI HÀNG DỄ DÀNG</h5>
                 <p class="mb-0">Đổi hàng online đơn giản, trực tiếp</p>
             </div>
-            <div class="col-12 col-md-3 mb-3">
+            <div class="col-6 col-md-3 mb-3">
                 <i class="bi bi-gift" style="font-size: 2rem;"></i>
                 <h5 class="fw-bold mt-2">QUÀ TẶNG HẤP DẪN</h5>
                 <p class="mb-0">Chương trình khuyến mãi cực lớn và hấp dẫn hàng tháng</p>
