@@ -217,7 +217,7 @@
         <div class="row row-cols-1 row-cols-md-5 g-4">
             @foreach ($category->products->take(8) as $product)
             <div class="col">
-                <div class="card h-100 position-relative product-card">
+                <div class="card position-relative product-card" style="max-height: 350px;">
                     <div class="card-header d-flex justify-content-between align-items-center p-2">
                         <span class="badge bg-dark">{{ $product->category->name }}</span>
                         @if(Auth::check())
