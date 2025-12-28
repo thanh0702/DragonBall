@@ -7,7 +7,12 @@
     <title>Trang chủ - Shop Thời Trang</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;700&display=swap" rel="stylesheet">
     <style>
+        body {
+            font-family: 'Mulish', sans-serif;
+            font-size: 16px;
+        }
         .product-card {
             transition: transform 0.3s ease, box-shadow 0.3s ease;
         }
@@ -158,7 +163,7 @@
 
     @if($banners->count() > 0)
     <div id="bannerCarousel" class="carousel slide" data-bs-ride="carousel">
-        <div class="carousel-inner">
+        <div class="carousel-inner" style="min-height: 250px;">
             @foreach ($banners as $index => $banner)
                 <div class="carousel-item @if($index == 0) active @endif">
                     @if($banner->link)
@@ -182,24 +187,24 @@
     </div>
     
     
-    <div class="container py-4" style="background-color: #4a0b0b; color: white; height: 200px; margin: 50px auto 0 auto; max-width: 1140px;">
-        <div class="row text-center h-100 align-items-center">
-            <div class="col-md-3 mb-3">
+    <div class="container py-4" style="background-color: #4a0b0b; color: white; min-height: 200px; margin: 20px auto 0 auto; max-width: 1140px;">
+        <div class="row text-center align-items-center">
+            <div class="col-12 col-md-3 mb-3">
                 <i class="bi bi-truck" style="font-size: 2rem;"></i>
                 <h5 class="fw-bold mt-2">GIAO HÀNG TOÀN QUỐC</h5>
                 <p class="mb-0">Miễn phí vận chuyển với các đơn hàng trị giá trên 1.000.000Đ</p>
             </div>
-            <div class="col-md-3 mb-3">
+            <div class="col-12 col-md-3 mb-3">
                 <i class="bi bi-telephone" style="font-size: 2rem;"></i>
                 <h5 class="fw-bold mt-2">HỖ TRỢ ONLINE</h5>
                 <p class="mb-0">Đội ngũ hỗ trợ hoạt động tất cả các ngày trong tuần, từ 9am->9pm</p>
             </div>
-            <div class="col-md-3 mb-3">
+            <div class="col-12 col-md-3 mb-3">
                 <i class="bi bi-arrow-repeat" style="font-size: 2rem;"></i>
                 <h5 class="fw-bold mt-2">ĐỔI HÀNG DỄ DÀNG</h5>
                 <p class="mb-0">Đổi hàng online đơn giản, trực tiếp</p>
             </div>
-            <div class="col-md-3 mb-3">
+            <div class="col-12 col-md-3 mb-3">
                 <i class="bi bi-gift" style="font-size: 2rem;"></i>
                 <h5 class="fw-bold mt-2">QUÀ TẶNG HẤP DẪN</h5>
                 <p class="mb-0">Chương trình khuyến mãi cực lớn và hấp dẫn hàng tháng</p>
@@ -217,7 +222,7 @@
         <div class="row row-cols-1 row-cols-md-5 g-4">
             @foreach ($category->products->take(8) as $product)
             <div class="col">
-                <div class="card position-relative product-card" style="max-height: 500px;">
+                <div class="card h-100 position-relative product-card">
                     <div class="card-header d-flex justify-content-between align-items-center p-2">
                         <span class="badge bg-dark">{{ $product->category->name }}</span>
                         @if(Auth::check())
