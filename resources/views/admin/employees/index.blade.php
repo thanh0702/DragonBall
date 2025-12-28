@@ -30,7 +30,15 @@
                 <td>{{ $employee->email }}</td>
                 <td>{{ $employee->mobile }}</td>
                 <td>
-                    <!-- Add actions if needed like edit, delete -->
+                    <form action="{{ route('admin.employees.destroy', $employee) }}"
+                          method="POST" class="d-inline"
+                          onsubmit="return confirm('Are you sure you want to delete this employee?')">
+                        @csrf
+                        @method('DELETE')
+                        <button type="submit" class="btn btn-sm btn-outline-danger">
+                            <i class="bi bi-trash"></i> Delete
+                        </button>
+                    </form>
                 </td>
             </tr>
         @empty

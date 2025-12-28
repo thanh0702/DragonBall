@@ -47,5 +47,16 @@ class AdminEmployeeController extends Controller
         return view('admin.employees.index', compact('employees'));
     }
 
-    // Optional: add destroy method for deleting employees, similar to AdminUserController
+    // Delete an employee user
+    public function destroy(User $employee)
+    {
+        if ($employee->id === auth()->id()) {
+            return redirect()->route('admin.employees.index')->withErrors('You cannot delete your own account.');
+        }
+        if ($employee->is_employee) {
+            $employee->delete();
+            return redirect()->route('admin.employees.index')->with('success', 'Employee user deleted successfully.');
+        }
+        return redirect()->route('admin.employees.index')->withErrors('User is not an employee.');
+    }
 }

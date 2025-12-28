@@ -99,6 +99,7 @@ Route::middleware(['auth', 'admin'])->group(function () {
     Route::get('/admin/employees', [App\Http\Controllers\AdminEmployeeController::class, 'index'])->name('admin.employees.index');
     Route::get('/admin/employees/create', [App\Http\Controllers\AdminEmployeeController::class, 'create'])->name('admin.employees.create');
     Route::post('/admin/employees', [App\Http\Controllers\AdminEmployeeController::class, 'store'])->name('admin.employees.store');
+    Route::delete('/admin/employees/{employee}', [App\Http\Controllers\AdminEmployeeController::class, 'destroy'])->name('admin.employees.destroy');
 
     // Category management
     Route::get('/admin/categories', [App\Http\Controllers\AdminController::class, 'indexCategories'])->name('admin.categories.index');
