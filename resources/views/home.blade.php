@@ -16,6 +16,9 @@
         .product-card .card-body {
             font-size: 16px;
         }
+        .product-card .card-title {
+            font-size: 16px;
+        }
         .product-card {
             transition: transform 0.3s ease, box-shadow 0.3s ease;
         }
