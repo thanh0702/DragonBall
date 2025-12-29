@@ -151,21 +151,7 @@
                 </ul>
             </li>
 
-            <!-- QR Code -->
-            <li class="{{ request()->routeIs('admin.qr_codes.*') ? 'active' : '' }}">
-                <a href="#" onclick="event.preventDefault(); toggleSubmenu('qr-code-submenu', this)">
-                    <span><i class="bi bi-qr-code"></i> QR Code</span>
-                    <i class="bi bi-chevron-down arrow"></i>
-                </a>
-                <ul id="qr-code-submenu" class="submenu d-none">
-                    <li class="{{ request()->routeIs('admin.qr_codes.index') ? 'active' : '' }}">
-                        <a href="{{ route('admin.qr_codes.index') }}">QR Codes</a>
-                    </li>
-                    <li class="{{ request()->routeIs('admin.qr_codes.create') ? 'active' : '' }}">
-                        <a href="{{ route('admin.qr_codes.create') }}">New QR Code</a>
-                    </li>
-                </ul>
-            </li>
+           
 
             <!-- Orders -->
             <li class="{{ request()->routeIs('admin.orders.*') ? 'active' : '' }}">
