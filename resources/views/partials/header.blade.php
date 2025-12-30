@@ -119,7 +119,7 @@
 <style>
 #scrollToTopBtn {
     position: fixed;
-    top: 80%;
+    top: 60%;
     right: 25px;
     z-index: 1100;
     background-color: #b22222; /* màu đỏ */
