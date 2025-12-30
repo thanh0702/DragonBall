@@ -24,9 +24,11 @@ class ChatController extends Controller
             $userName = $user ? $user->name : 'Khách';
 
             // Get products for context
-            $products = Product::limit(10)->get(['name', 'price', 'description']);
+            $products = Product::with('category')->limit(10)->get(['category_id', 'name', 'price', 'description', 'stock_quantity', 'size']);
             $productContext = $products->map(function($product) {
-                return "- {$product->name}: {$product->price} VND - {$product->description}";
+                $sizeInfo = $product->size ? " - Kích thước: {$product->size}" : "";
+                $categoryInfo = $product->category ? " (Danh mục: {$product->category->name})" : "";
+                return "- {$product->name}{$categoryInfo}: {$product->price} VND - Số lượng còn: {$product->stock_quantity}{$sizeInfo} - {$product->description}";
             })->join("\n");
 
             // Create pre-prompt
