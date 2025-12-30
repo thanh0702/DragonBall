@@ -1,9 +1,19 @@
-# TODO: Add Delete Action for Employees in Admin Panel
+# TODO: Replace Rule-Based Chatbot with AI Gemini Chatbot
 
 ## Completed Tasks
-- [x] Add `destroy` method to `AdminEmployeeController.php` to handle employee deletion with validation.
-- [x] Add delete route in `routes/web.php` for employees.
-- [x] Update `resources/views/admin/employees/index.blade.php` to include delete button in Actions column.
+- [x] Analyze current chatbot implementation
+- [x] Create implementation plan
+- [x] Get user approval for plan
 
-## Summary
-The delete action for employees has been successfully added to the admin panel. Admins can now delete employee users from the employee management page, with confirmation prompts and proper error handling (e.g., cannot delete own account).
+## Pending Tasks
+- [ ] Add Gemini API key to config/services.php
+- [ ] Create ChatController for AI responses
+- [ ] Create chat_ai.blade.php view
+- [ ] Create public/css/chat.css file
+- [ ] Create public/js/chat.js file
+- [ ] Update routes/web.php for new chat endpoints
+- [ ] Modify HomeController to use AI instead of rules
+- [ ] Update resources/views/home.blade.php to use new chat system
+- [ ] Test AI integration
+- [ ] Add error handling for API calls
+- [ ] Update admin chat management if needed

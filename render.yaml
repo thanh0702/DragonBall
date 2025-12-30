@@ -16,6 +16,8 @@ services:
         && composer install --no-dev --optimize-autoloader
     startCommand: "vendor/bin/heroku-php-apache2 public/"
     envVars:
+      - key: GEMINI_API_KEY
+        value: AIzaSyDh6FobNSa9WDem9HIWgsIUrVCKn8_Nrm0
       - key: APP_ENV
         value: production
       - key: APP_DEBUG
