@@ -17,6 +17,7 @@ class Order extends Model
     const STATUS_COMPLETED = 'completed';
     const STATUS_CANCELLED = 'cancelled';
     const STATUS_REFUNDED = 'refunded';
+    const STATUS_PAID = 'paid';
 
     protected $fillable = [
         'user_id',
@@ -31,6 +32,7 @@ class Order extends Model
         return [
             self::STATUS_PENDING => 'Pending',
             self::STATUS_ACTIVE => 'Active',
+            self::STATUS_PAID => 'Paid',
             self::STATUS_SHIPPING => 'Shipping',
             self::STATUS_COMPLETED => 'Completed',
             self::STATUS_CANCELLED => 'Cancelled',

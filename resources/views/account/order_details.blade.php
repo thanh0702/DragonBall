@@ -101,6 +101,7 @@
                         <p><strong>Status:</strong>
                             <span class="badge status-badge
                                 @if($order->status == 'pending') bg-warning text-dark
+                                @elseif($order->status == 'paid') bg-success
                                 @elseif($order->status == 'completed') bg-success
                                 @elseif($order->status == 'cancelled') bg-danger
                                 @else bg-secondary
@@ -111,7 +112,7 @@
                         <p><strong>Payment Method:</strong> {{ ucfirst($order->payment_method) }}</p>
                         <p><strong>Total Amount:</strong> ${{ number_format($order->total_amount, 2) }}</p>
 
-                        @if($order->payment_method === 'transfer')
+                        @if($order->payment_method === 'transfer' && $order->status === 'pending')
                         <div class="my-4 text-center">
                             <h5>Thông tin chuyển khoản</h5>
                             @php
@@ -124,15 +125,6 @@
                             <img src="{{ $qrUrl }}" alt="VietQR" style="max-width: 200px;">
                             <p><strong>Nội dung chuyển khoản:</strong> {{ $qrContent }} - Số tiền: {{ number_format($order->total_amount, 0, ',', '.') }} VND</p>
                         </div>
-
-                        <form action="{{ route('account.order.saveReceipt', $order) }}" method="POST" enctype="multipart/form-data" class="mb-3">
-                            @csrf
-                            <div class="mb-3">
-                                <label for="receipt_image" class="form-label">Tải lên biên lai thanh toán</label>
-                                <input type="file" class="form-control" id="receipt_image" name="receipt_image" accept="image/*" required>
-                            </div>
-                            <button type="submit" class="btn btn-primary">Gửi biên lai</button>
-                        </form>
                         @endif
                     </div>
                     <div class="col-md-6">
@@ -172,6 +164,15 @@
                     <i class="bi bi-arrow-left"></i> Back to Orders
                 </a>
                 @if($order->status == 'pending')
+                    @if($order->payment_method === 'transfer')
+                        <form method="POST" action="{{ route('account.order.markAsPaid', $order) }}" class="d-inline me-2">
+                            @csrf
+                            @method('PUT')
+                            <button type="submit" class="btn btn-success" onclick="return confirm('Are you sure you want to mark this order as paid?')">
+                                <i class="bi bi-check-circle"></i> Đã thanh toán
+                            </button>
+                        </form>
+                    @endif
                     <form method="POST" action="{{ route('account.order.cancel', $order) }}" class="d-inline">
                         @csrf
                         @method('DELETE')

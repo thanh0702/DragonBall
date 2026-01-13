@@ -12,12 +12,9 @@ use App\Models\Wishlist;
 use App\Models\Order;
 use App\Models\OrderItem;
 use App\Models\QrCode;
-use App\Models\ReceiptQr;
 use App\Models\ChatMessage;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
-use Cloudinary\Api\Upload\UploadApi;
-use Cloudinary\Configuration\Configuration;
 
 class HomeController extends Controller
 {
@@ -177,6 +174,24 @@ class HomeController extends Controller
         $order->save();
 
         return redirect()->route('account.order.details', $order)->with('success', 'Order has been cancelled.');
+    }
+
+    public function markAsPaid(Order $order)
+    {
+        // Ensure the order belongs to the authenticated user
+        if ($order->user_id !== auth()->id()) {
+            abort(403);
+        }
+
+        // Only allow marking as paid if order is pending and payment method is transfer
+        if ($order->status !== 'pending' || $order->payment_method !== 'transfer') {
+            return redirect()->back()->with('error', 'Order cannot be marked as paid.');
+        }
+
+        $order->status = Order::STATUS_PAID;
+        $order->save();
+
+        return redirect()->route('account.order.details', $order)->with('success', 'Order has been marked as paid.');
     }
 
     public function addresses()
@@ -439,7 +454,6 @@ class HomeController extends Controller
         $request->validate([
             'address_id' => 'required|exists:addresses,id',
             'payment_method' => 'required|in:cash,transfer',
-            'receipt_image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048', // For transfer
         ]);
 
         $user = auth()->user();
@@ -473,72 +487,11 @@ class HomeController extends Controller
             ]);
         }
 
-        // Handle receipt upload for transfer
-        if ($request->payment_method === 'transfer' && $request->hasFile('receipt_image')) {
-            try {
-                Configuration::instance()->cloud->cloudName = config('services.cloudinary.cloud_name');
-                Configuration::instance()->cloud->apiKey = config('services.cloudinary.api_key');
-                Configuration::instance()->cloud->apiSecret = config('services.cloudinary.api_secret');
-
-                $uploadApi = new UploadApi();
-                $uploadResult = $uploadApi->upload($request->file('receipt_image')->getRealPath(), [
-                    'folder' => 'receipts'
-                ]);
-                $imageUrl = $uploadResult['secure_url'];
-
-                ReceiptQr::create([
-                    'user_id' => $user->id,
-                    'order_id' => $order->id,
-                    'image' => $imageUrl,
-                ]);
-            } catch (\Exception $e) {
-                \Log::error('Receipt image upload failed: ' . $e->getMessage());
-                // Continue without receipt image, order is still created
-            }
-        }
-
         // Clear cart
         $cart->items()->delete();
         $cart->delete();
 
         return redirect()->route('account.order.details', $order)->with('success', 'Đơn hàng đã được đặt thành công.');
-    }
-
-    public function saveReceipt(Request $request, Order $order)
-    {
-        // Ensure order belongs to authenticated user
-        if ($order->user_id !== auth()->id()) {
-            abort(403);
-        }
-
-        $request->validate([
-            'receipt_image' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048',
-        ]);
-
-        try {
-            \Cloudinary\Configuration\Configuration::instance()->cloud->cloudName = config('services.cloudinary.cloud_name');
-            \Cloudinary\Configuration\Configuration::instance()->cloud->apiKey = config('services.cloudinary.api_key');
-            \Cloudinary\Configuration\Configuration::instance()->cloud->apiSecret = config('services.cloudinary.api_secret');
-
-            $uploadApi = new \Cloudinary\Api\Upload\UploadApi();
-            $uploadResult = $uploadApi->upload($request->file('receipt_image')->getRealPath(), [
-                'folder' => 'receipts'
-            ]);
-            $imageUrl = $uploadResult['secure_url'];
-
-            \App\Models\ReceiptQr::updateOrCreate(
-                ['order_id' => $order->id],
-                [
-                    'user_id' => auth()->id(),
-                    'image' => $imageUrl,
-                ]
-            );
-        } catch (\Exception $e) {
-            \Log::error('Receipt image upload failed: ' . $e->getMessage());
-            return back()->with('error', 'Tải lên biên lai thất bại. Vui lòng thử lại.');
-        }
-
-        return back()->with('success', 'Biên lai đã được tải lên thành công.');
     }
 
     public function saveChatMessage(Request $request)

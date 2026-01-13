@@ -50,11 +50,11 @@ Route::middleware('auth')->group(function () {
     Route::get('/account/orders', [App\Http\Controllers\HomeController::class, 'orders'])->name('account.orders');
     Route::get('/account/orders/{order}', [App\Http\Controllers\HomeController::class, 'orderDetails'])->name('account.order.details');
     Route::delete('/account/orders/{order}', [App\Http\Controllers\HomeController::class, 'cancelOrder'])->name('account.order.cancel');
+    Route::put('/account/orders/{order}/paid', [App\Http\Controllers\HomeController::class, 'markAsPaid'])->name('account.order.markAsPaid');
     Route::get('/checkout', [App\Http\Controllers\HomeController::class, 'checkout'])->name('checkout');
     Route::post('/checkout', [App\Http\Controllers\HomeController::class, 'processPayment'])->name('payment.process');
 Route::post('/chat/ai', [App\Http\Controllers\ChatController::class, 'chat'])->name('chat.ai');
 Route::post('/chat/save', [App\Http\Controllers\HomeController::class, 'saveChatMessage'])->name('chat.save');
-    Route::post('/account/orders/{order}/receipt', [App\Http\Controllers\HomeController::class, 'saveReceipt'])->name('account.order.saveReceipt');
 
     Route::middleware([EmployeeMiddleware::class])->group(function () {
         Route::get('/employee/sales', [EmployeeController::class, 'salesPage'])->name('employee.sales');
