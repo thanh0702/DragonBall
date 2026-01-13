@@ -118,7 +118,7 @@
                                 $qrContent = 'Mã đơn hàng: ' . $order->id;
                                 $amount = intval($order->total_amount);
                                 $bankCode = 'BIDV';
-                                $accountNumber = '2601663447';
+                                $accountNumber = '9624762B70';
                                 $qrUrl = "https://qr.sepay.vn/img?acc={$accountNumber}&bank={$bankCode}&amount={$amount}&des=" . urlencode($qrContent) . "&template=print&download=0";
                             @endphp
                             <img src="{{ $qrUrl }}" alt="VietQR" style="max-width: 200px;">
