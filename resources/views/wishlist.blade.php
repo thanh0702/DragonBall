@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>Wishlist - Shop Thời Trang</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" />
@@ -68,31 +69,83 @@
             document.querySelectorAll('.wishlist-btn').forEach(btn => {
                 btn.addEventListener('click', function(e) {
                     e.preventDefault();
+                    e.stopPropagation();
+                    
                     const productId = this.getAttribute('data-product-id');
+                    const productName = this.closest('.col').querySelector('.card-title').textContent.trim();
                     const card = this.closest('.col');
+                    const btn = this;
+                    
+                    // Get CSRF token
+                    const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content');
+                    
+                    if (!csrfToken) {
+                        console.error('CSRF token not found');
+                        alert('Lỗi bảo mật. Vui lòng làm mới trang.');
+                        return;
+                    }
+                    
+                    // Add loading state
+                    const originalIcon = btn.innerHTML;
+                    btn.innerHTML = '<i class="bi bi-hourglass-split text-danger" style="font-size: 1.5rem;"></i>';
+                    btn.disabled = true;
+                    
                     fetch('/wishlist/toggle', {
                         method: 'POST',
                         headers: {
                             'Content-Type': 'application/json',
-                            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
+                            'X-CSRF-TOKEN': csrfToken,
+                            'Accept': 'application/json'
                         },
                         body: JSON.stringify({ product_id: productId })
                     })
-                    .then(response => response.json())
+                    .then(response => {
+                        if (!response.ok) {
+                            throw new Error(`HTTP error! status: ${response.status}`);
+                        }
+                        return response.json();
+                    })
                     .then(data => {
                         if (data.success && !data.added) {
-                            card.remove();
-                            updateWishlistBadge(-1);
-                            if (document.querySelectorAll('.col').length === 0) {
-                                location.reload();
-                            }
+                            // Remove from wishlist
+                            card.style.animation = 'fadeOut 0.3s ease-out';
+                            setTimeout(() => {
+                                card.remove();
+                                updateWishlistBadge(-1);
+                                
+                                // Reload if empty
+                                if (document.querySelectorAll('.col').length === 0) {
+                                    setTimeout(() => location.reload(), 300);
+                                }
+                            }, 300);
+                        } else {
+                            // Restore button if not removed
+                            btn.innerHTML = originalIcon;
+                            btn.disabled = false;
                         }
                     })
-                    .catch(error => console.error('Error:', error));
+                    .catch(error => {
+                        console.error('Error:', error);
+                        alert('Có lỗi xảy ra. Vui lòng thử lại.');
+                        btn.innerHTML = originalIcon;
+                        btn.disabled = false;
+                    });
                 });
             });
         });
     </script>
+    <style>
+        @keyframes fadeOut {
+            from {
+                opacity: 1;
+                transform: scale(1);
+            }
+            to {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+        }
+    </style>
      @include('partials.footer')
 </body>
 </html>
