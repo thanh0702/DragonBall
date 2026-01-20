@@ -20,19 +20,22 @@
                     <button class="btn position-absolute top-0 end-0 m-2 p-0 wishlist-btn" data-product-id="{{ $wishlist->product_id }}" style="background: none; border: none; z-index: 10;">
                         <i class="bi bi-heart-fill text-danger" style="font-size: 1.5rem;"></i>
                     </button>
-                    <a href="{{ route('product.show', $wishlist->product->slug) }}" class="text-decoration-none">
-                        @if ($wishlist->product->image_url)
+                    @if ($wishlist->product->images && is_array($wishlist->product->images) && count($wishlist->product->images) > 0)
+                        <img src="{{ $wishlist->product->images[0] }}" class="card-img-top" alt="{{ $wishlist->product->name }}" style="height: 200px; object-fit: cover;" />
+                    @elseif ($wishlist->product->image_url)
                         <img src="{{ $wishlist->product->image_url }}" class="card-img-top" alt="{{ $wishlist->product->name }}" />
-                        @else
+                    @else
                         <div class="card-img-top bg-light d-flex align-items-center justify-content-center" style="height: 200px;">
                             No Image
                         </div>
-                        @endif
-                        <div class="card-body">
-                            <h5 class="card-title text-dark">{{ $wishlist->product->name }}</h5>
-                            <p class="card-text text-danger fw-bold">{{ number_format($wishlist->product->price, 0, ',', '.') }} VND</p>
-                        </div>
-                    </a>
+                    @endif
+                    <div class="card-body">
+                        <h5 class="card-title text-dark">{{ $wishlist->product->name }}</h5>
+                        <p class="card-text text-danger fw-bold">{{ number_format($wishlist->product->price, 0, ',', '.') }} VND</p>
+                        <a href="{{ route('product.show', $wishlist->product->slug) }}" class="btn btn-primary btn-sm w-100">
+                            <i class="bi bi-eye"></i> Xem chi tiết
+                        </a>
+                    </div>
                 </div>
             </div>
             @endforeach
