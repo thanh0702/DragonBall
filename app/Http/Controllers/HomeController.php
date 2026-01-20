@@ -22,7 +22,7 @@ class HomeController extends Controller
     {
         $banners = Banner::all();
         $categories = Category::with(['products' => function($query) {
-            $query->limit(8);
+            $query->orderBy('created_at', 'desc')->limit(8);
         }])->get();
         $wishlists = auth()->check() ? Wishlist::where('user_id', auth()->id())->pluck('product_id')->toArray() : [];
         return view('home', compact('banners', 'categories', 'wishlists'));
