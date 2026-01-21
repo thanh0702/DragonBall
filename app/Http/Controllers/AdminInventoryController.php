@@ -135,12 +135,13 @@ class AdminInventoryController extends Controller
     public function exportIndex()
     {
         $warehouses = Warehouse::all();
+        $products = Product::all();
         $types = [
             InventoryTransaction::TYPE_EXPORT => 'Xuất bán',
             InventoryTransaction::TYPE_DAMAGE => 'Hư hỏng',
             InventoryTransaction::TYPE_ADJUSTMENT => 'Điều chỉnh',
         ];
-        return view('admin.inventory.export', compact('warehouses', 'types'));
+        return view('admin.inventory.export', compact('warehouses', 'products', 'types'));
     }
 
     public function exportStore(Request $request)
