@@ -74,22 +74,6 @@ Route::post('/chat/save', [App\Http\Controllers\HomeController::class, 'saveChat
         Route::get('/employee/orders/{order}/invoice', [EmployeeController::class, 'showInvoice'])->name('employee.order.invoice');
         Route::get('/employee/all-orders', [EmployeeController::class, 'allOrders'])->name('employee.all-orders');
         Route::get('/employee/orders/show/{order}', [EmployeeController::class, 'showOrder'])->name('employee.orders.show');
-
-        // Employee Product Management
-        Route::get('/employee/products', [EmployeeController::class, 'indexProducts'])->name('employee.products.index');
-        Route::get('/employee/products/create', [EmployeeController::class, 'createProduct'])->name('employee.products.create');
-        Route::post('/employee/products', [EmployeeController::class, 'storeProduct'])->name('employee.products.store');
-        Route::get('/employee/products/{product}/edit', [EmployeeController::class, 'editProduct'])->name('employee.products.edit');
-        Route::put('/employee/products/{product}', [EmployeeController::class, 'updateProduct'])->name('employee.products.update');
-        Route::delete('/employee/products/{product}', [EmployeeController::class, 'deleteProduct'])->name('employee.products.delete');
-
-        // Employee Supplier Management
-        Route::get('/employee/suppliers', [EmployeeController::class, 'indexSuppliers'])->name('employee.suppliers.index');
-        Route::get('/employee/suppliers/create', [EmployeeController::class, 'createSupplier'])->name('employee.suppliers.create');
-        Route::post('/employee/suppliers', [EmployeeController::class, 'storeSupplier'])->name('employee.suppliers.store');
-        Route::get('/employee/suppliers/{supplier}/edit', [EmployeeController::class, 'editSupplier'])->name('employee.suppliers.edit');
-        Route::put('/employee/suppliers/{supplier}', [EmployeeController::class, 'updateSupplier'])->name('employee.suppliers.update');
-        Route::delete('/employee/suppliers/{supplier}', [EmployeeController::class, 'deleteSupplier'])->name('employee.suppliers.destroy');
     });
 });
 
