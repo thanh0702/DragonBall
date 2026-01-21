@@ -17,4 +17,19 @@ class Product extends Model
     {
         return $this->belongsTo(Category::class);
     }
+
+    public function warehouseStocks()
+    {
+        return $this->hasMany(WarehouseStock::class);
+    }
+
+    public function inventoryTransactions()
+    {
+        return $this->hasMany(InventoryTransaction::class);
+    }
+
+    public function getTotalStockAttribute()
+    {
+        return $this->warehouseStocks()->sum('quantity');
+    }
 }

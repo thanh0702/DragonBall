@@ -5,6 +5,8 @@ use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\AdminUserController;
 use App\Http\Controllers\EmployeeController;
+use App\Http\Controllers\AdminWarehouseController;
+use App\Http\Controllers\AdminInventoryController;
 use App\Http\Middleware\EmployeeMiddleware;
 use Illuminate\Support\Facades\Route;
 
@@ -135,4 +137,34 @@ Route::middleware(['auth', 'admin'])->group(function () {
     Route::get('/admin/suppliers/{supplier}/edit', [App\Http\Controllers\AdminSupplierController::class, 'edit'])->name('admin.suppliers.edit');
     Route::put('/admin/suppliers/{supplier}', [App\Http\Controllers\AdminSupplierController::class, 'update'])->name('admin.suppliers.update');
     Route::delete('/admin/suppliers/{supplier}', [App\Http\Controllers\AdminSupplierController::class, 'destroy'])->name('admin.suppliers.destroy');
+
+    // Warehouse and Inventory Management
+    Route::get('/admin/inventory', [AdminInventoryController::class, 'index'])->name('admin.inventory.index');
+    
+    // Warehouse Management
+    Route::get('/admin/warehouses', [AdminWarehouseController::class, 'index'])->name('admin.warehouses.index');
+    Route::get('/admin/warehouses/create', [AdminWarehouseController::class, 'create'])->name('admin.warehouses.create');
+    Route::post('/admin/warehouses', [AdminWarehouseController::class, 'store'])->name('admin.warehouses.store');
+    Route::get('/admin/warehouses/{warehouse}/edit', [AdminWarehouseController::class, 'edit'])->name('admin.warehouses.edit');
+    Route::put('/admin/warehouses/{warehouse}', [AdminWarehouseController::class, 'update'])->name('admin.warehouses.update');
+    Route::delete('/admin/warehouses/{warehouse}', [AdminWarehouseController::class, 'destroy'])->name('admin.warehouses.destroy');
+    
+    // Stock Management
+    Route::get('/admin/inventory/stock', [AdminInventoryController::class, 'stockIndex'])->name('admin.inventory.stock');
+    Route::get('/admin/inventory/stock/{stock}', [AdminInventoryController::class, 'stockDetail'])->name('admin.inventory.stock.detail');
+    
+    // Import
+    Route::get('/admin/inventory/import', [AdminInventoryController::class, 'importIndex'])->name('admin.inventory.import');
+    Route::post('/admin/inventory/import', [AdminInventoryController::class, 'importStore'])->name('admin.inventory.import.store');
+    
+    // Export
+    Route::get('/admin/inventory/export', [AdminInventoryController::class, 'exportIndex'])->name('admin.inventory.export');
+    Route::post('/admin/inventory/export', [AdminInventoryController::class, 'exportStore'])->name('admin.inventory.export.store');
+    
+    // Transfer
+    Route::get('/admin/inventory/transfer', [AdminInventoryController::class, 'transferIndex'])->name('admin.inventory.transfer');
+    Route::post('/admin/inventory/transfer', [AdminInventoryController::class, 'transferStore'])->name('admin.inventory.transfer.store');
+    
+    // Reports
+    Route::get('/admin/inventory/reports', [AdminInventoryController::class, 'reports'])->name('admin.inventory.reports');
 });
