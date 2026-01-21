@@ -108,7 +108,7 @@ class AdminInventoryController extends Controller
                 ]
             );
 
-            $stock->increment('quantity', $validated['quantity']);
+            $stock->increment('quantity', (int)$validated['quantity']);
 
             // Ghi nhật ký giao dịch
             InventoryTransaction::create([
@@ -164,7 +164,7 @@ class AdminInventoryController extends Controller
                     ->with('error', "Số lượng trong kho không đủ! Tồn kho: {$stock->quantity}");
             }
 
-            $stock->decrement('quantity', $validated['quantity']);
+            $stock->decrement('quantity', (int)$validated['quantity']);
 
             InventoryTransaction::create([
                 'warehouse_id' => $validated['warehouse_id'],
@@ -215,7 +215,7 @@ class AdminInventoryController extends Controller
             }
 
             // Giảm stock kho nguồn
-            $fromStock->decrement('quantity', $validated['quantity']);
+            $fromStock->decrement('quantity', (int)$validated['quantity']);
 
             // Tăng stock kho đích
             $toStock = WarehouseStock::firstOrCreate(
@@ -225,7 +225,7 @@ class AdminInventoryController extends Controller
                 ],
                 ['quantity' => 0, 'reorder_level' => 10]
             );
-            $toStock->increment('quantity', $validated['quantity']);
+            $toStock->increment('quantity', (int)$validated['quantity']);
 
             // Ghi nhật ký giao dịch
             InventoryTransaction::create([
