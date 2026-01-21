@@ -89,14 +89,15 @@ class HomeController extends Controller
                 $query->orderBy('price', 'desc');
                 break;
             default:
-                $query->orderBy('id', 'asc');
+                $query->orderBy('created_at', 'desc');
                 break;
         }
 
-        $products = $query->get();
+        $products = $query->paginate(16);
         $categories = Category::all();
+        $wishlists = auth()->check() ? Wishlist::where('user_id', auth()->id())->pluck('product_id')->toArray() : [];
 
-        return view('shop', compact('products', 'categories', 'sort', 'categoryId'));
+        return view('shop', compact('products', 'categories', 'sort', 'categoryId', 'wishlists'));
     }
 
     public function search(Request $request)

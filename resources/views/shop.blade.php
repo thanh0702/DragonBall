@@ -127,7 +127,7 @@
                 </div>
             </div>
             <div class="col-md-9">
-                <div class="row row-cols-1 row-cols-md-3 g-4">
+                <div class="row row-cols-1 row-cols-md-4 g-4">
                     @foreach ($products as $product)
                     <div class="col">
                         <div class="card h-100 position-relative product-card">
@@ -165,6 +165,34 @@
                     </div>
                     @endforeach
                 </div>
+                
+                <!-- Pagination -->
+                <nav aria-label="Page navigation" class="mt-5">
+                    <ul class="pagination justify-content-center">
+                        {{-- Previous Page Link --}}
+                        @if ($products->onFirstPage())
+                            <li class="page-item disabled"><span class="page-link">← Trước</span></li>
+                        @else
+                            <li class="page-item"><a class="page-link" href="{{ $products->previousPageUrl() }}&sort={{ $sort }}&category={{ $categoryId ?? '' }}">← Trước</a></li>
+                        @endif
+
+                        {{-- Pagination Elements --}}
+                        @foreach ($products->getUrlRange(1, $products->lastPage()) as $page => $url)
+                            @if ($page == $products->currentPage())
+                                <li class="page-item active"><span class="page-link">{{ $page }}</span></li>
+                            @else
+                                <li class="page-item"><a class="page-link" href="{{ $url }}&sort={{ $sort }}&category={{ $categoryId ?? '' }}">{{ $page }}</a></li>
+                            @endif
+                        @endforeach
+
+                        {{-- Next Page Link --}}
+                        @if ($products->hasMorePages())
+                            <li class="page-item"><a class="page-link" href="{{ $products->nextPageUrl() }}&sort={{ $sort }}&category={{ $categoryId ?? '' }}">Tiếp →</a></li>
+                        @else
+                            <li class="page-item disabled"><span class="page-link">Tiếp →</span></li>
+                        @endif
+                    </ul>
+                </nav>
             </div>
         </div>
     </div>
