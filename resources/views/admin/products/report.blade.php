@@ -235,27 +235,6 @@
             </div>
         </div>
     </div>
-
-    <!-- Giá trị tồn kho -->
-    <div class="col-md-6">
-        <div class="card">
-            <div class="card-header bg-light">
-                <h5 class="mb-0"><i class="bi bi-currency-dollar"></i> Thông tin tồn kho</h5>
-            </div>
-            <div class="card-body">
-                <div class="row">
-                    <div class="col-md-6">
-                        <h6 class="text-muted">Tổng giá trị tồn kho</h6>
-                        <h3 class="text-success">{{ number_format($inventoryValue->total_value, 0, ',', '.') }} VND</h3>
-                    </div>
-                    <div class="col-md-6">
-                        <h6 class="text-muted">Sản phẩm tạo trong khoảng</h6>
-                        <h3 class="text-info">{{ $productsCreatedInRange }}</h3>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
 </div>
 
 <!-- Sản phẩm đã bán theo ngày -->
