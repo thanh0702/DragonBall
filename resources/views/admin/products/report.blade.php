@@ -311,7 +311,16 @@
         .btn,
         form,
         .card-header .btn,
-        a {
+        a,
+        nav,
+        .sidebar,
+        aside,
+        [class*="sidebar"],
+        [class*="menu"],
+        .navbar,
+        .header,
+        .footer,
+        .d-flex.justify-content-between {
             display: none !important;
         }
 
@@ -518,7 +527,7 @@
         nav,
         .breadcrumb,
         .d-flex.justify-content-between {
-            display: none;
+            display: none !important;
         }
 
         /* Adjust container for printing */
@@ -527,6 +536,23 @@
             max-width: 100%;
             margin: 0;
             padding: 20px;
+            width: 100%;
+        }
+
+        /* Hide layout components */
+        .layout-sidenav,
+        .layout-sidenav-light,
+        [class*="sidenav"] {
+            display: none !important;
+        }
+
+        /* Ensure content takes full width */
+        main,
+        [role="main"],
+        .main-content {
+            width: 100% !important;
+            margin: 0 !important;
+            padding: 20px !important;
         }
     }
 
