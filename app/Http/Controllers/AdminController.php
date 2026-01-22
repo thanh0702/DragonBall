@@ -281,19 +281,21 @@ class AdminController extends Controller
 
     public function productReport()
     {
-        $totalProducts = Product::count();
-        $outOfStockProducts = Product::where('stock_quantity', '<=', 0)->count();
-        $lowStockProducts = Product::where('stock_quantity', '>', 0)->where('stock_quantity', '<=', 10)->count();
+        // Load tất cả sản phẩm cùng category
+        $allProducts = Product::with('category')->get();
         
-        // Tính giá trị hàng tồn kho - lấy tất cả rồi tính
-        $allProducts = Product::all();
+        $totalProducts = $allProducts->count();
+        $outOfStockProducts = $allProducts->where('stock_quantity', '<=', 0)->count();
+        $lowStockProducts = $allProducts->where('stock_quantity', '>', 0)->where('stock_quantity', '<=', 10)->count();
+        
+        // Tính giá trị hàng tồn kho
         $totalValue = $allProducts->sum(function($product) {
             return $product->price * $product->stock_quantity;
         });
         $inventoryValue = (object)['total_value' => $totalValue];
         
         // Sản phẩm theo danh mục
-        $productsByCategory = Product::with('category')->get()
+        $productsByCategory = $allProducts
             ->groupBy('category_id')
             ->map(function($items) {
                 return [
@@ -303,14 +305,16 @@ class AdminController extends Controller
             })->values();
         
         // Sản phẩm sắp hết hàng
-        $almostOutOfStock = Product::where('stock_quantity', '>', 0)
-            ->where('stock_quantity', '<=', 10)
-            ->orderBy('stock_quantity', 'asc')
+        $almostOutOfStock = $allProducts
+            ->filter(function($product) {
+                return $product->stock_quantity > 0 && $product->stock_quantity <= 10;
+            })
+            ->sortBy('stock_quantity')
             ->take(10)
-            ->get();
+            ->values();
         
         // Sản phẩm có giá cao nhất
-        $topPriceProducts = Product::orderBy('price', 'desc')->take(10)->get();
+        $topPriceProducts = $allProducts->sortByDesc('price')->take(10)->values();
         
         return view('admin.products.report', compact(
             'totalProducts',
