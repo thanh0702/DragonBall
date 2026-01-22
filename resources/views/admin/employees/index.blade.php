@@ -49,6 +49,7 @@
             <th>Name</th>
             <th>Email</th>
             <th>Mobile</th>
+            <th>Ghi chú ca làm</th>
             <th>Actions</th>
         </tr>
     </thead>
@@ -59,6 +60,16 @@
                 <td>{{ $employee->email }}</td>
                 <td>{{ $employee->mobile }}</td>
                 <td>
+                    @if($employee->shift_notes)
+                        <small class="text-muted">{{ Str::limit($employee->shift_notes, 40) }}</small>
+                    @else
+                        <small class="text-muted text-secondary">-</small>
+                    @endif
+                </td>
+                <td>
+                    <a href="{{ route('admin.employees.edit', $employee) }}" class="btn btn-sm btn-primary">
+                        <i class="bi bi-pencil"></i> Sửa
+                    </a>
                     <form action="{{ route('admin.employees.destroy', $employee) }}"
                           method="POST" class="d-inline"
                           onsubmit="return confirm('Are you sure you want to delete this employee?')">

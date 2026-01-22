@@ -86,6 +86,8 @@ Route::middleware(['auth', 'admin'])->group(function () {
     Route::get('/admin/employees', [App\Http\Controllers\AdminEmployeeController::class, 'index'])->name('admin.employees.index');
     Route::get('/admin/employees/create', [App\Http\Controllers\AdminEmployeeController::class, 'create'])->name('admin.employees.create');
     Route::post('/admin/employees', [App\Http\Controllers\AdminEmployeeController::class, 'store'])->name('admin.employees.store');
+    Route::get('/admin/employees/{employee}/edit', [App\Http\Controllers\AdminEmployeeController::class, 'edit'])->name('admin.employees.edit');
+    Route::put('/admin/employees/{employee}', [App\Http\Controllers\AdminEmployeeController::class, 'update'])->name('admin.employees.update');
     Route::delete('/admin/employees/{employee}', [App\Http\Controllers\AdminEmployeeController::class, 'destroy'])->name('admin.employees.destroy');
 
     // Category management

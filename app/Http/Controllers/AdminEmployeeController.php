@@ -27,6 +27,7 @@ class AdminEmployeeController extends Controller
             'email' => 'required|email|unique:users,email',
             'mobile' => ['required', 'string', 'max:12', 'regex:/^\d+$/', 'unique:users,mobile'],
             'password' => 'required|string|confirmed|min:8',
+            'shift_notes' => 'nullable|string|max:1000',
         ]);
 
         $user = User::create([
@@ -35,6 +36,7 @@ class AdminEmployeeController extends Controller
             'mobile' => $request->mobile,
             'is_employee' => true,
             'password' => Hash::make($request->password),
+            'shift_notes' => $request->shift_notes,
         ]);
 
         return redirect()->route('admin.employees.create')->with('success', 'Đã thêm nhân viên thành công! Hãy tiếp tục thêm nhân viên khác.');
@@ -54,6 +56,32 @@ class AdminEmployeeController extends Controller
         
         $employees = $query->get();
         return view('admin.employees.index', compact('employees'));
+    }
+
+    // Show form to edit employee
+    public function edit(User $employee)
+    {
+        return view('admin.employees.edit', compact('employee'));
+    }
+
+    // Handle PUT request to update employee
+    public function update(Request $request, User $employee)
+    {
+        $request->validate([
+            'name' => 'required|string|max:255',
+            'email' => 'required|email|unique:users,email,' . $employee->_id,
+            'mobile' => ['required', 'string', 'max:12', 'regex:/^\d+$/', 'unique:users,mobile,' . $employee->_id],
+            'shift_notes' => 'nullable|string|max:1000',
+        ]);
+
+        $employee->update([
+            'name' => $request->name,
+            'email' => $request->email,
+            'mobile' => $request->mobile,
+            'shift_notes' => $request->shift_notes,
+        ]);
+
+        return redirect()->route('admin.employees.index')->with('success', 'Cập nhật nhân viên thành công!');
     }
 
     // Delete an employee user

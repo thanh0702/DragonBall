@@ -55,6 +55,12 @@
         <input type="password" name="password_confirmation" class="form-control" required>
     </div>
 
+    <div class="mb-3">
+        <label for="shift_notes" class="form-label">Ghi chú ca làm</label>
+        <textarea name="shift_notes" id="shift_notes" class="form-control" rows="4" placeholder="Nhập ghi chú ca làm, thời gian làm việc, hoặc các lưu ý khác...">{{ old('shift_notes') }}</textarea>
+        <small class="form-text text-muted">Ví dụ: Thứ 2-6, 8h-17h, Hỗ trợ khu vực North...</small>
+    </div>
+
     <button type="submit" class="btn btn-primary">Tạo nhân viên</button>
 </form>
 @endsection
