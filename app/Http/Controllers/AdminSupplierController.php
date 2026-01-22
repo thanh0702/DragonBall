@@ -32,13 +32,23 @@ class AdminSupplierController extends Controller
 
         Supplier::create($request->all());
 
-        return redirect()->route('admin.suppliers.index')->with('success', 'Supplier created successfully.');
+        return redirect()->route('admin.suppliers.create')->with('success', 'Đã thêm nhà cung cấp thành công! Hãy tiếp tục thêm nhà cung cấp khác.');
     }
 
     // List all suppliers
-    public function index()
+    public function index(Request $request)
     {
-        $suppliers = Supplier::all();
+        $query = Supplier::query();
+        
+        if ($request->has('search') && $request->search != '') {
+            $search = $request->search;
+            $query->where('name', 'like', '%' . $search . '%')
+                  ->orWhere('email', 'like', '%' . $search . '%')
+                  ->orWhere('phone', 'like', '%' . $search . '%')
+                  ->orWhere('contact_person', 'like', '%' . $search . '%');
+        }
+        
+        $suppliers = $query->get();
         return view('admin.suppliers.index', compact('suppliers'));
     }
 

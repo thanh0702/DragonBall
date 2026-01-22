@@ -37,13 +37,22 @@ class AdminEmployeeController extends Controller
             'password' => Hash::make($request->password),
         ]);
 
-        return redirect()->route('admin.employees.index')->with('success', 'Employee user created successfully.');
+        return redirect()->route('admin.employees.create')->with('success', 'Đã thêm nhân viên thành công! Hãy tiếp tục thêm nhân viên khác.');
     }
 
     // List all employee users
-    public function index()
+    public function index(Request $request)
     {
-        $employees = User::where('is_employee', true)->get();
+        $query = User::where('is_employee', true);
+        
+        if ($request->has('search') && $request->search != '') {
+            $search = $request->search;
+            $query->where('name', 'like', '%' . $search . '%')
+                  ->orWhere('email', 'like', '%' . $search . '%')
+                  ->orWhere('mobile', 'like', '%' . $search . '%');
+        }
+        
+        $employees = $query->get();
         return view('admin.employees.index', compact('employees'));
     }
 

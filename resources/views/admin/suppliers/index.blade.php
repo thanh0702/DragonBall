@@ -24,6 +24,22 @@
     </div>
 @endif
 
+<div class="row mb-3">
+    <div class="col-md-8">
+        <form method="GET" action="{{ route('admin.suppliers.index') }}" class="d-flex gap-2">
+            <input type="text" name="search" class="form-control" placeholder="Tìm kiếm nhà cung cấp theo tên, email hoặc sĐT..." value="{{ request('search') }}">
+            <button type="submit" class="btn btn-secondary">
+                <i class="bi bi-search"></i> Tìm kiếm
+            </button>
+            @if(request('search'))
+                <a href="{{ route('admin.suppliers.index') }}" class="btn btn-outline-secondary">
+                    <i class="bi bi-x-circle"></i> Xóa
+                </a>
+            @endif
+        </form>
+    </div>
+</div>
+
 <div class="card">
     <div class="card-body">
         @if($suppliers->count() > 0)

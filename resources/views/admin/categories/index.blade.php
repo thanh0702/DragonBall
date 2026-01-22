@@ -26,7 +26,24 @@
     </div>
 @endif
 
-<a href="{{ route('admin.categories.create') }}" class="btn btn-primary mb-3">Thêm danh mục mới</a>
+<div class="row mb-3">
+    <div class="col-md-8">
+        <form method="GET" action="{{ route('admin.categories.index') }}" class="d-flex gap-2">
+            <input type="text" name="search" class="form-control" placeholder="Tìm kiếm danh mục theo tên..." value="{{ request('search') }}">
+            <button type="submit" class="btn btn-secondary">
+                <i class="bi bi-search"></i> Tìm kiếm
+            </button>
+            @if(request('search'))
+                <a href="{{ route('admin.categories.index') }}" class="btn btn-outline-secondary">
+                    <i class="bi bi-x-circle"></i> Xóa
+                </a>
+            @endif
+        </form>
+    </div>
+    <div class="col-md-4 text-end">
+        <a href="{{ route('admin.categories.create') }}" class="btn btn-primary">Thêm danh mục mới</a>
+    </div>
+</div>
 
 <table class="table table-bordered">
     <thead>

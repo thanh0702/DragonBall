@@ -14,16 +14,38 @@ use Cloudinary\Configuration\Configuration;
 
 class AdminController extends Controller
 {
-    public function indexCategories()
+    public function indexCategories(Request $request)
     {
-        $categories = Category::all();
+        $query = Category::query();
+        
+        if ($request->has('search') && $request->search != '') {
+            $search = $request->search;
+            $query->where('name', 'like', '%' . $search . '%')
+                  ->orWhere('description', 'like', '%' . $search . '%');
+        }
+        
+        $categories = $query->get();
         return view('admin.categories.index', compact('categories'));
     }
 
     // Order management methods
-    public function indexOrders()
+    public function indexOrders(\Illuminate\Http\Request $request)
     {
-        $orders = \App\Models\Order::with('user')->orderBy('created_at', 'desc')->get();
+        $query = \App\Models\Order::with('user')->orderBy('created_at', 'desc');
+        
+        if ($request->has('search') && $request->search != '') {
+            $search = $request->search;
+            $query->where('_id', 'like', '%' . $search . '%')
+                  ->orWhereHas('user', function($q) use ($search) {
+                      $q->where('name', 'like', '%' . $search . '%');
+                  });
+        }
+        
+        if ($request->has('status') && $request->status != '') {
+            $query->where('status', $request->status);
+        }
+        
+        $orders = $query->get();
         return view('admin.orders.index', compact('orders'));
     }
 
@@ -123,13 +145,21 @@ class AdminController extends Controller
             'sizes' => $sizes,
         ]);
 
-        return redirect()->route('admin.dashboard')->with('success', 'Category created successfully!');
+        return redirect()->route('admin.categories.create')->with('success', 'Đã thêm danh mục thành công! Hãy tiếp tục thêm danh mục khác.');
     }
 
     // New methods for product management
-    public function indexProducts()
+    public function indexProducts(Request $request)
     {
-        $products = Product::with('category')->get();
+        $query = Product::with('category');
+        
+        if ($request->has('search') && $request->search != '') {
+            $search = $request->search;
+            $query->where('name', 'like', '%' . $search . '%')
+                  ->orWhere('description', 'like', '%' . $search . '%');
+        }
+        
+        $products = $query->get();
         return view('admin.products.index', compact('products'));
     }
 
@@ -184,7 +214,7 @@ class AdminController extends Controller
             'images' => $imageUrls,
         ]);
 
-        return redirect()->route('admin.dashboard')->with('success', 'Product created successfully!');
+        return redirect()->route('admin.products.create')->with('success', 'Sản phẩm đã được thêm thành công! Hãy tiếp tục thêm sản phẩm khác.');
     }
 
     public function editProduct(Product $product)

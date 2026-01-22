@@ -26,6 +26,32 @@
     </div>
 @endif
 
+<div class="row mb-3">
+    <div class="col-md-12">
+        <form method="GET" action="{{ route('admin.orders.index') }}" class="d-flex gap-2">
+            <input type="text" name="search" class="form-control" placeholder="Tìm kiếm đơn hàng theo ID hoặc tên khách hàng..." value="{{ request('search') }}" style="flex: 1;">
+            <select name="status" class="form-select" style="width: auto;">
+                <option value="">Tất cả trạng thái</option>
+                <option value="pending" {{ request('status') === 'pending' ? 'selected' : '' }}>Pending (Chờ xử lý)</option>
+                <option value="active" {{ request('status') === 'active' ? 'selected' : '' }}>Active (Đang xử lý)</option>
+                <option value="paid" {{ request('status') === 'paid' ? 'selected' : '' }}>Paid (Đã thanh toán)</option>
+                <option value="shipping" {{ request('status') === 'shipping' ? 'selected' : '' }}>Shipping (Đang giao hàng)</option>
+                <option value="completed" {{ request('status') === 'completed' ? 'selected' : '' }}>Completed (Đã hoàn thành)</option>
+                <option value="cancelled" {{ request('status') === 'cancelled' ? 'selected' : '' }}>Cancelled (Đã hủy)</option>
+                <option value="refunded" {{ request('status') === 'refunded' ? 'selected' : '' }}>Refunded (Đã hoàn tiền)</option>
+            </select>
+            <button type="submit" class="btn btn-secondary">
+                <i class="bi bi-search"></i> Tìm kiếm
+            </button>
+            @if(request('search') || request('status'))
+                <a href="{{ route('admin.orders.index') }}" class="btn btn-outline-secondary">
+                    <i class="bi bi-x-circle"></i> Xóa
+                </a>
+            @endif
+        </form>
+    </div>
+</div>
+
 <table class="table table-bordered">
     <thead>
         <tr>

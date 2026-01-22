@@ -9,7 +9,14 @@
 @endsection
 
 @section('content')
-<h1>Add New Employee</h1>
+<h1>Thêm nhân viên mới</h1>
+
+@if(session('success'))
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        {{ session('success') }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+@endif
 
 @if ($errors->any())
     <div class="alert alert-danger">
@@ -48,6 +55,6 @@
         <input type="password" name="password_confirmation" class="form-control" required>
     </div>
 
-    <button type="submit" class="btn btn-primary">Create Employee</button>
+    <button type="submit" class="btn btn-primary">Tạo nhân viên</button>
 </form>
 @endsection

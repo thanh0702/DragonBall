@@ -8,11 +8,40 @@
 @endsection
 
 @section('content')
-<h1>Employees</h1>
+<h1>Quản lý nhân viên</h1>
 
 @if(session('success'))
     <div class="alert alert-success">{{ session('success') }}</div>
 @endif
+
+@if($errors->any())
+    <div class="alert alert-danger">
+        <ul class="mb-0">
+            @foreach($errors->all() as $error)
+                <li>{{ $error }}</li>
+            @endforeach
+        </ul>
+    </div>
+@endif
+
+<div class="row mb-3">
+    <div class="col-md-8">
+        <form method="GET" action="{{ route('admin.employees.index') }}" class="d-flex gap-2">
+            <input type="text" name="search" class="form-control" placeholder="Tìm kiếm nhân viên theo tên, email hoặc sĐT..." value="{{ request('search') }}">
+            <button type="submit" class="btn btn-secondary">
+                <i class="bi bi-search"></i> Tìm kiếm
+            </button>
+            @if(request('search'))
+                <a href="{{ route('admin.employees.index') }}" class="btn btn-outline-secondary">
+                    <i class="bi bi-x-circle"></i> Xóa
+                </a>
+            @endif
+        </form>
+    </div>
+    <div class="col-md-4 text-end">
+        <a href="{{ route('admin.employees.create') }}" class="btn btn-primary">Thêm nhân viên mới</a>
+    </div>
+</div>
 
 <table class="table">
     <thead>
