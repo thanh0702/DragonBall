@@ -114,9 +114,9 @@ class AdminInventoryController extends Controller
             InventoryTransaction::create([
                 'warehouse_id' => $validated['warehouse_id'],
                 'product_id' => $validated['product_id'],
-                'warehouse_stock_id' => $stock->_id,
+                'warehouse_stock_id' => (string)$stock->_id,
                 'type' => InventoryTransaction::TYPE_IMPORT,
-                'quantity' => $validated['quantity'],
+                'quantity' => (int)$validated['quantity'],
                 'reference_number' => $validated['reference_number'],
                 'notes' => $validated['notes'],
                 'performed_by' => auth()->user()->name,
@@ -170,9 +170,9 @@ class AdminInventoryController extends Controller
             InventoryTransaction::create([
                 'warehouse_id' => $validated['warehouse_id'],
                 'product_id' => $validated['product_id'],
-                'warehouse_stock_id' => $stock->_id,
+                'warehouse_stock_id' => (string)$stock->_id,
                 'type' => $validated['type'],
-                'quantity' => $validated['quantity'],
+                'quantity' => (int)$validated['quantity'],
                 'reference_number' => $validated['reference_number'] ?? 'N/A',
                 'notes' => $validated['notes'],
                 'performed_by' => auth()->user()->name,
@@ -232,9 +232,9 @@ class AdminInventoryController extends Controller
             InventoryTransaction::create([
                 'warehouse_id' => $validated['from_warehouse_id'],
                 'product_id' => $validated['product_id'],
-                'warehouse_stock_id' => $fromStock->_id,
+                'warehouse_stock_id' => (string)$fromStock->_id,
                 'type' => InventoryTransaction::TYPE_TRANSFER,
-                'quantity' => $validated['quantity'],
+                'quantity' => (int)$validated['quantity'],
                 'from_warehouse_id' => $validated['from_warehouse_id'],
                 'to_warehouse_id' => $validated['to_warehouse_id'],
                 'reference_number' => 'TRANSFER-' . time(),
@@ -254,27 +254,24 @@ class AdminInventoryController extends Controller
     // Báo Cáo
     public function reports(Request $request)
     {
-        $startDate = $request->input('start_date') ? Carbon::parse($request->input('start_date'))->startOfDay() : Carbon::now()->subMonth()->startOfDay();
+        // Mặc định: 7 ngày gần nhất
+        $startDate = $request->input('start_date') ? Carbon::parse($request->input('start_date'))->startOfDay() : Carbon::now()->subDays(7)->startOfDay();
         $endDate = $request->input('end_date') ? Carbon::parse($request->input('end_date'))->endOfDay() : Carbon::now()->endOfDay();
 
-        $transactions = InventoryTransaction::whereBetween('performed_at', [$startDate, $endDate])
+        $transactionsQuery = InventoryTransaction::whereBetween('performed_at', [$startDate, $endDate])
             ->with('product', 'warehouse')
-            ->orderBy('performed_at', 'desc')
-            ->paginate(20);
+            ->orderBy('performed_at', 'desc');
+
+        $transactions = $transactionsQuery->paginate(20);
+
+        // Tính toán summary từ query không có pagination
+        $allTransactions = InventoryTransaction::whereBetween('performed_at', [$startDate, $endDate])->get();
 
         $summary = [
-            'total_import' => (int)(InventoryTransaction::where('type', InventoryTransaction::TYPE_IMPORT)
-                ->whereBetween('performed_at', [$startDate, $endDate])
-                ->sum('quantity') ?? 0),
-            'total_export' => (int)(InventoryTransaction::where('type', InventoryTransaction::TYPE_EXPORT)
-                ->whereBetween('performed_at', [$startDate, $endDate])
-                ->sum('quantity') ?? 0),
-            'total_transfer' => (int)(InventoryTransaction::where('type', InventoryTransaction::TYPE_TRANSFER)
-                ->whereBetween('performed_at', [$startDate, $endDate])
-                ->sum('quantity') ?? 0),
-            'total_damage' => (int)(InventoryTransaction::where('type', InventoryTransaction::TYPE_DAMAGE)
-                ->whereBetween('performed_at', [$startDate, $endDate])
-                ->sum('quantity') ?? 0),
+            'total_import' => (int)($allTransactions->where('type', InventoryTransaction::TYPE_IMPORT)->sum('quantity') ?? 0),
+            'total_export' => (int)($allTransactions->where('type', InventoryTransaction::TYPE_EXPORT)->sum('quantity') ?? 0),
+            'total_transfer' => (int)($allTransactions->where('type', InventoryTransaction::TYPE_TRANSFER)->sum('quantity') ?? 0),
+            'total_damage' => (int)($allTransactions->where('type', InventoryTransaction::TYPE_DAMAGE)->sum('quantity') ?? 0),
         ];
 
         return view('admin.inventory.reports', compact('transactions', 'summary', 'startDate', 'endDate'));
