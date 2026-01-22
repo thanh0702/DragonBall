@@ -302,9 +302,13 @@
 
         body {
             background: white;
-            font-family: 'Arial', sans-serif;
+            font-family: 'Segoe UI', 'Arial', sans-serif;
             color: #333;
-            line-height: 1.5;
+            line-height: 1.6;
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            padding: 0;
         }
 
         .breadcrumb,
@@ -320,124 +324,146 @@
         .navbar,
         .header,
         .footer,
-        .d-flex.justify-content-between {
+        .d-flex.justify-content-between,
+        .layout-sidenav,
+        .layout-sidenav-light {
             display: none !important;
         }
 
-        /* Print Header */
+        /* Professional Print Header */
         .print-header {
             text-align: center;
-            margin-bottom: 20px;
-            padding-bottom: 15px;
-            border-bottom: 3px solid #333;
+            margin-bottom: 25px;
+            padding: 20px 0;
+            border-bottom: 3px solid #2c3e50;
+            page-break-after: avoid;
         }
 
         .print-header h1 {
-            font-size: 24px;
-            margin-bottom: 5px;
-            font-weight: bold;
+            font-size: 28px;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 8px;
+            letter-spacing: 0.5px;
         }
 
         .print-header p {
-            font-size: 12px;
-            margin: 3px 0;
+            font-size: 13px;
             color: #666;
+            margin: 4px 0;
+            font-weight: 500;
         }
 
+        /* Enhanced Meta Items */
         .print-meta {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
-            gap: 20px;
-            margin-bottom: 25px;
+            gap: 15px;
+            margin: 25px 0;
             page-break-inside: avoid;
         }
 
         .print-meta-item {
             text-align: center;
-            padding: 12px;
-            border: 1px solid #ddd;
-            background: #f9f9f9;
+            padding: 15px 12px;
+            border: 2px solid #e0e0e0;
+            background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+            border-radius: 4px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
         }
 
         .print-meta-item label {
             display: block;
             font-size: 11px;
-            color: #666;
-            margin-bottom: 5px;
-            font-weight: bold;
+            color: #888;
+            margin-bottom: 8px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
         }
 
         .print-meta-item .value {
             display: block;
-            font-size: 18px;
-            font-weight: bold;
-            color: #333;
+            font-size: 20px;
+            font-weight: 700;
+            color: #2c3e50;
         }
 
         h2 {
-            display: none;
+            display: none !important;
         }
 
         h5 {
-            font-size: 14px;
-            margin-top: 15px;
-            margin-bottom: 10px;
+            font-size: 15px;
+            font-weight: 700;
+            margin-top: 20px;
+            margin-bottom: 12px;
             page-break-after: avoid;
-            border-bottom: 2px solid #007bff;
-            padding-bottom: 5px;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 8px;
+            color: #2c3e50;
+            letter-spacing: 0.3px;
         }
 
         .card {
             page-break-inside: avoid;
-            border: 1px solid #ddd;
+            border: 1px solid #e0e0e0;
+            border-radius: 4px;
             margin-bottom: 20px;
-            page-break-after: auto;
+            break-inside: avoid;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
         }
 
         .card-header {
-            background: #f8f9fa !important;
-            border-bottom: 2px solid #ddd;
-            padding: 10px;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%) !important;
+            border-bottom: 2px solid #dee2e6;
+            padding: 12px;
         }
 
         .card-body {
-            padding: 10px;
+            padding: 12px;
         }
 
         .table {
             font-size: 11px;
             width: 100%;
             border-collapse: collapse;
-            margin-bottom: 15px;
+            margin-bottom: 0;
         }
 
         .table thead {
-            background: #e9ecef;
-            border-bottom: 2px solid #333;
+            background: #34495e;
+            color: white;
+            border-bottom: 2px solid #2c3e50;
         }
 
         .table th {
-            padding: 8px;
+            padding: 10px 8px;
             text-align: left;
-            font-weight: bold;
-            border: 1px solid #ddd;
+            font-weight: 700;
+            border: 1px solid #bdc3c7;
         }
 
         .table td {
-            padding: 6px 8px;
-            border: 1px solid #ddd;
+            padding: 8px;
+            border: 1px solid #e0e0e0;
         }
 
         .table tbody tr:nth-child(odd) {
-            background: #f9f9f9;
+            background: #f8f9fa;
+        }
+
+        .table tbody tr:nth-child(even) {
+            background: white;
         }
 
         .badge {
             display: inline-block;
-            padding: 3px 8px;
+            padding: 4px 9px;
             font-size: 10px;
             border-radius: 3px;
-            font-weight: bold;
+            font-weight: 700;
+            border: 1px solid #bdc3c7;
         }
 
         .text-center {
@@ -449,24 +475,26 @@
         }
 
         .text-muted {
-            color: #666;
+            color: #7f8c8d;
         }
 
         .alert {
-            padding: 10px;
-            margin-bottom: 10px;
-            border: 1px solid #ddd;
+            padding: 12px;
+            margin-bottom: 15px;
+            border-left: 4px solid #3498db;
+            background: #ecf0f1;
             border-radius: 3px;
+            font-size: 11px;
         }
 
         .alert-info {
-            background: #e7f3ff;
-            border-color: #b3d9ff;
+            border-left-color: #3498db;
+            background: #d6eaf8;
         }
 
         .alert-success {
-            background: #dff0d8;
-            border-color: #c6e9b5;
+            border-left-color: #27ae60;
+            background: #d5f4e6;
         }
 
         .row {
@@ -481,25 +509,42 @@
 
         .col-md-6 {
             page-break-inside: avoid;
+            break-inside: avoid;
         }
 
-        /* Print Footer */
+        /* Professional Print Footer */
         .print-footer {
-            margin-top: 30px;
+            margin-top: 35px;
             padding-top: 15px;
-            border-top: 2px solid #333;
+            border-top: 3px solid #2c3e50;
             text-align: center;
             font-size: 11px;
-            color: #666;
+            color: #7f8c8d;
+            page-break-inside: avoid;
         }
 
-        /* Report Information */
-        .report-info {
-            background: #f0f0f0;
-            padding: 12px;
-            margin-bottom: 20px;
-            border-left: 4px solid #007bff;
-            font-size: 12px;
+        .mb-4 {
+            margin-bottom: 25px;
+        }
+
+        .mb-3 {
+            margin-bottom: 15px;
+        }
+
+        .container,
+        .container-fluid {
+            width: 100%;
+            max-width: 100%;
+            margin: 0;
+            padding: 20px;
+        }
+
+        main,
+        [role="main"],
+        .main-content {
+            width: 100% !important;
+            margin: 0 !important;
+            padding: 20px !important;
         }
 
         /* Page Break */
@@ -512,47 +557,6 @@
         table,
         h5 {
             page-break-inside: avoid;
-        }
-
-        /* Print spacing */
-        .mb-4 {
-            margin-bottom: 20px;
-        }
-
-        .mb-3 {
-            margin-bottom: 15px;
-        }
-
-        /* Hide navbar, breadcrumb when printing */
-        nav,
-        .breadcrumb,
-        .d-flex.justify-content-between {
-            display: none !important;
-        }
-
-        /* Adjust container for printing */
-        .container-fluid,
-        body {
-            max-width: 100%;
-            margin: 0;
-            padding: 20px;
-            width: 100%;
-        }
-
-        /* Hide layout components */
-        .layout-sidenav,
-        .layout-sidenav-light,
-        [class*="sidenav"] {
-            display: none !important;
-        }
-
-        /* Ensure content takes full width */
-        main,
-        [role="main"],
-        .main-content {
-            width: 100% !important;
-            margin: 0 !important;
-            padding: 20px !important;
         }
     }
 
