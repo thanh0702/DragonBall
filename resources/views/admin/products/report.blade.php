@@ -18,14 +18,21 @@
     </button>
 </div>
 
-<!-- Print Header (chỉ hiển thị khi in) -->
-<div class="print-header" style="display: none;">
-    <h1>SHOP THỜI TRANG</h1>
-    <p>Báo Cáo Quản Lý Sản Phẩm</p>
-    <p style="font-size: 11px; margin-top: 8px;">
-        Từ ngày: <strong>{{ $startDate->format('d/m/Y') }}</strong> đến <strong>{{ $endDate->format('d/m/Y') }}</strong>
-    </p>
-    <p style="font-size: 11px;">Ngày in: {{ now()->format('d/m/Y H:i') }}</p>
+<!-- Print Header (hidden on screen) -->
+<div class="print-header">
+    <div class="logo-section">
+        <img src="{{ asset('images/logo.png') }}" alt="Logo" class="logo">
+        <div class="company-info">
+            <h1>SHOP THỜI TRANG</h1>
+            <p>Địa chỉ: 123 Đường ABC, Quận XYZ, TP.HCM</p>
+            <p>Điện thoại: (028) 1234-5678 | Email: info@shopthoitrang.com</p>
+        </div>
+    </div>
+    <div class="report-title">BÁO CÁO QUẢN LÝ SẢN PHẨM</div>
+    <div class="report-meta">
+        <p><strong>Thời gian báo cáo:</strong> Từ {{ $startDate->format('d/m/Y') }} đến {{ $endDate->format('d/m/Y') }}</p>
+        <p><strong>Ngày xuất báo cáo:</strong> {{ now()->format('d/m/Y H:i:s') }}</p>
+    </div>
 </div>
 
 <!-- Date Filter -->
@@ -66,23 +73,25 @@
     </small>
 </div>
 
-<!-- Thống kê tổng quan -->
-<div class="print-meta" style="display: none;">
-    <div class="print-meta-item">
-        <label>Tổng sản phẩm</label>
-        <span class="value">{{ $totalProducts }}</span>
-    </div>
-    <div class="print-meta-item">
-        <label>Sắp hết hàng</label>
-        <span class="value">{{ $lowStockProducts }}</span>
-    </div>
-    <div class="print-meta-item">
-        <label>Đơn hàng thành công</label>
-        <span class="value">{{ $successfulOrders }}</span>
-    </div>
-    <div class="print-meta-item">
-        <label>Tổng doanh thu</label>
-        <span class="value">{{ number_format($totalRevenue / 1000000, 1) }}M VND</span>
+<!-- Print Summary (hidden on screen) -->
+<div class="print-summary">
+    <div class="summary-grid">
+        <div class="summary-item">
+            <span class="label">Tổng sản phẩm</span>
+            <span class="value">{{ $totalProducts }}</span>
+        </div>
+        <div class="summary-item">
+            <span class="label">Sắp hết hàng</span>
+            <span class="value">{{ $lowStockProducts }}</span>
+        </div>
+        <div class="summary-item">
+            <span class="label">Đơn hàng thành công</span>
+            <span class="value">{{ $successfulOrders }}</span>
+        </div>
+        <div class="summary-item">
+            <span class="label">Tổng doanh thu</span>
+            <span class="value">{{ number_format($totalRevenue, 0, ',', '.') }} VND</span>
+        </div>
     </div>
 </div>
 
@@ -124,6 +133,7 @@
 
 <div class="row mb-4">
     <!-- Sản phẩm được bán chạy -->
+    <h5 class="section-header"><i class="bi bi-fire"></i> Top 10 Sản phẩm bán chạy</h5>
     <div class="col-md-6">
         <div class="card">
             <div class="card-header bg-light">
@@ -201,6 +211,7 @@
 </div>
 
 <!-- Sản phẩm theo danh mục -->
+<h5 class="section-header"><i class="bi bi-list-ul"></i> Số lượng sản phẩm theo danh mục</h5>
 <div class="row mb-4">
     <div class="col-md-6">
         <div class="card">
@@ -238,6 +249,7 @@
 </div>
 
 <!-- Sản phẩm đã bán theo ngày -->
+<h5 class="section-header"><i class="bi bi-calendar-event"></i> Sản phẩm đã bán theo ngày tháng năm</h5>
 <div class="card mb-4">
     <div class="card-header bg-light">
         <h5 class="mb-0"><i class="bi bi-calendar-event"></i> Sản phẩm đã bán theo ngày tháng năm</h5>
@@ -284,11 +296,30 @@
     </a>
 </div>
 
-<!-- Print Footer -->
-<div class="print-footer" style="display: none;">
-    <p><strong>SHOP THỜI TRANG</strong></p>
-    <p>Báo cáo được in vào lúc: {{ now()->format('d/m/Y H:i:s') }}</p>
-    <p style="margin-top: 10px; font-size: 10px; color: #999;">--- Kết thúc báo cáo ---</p>
+<!-- Print Footer (hidden on screen) -->
+<div class="print-footer">
+    <div class="footer-content">
+        <div class="footer-left">
+            <p><strong>SHOP THỜI TRANG</strong></p>
+            <p>Địa chỉ: 123 Đường ABC, Quận XYZ, TP.HCM</p>
+            <p>Điện thoại: (028) 1234-5678</p>
+        </div>
+        <div class="footer-right">
+            <p>Ngày in: {{ now()->format('d/m/Y') }}</p>
+            <p>Người in: {{ auth()->user()->name ?? 'Admin' }}</p>
+        </div>
+    </div>
+    <div class="signature-section">
+        <div class="signature-box">
+            <div class="signature-line">Người lập báo cáo</div>
+        </div>
+        <div class="signature-box">
+            <div class="signature-line">Kế toán trưởng</div>
+        </div>
+        <div class="signature-box">
+            <div class="signature-line">Giám đốc</div>
+        </div>
+    </div>
 </div>
 
 @endsection
@@ -298,24 +329,23 @@
         * {
             margin: 0;
             padding: 0;
+            box-sizing: border-box;
         }
 
         body {
-            background: white;
-            font-family: 'Segoe UI', 'Arial', sans-serif;
-            color: #333;
-            line-height: 1.6;
-            width: 100%;
-            height: 100%;
-            margin: 0;
-            padding: 0;
+            background: white !important;
+            font-family: 'Times New Roman', serif;
+            color: #000;
+            line-height: 1.4;
+            font-size: 12px;
         }
 
+        /* Hide non-print elements */
         .breadcrumb,
         .btn,
         form,
         .card-header .btn,
-        a,
+        a:not(.print-link),
         nav,
         .sidebar,
         aside,
@@ -326,146 +356,180 @@
         .footer,
         .d-flex.justify-content-between,
         .layout-sidenav,
-        .layout-sidenav-light {
+        .layout-sidenav-light,
+        .mb-3,
+        .mt-4 {
             display: none !important;
         }
 
-        /* Professional Print Header */
+        /* Page setup */
+        @page {
+            size: A4;
+            margin: 20mm 15mm 20mm 15mm;
+        }
+
+        /* Main container */
+        .container,
+        .container-fluid {
+            width: 100% !important;
+            max-width: 100% !important;
+            margin: 0 !important;
+            padding: 0 !important;
+        }
+
+        /* Print Header */
         .print-header {
+            display: block !important;
             text-align: center;
-            margin-bottom: 25px;
-            padding: 20px 0;
-            border-bottom: 3px solid #2c3e50;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #000;
             page-break-after: avoid;
         }
 
-        .print-header h1 {
-            font-size: 28px;
-            font-weight: 700;
-            color: #2c3e50;
-            margin-bottom: 8px;
-            letter-spacing: 0.5px;
+        .print-header .logo-section {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
         }
 
-        .print-header p {
-            font-size: 13px;
+        .print-header .logo {
+            width: 60px;
+            height: 60px;
+            margin-right: 15px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .print-header .company-info h1 {
+            font-size: 24px;
+            font-weight: bold;
+            margin: 0;
+            color: #000;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .print-header .company-info p {
+            margin: 5px 0;
+            font-size: 11px;
             color: #666;
-            margin: 4px 0;
-            font-weight: 500;
         }
 
-        /* Enhanced Meta Items */
-        .print-meta {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 15px;
+        .print-header .report-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin: 15px 0 10px 0;
+            color: #000;
+            border-top: 1px solid #ccc;
+            border-bottom: 1px solid #ccc;
+            padding: 8px 0;
+        }
+
+        .print-header .report-meta {
+            font-size: 10px;
+            color: #666;
+            margin-top: 10px;
+        }
+
+        /* Summary Section */
+        .print-summary {
+            display: block !important;
             margin: 25px 0;
             page-break-inside: avoid;
         }
 
-        .print-meta-item {
-            text-align: center;
-            padding: 15px 12px;
-            border: 2px solid #e0e0e0;
-            background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
-            border-radius: 4px;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
-        }
-
-        .print-meta-item label {
-            display: block;
-            font-size: 11px;
-            color: #888;
-            margin-bottom: 8px;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-
-        .print-meta-item .value {
-            display: block;
-            font-size: 20px;
-            font-weight: 700;
-            color: #2c3e50;
-        }
-
-        h2 {
-            display: none !important;
-        }
-
-        h5 {
-            font-size: 15px;
-            font-weight: 700;
-            margin-top: 20px;
-            margin-bottom: 12px;
-            page-break-after: avoid;
-            border-bottom: 2px solid #3498db;
-            padding-bottom: 8px;
-            color: #2c3e50;
-            letter-spacing: 0.3px;
-        }
-
-        .card {
-            page-break-inside: avoid;
-            border: 1px solid #e0e0e0;
-            border-radius: 4px;
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
             margin-bottom: 20px;
-            break-inside: avoid;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
         }
 
-        .card-header {
-            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%) !important;
-            border-bottom: 2px solid #dee2e6;
-            padding: 12px;
+        .summary-item {
+            text-align: center;
+            padding: 15px 10px;
+            border: 1px solid #000;
+            background: #f9f9f9;
         }
 
-        .card-body {
-            padding: 12px;
+        .summary-item .label {
+            font-size: 10px;
+            font-weight: bold;
+            color: #333;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            display: block;
         }
 
+        .summary-item .value {
+            font-size: 18px;
+            font-weight: bold;
+            color: #000;
+            display: block;
+        }
+
+        /* Section Headers */
+        .section-header {
+            font-size: 14px;
+            font-weight: bold;
+            color: #000;
+            margin: 25px 0 15px 0;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #000;
+            page-break-after: avoid;
+        }
+
+        /* Tables */
         .table {
-            font-size: 11px;
             width: 100%;
             border-collapse: collapse;
-            margin-bottom: 0;
+            margin: 15px 0;
+            font-size: 11px;
+            page-break-inside: avoid;
         }
 
         .table thead {
-            background: #34495e;
-            color: white;
-            border-bottom: 2px solid #2c3e50;
+            background: #f0f0f0;
         }
 
         .table th {
-            padding: 10px 8px;
+            border: 1px solid #000;
+            padding: 8px 6px;
             text-align: left;
-            font-weight: 700;
-            border: 1px solid #bdc3c7;
+            font-weight: bold;
+            color: #000;
+            background: #e0e0e0;
         }
 
         .table td {
-            padding: 8px;
-            border: 1px solid #e0e0e0;
-        }
-
-        .table tbody tr:nth-child(odd) {
-            background: #f8f9fa;
+            border: 1px solid #ccc;
+            padding: 6px;
+            color: #000;
         }
 
         .table tbody tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+
+        .table tbody tr:nth-child(odd) {
             background: white;
         }
 
+        /* Badges */
         .badge {
             display: inline-block;
-            padding: 4px 9px;
-            font-size: 10px;
+            padding: 2px 6px;
+            font-size: 9px;
             border-radius: 3px;
-            font-weight: 700;
-            border: 1px solid #bdc3c7;
+            font-weight: bold;
+            border: 1px solid #000;
+            background: #fff;
+            color: #000;
         }
 
+        /* Text alignment */
         .text-center {
             text-align: center;
         }
@@ -474,130 +538,122 @@
             text-align: right;
         }
 
-        .text-muted {
-            color: #7f8c8d;
-        }
-
+        /* Alerts */
         .alert {
-            padding: 12px;
-            margin-bottom: 15px;
-            border-left: 4px solid #3498db;
-            background: #ecf0f1;
-            border-radius: 3px;
-            font-size: 11px;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            background: #f9f9f9;
+            font-size: 10px;
+            color: #333;
         }
 
         .alert-info {
-            border-left-color: #3498db;
-            background: #d6eaf8;
+            border-left: 4px solid #17a2b8;
         }
 
         .alert-success {
-            border-left-color: #27ae60;
-            background: #d5f4e6;
+            border-left: 4px solid #28a745;
         }
 
+        /* Cards */
+        .card {
+            border: 1px solid #ccc;
+            margin-bottom: 20px;
+            page-break-inside: avoid;
+        }
+
+        .card-body {
+            padding: 15px;
+        }
+
+        /* Row layout for print */
         .row {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 15px;
-        }
-
-        .row.mb-4 {
-            margin-bottom: 25px;
+            display: flex;
+            flex-wrap: wrap;
+            margin: 0 -10px;
         }
 
         .col-md-6 {
-            page-break-inside: avoid;
-            break-inside: avoid;
-        }
-
-        /* Professional Print Footer */
-        .print-footer {
-            margin-top: 35px;
-            padding-top: 15px;
-            border-top: 3px solid #2c3e50;
-            text-align: center;
-            font-size: 11px;
-            color: #7f8c8d;
-            page-break-inside: avoid;
-        }
-
-        .mb-4 {
-            margin-bottom: 25px;
-        }
-
-        .mb-3 {
-            margin-bottom: 15px;
-        }
-
-        .container,
-        .container-fluid {
-            width: 100%;
-            max-width: 100%;
-            margin: 0 !important;
-            padding: 0 !important;
+            flex: 0 0 50%;
+            max-width: 50%;
+            padding: 0 10px;
             box-sizing: border-box;
         }
 
-        main,
-        [role="main"],
-        .main-content {
-            width: 100% !important;
-            margin: 0 !important;
-            padding: 0 !important;
-        }
-
-        .layout-content,
-        .layout-page,
-        [class*="wrapper"],
-        [class*="container"] {
-            width: 100% !important;
-            margin: 0 !important;
-            padding: 0 !important;
-            overflow: visible !important;
-        }
-
-        /* Content area */
-        @page {
-            size: A4;
-            margin: 0;
-        }
-
-        html,
-        body {
-            width: 100%;
-            margin: 0;
-            padding: 0;
-            overflow: visible;
-        }
-
-        /* Print area wrapper */
-        .container-print {
-            width: 100%;
-            margin: 0;
-            padding: 20mm;
+        .col-md-3 {
+            flex: 0 0 25%;
+            max-width: 25%;
+            padding: 0 5px;
             box-sizing: border-box;
         }
 
-        /* Page Break */
+        /* Page breaks */
         .page-break {
-            page-break-after: always;
+            page-break-before: always;
         }
 
-        /* Prevent elements from breaking */
-        .card,
-        table,
-        h5 {
+        .no-break {
             page-break-inside: avoid;
+        }
+
+        /* Print Footer */
+        .print-footer {
+            display: block !important;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #000;
+            text-align: center;
+            font-size: 10px;
+            color: #666;
+            page-break-inside: avoid;
+        }
+
+        .print-footer .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+
+        .footer-left,
+        .footer-right {
+            flex: 1;
+        }
+
+        .footer-left {
+            text-align: left;
+        }
+
+        .footer-right {
+            text-align: right;
+        }
+
+        .signature-section {
+            margin-top: 30px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .signature-box {
+            flex: 1;
+            text-align: center;
+            margin: 0 20px;
+        }
+
+        .signature-line {
+            border-top: 1px solid #000;
+            width: 150px;
+            margin: 40px auto 5px auto;
+            padding-top: 5px;
+            font-size: 9px;
+            color: #666;
         }
     }
 
-    @page {
-        size: A4;
-        margin: 15mm;
-        @bottom-center {
-            content: "Trang " counter(page) " / " counter(pages);
-        }
+    /* Screen styles - hide print elements */
+    .print-header,
+    .print-summary,
+    .print-footer {
+        display: none;
     }
 </style>
