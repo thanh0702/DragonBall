@@ -24,14 +24,6 @@
         </div>
     </div>
     <div class="col-md-3">
-        <div class="card bg-danger text-white">
-            <div class="card-body">
-                <h5 class="card-title">Hết hàng</h5>
-                <h3 class="mb-0">{{ $outOfStockProducts }}</h3>
-            </div>
-        </div>
-    </div>
-    <div class="col-md-3">
         <div class="card bg-warning text-dark">
             <div class="card-body">
                 <h5 class="card-title">Sắp hết hàng</h5>
@@ -155,55 +147,6 @@
         @else
             <div class="alert alert-info">
                 <i class="bi bi-info-circle"></i> Không có sản phẩm nào sắp hết hàng.
-            </div>
-        @endif
-    </div>
-</div>
-
-<!-- Sản phẩm hết hàng -->
-<div class="card">
-    <div class="card-header bg-light">
-        <h5 class="mb-0"><i class="bi bi-x-circle"></i> Sản phẩm hết hàng</h5>
-    </div>
-    <div class="card-body">
-        @php
-            $outOfStock = \App\Models\Product::where('stock_quantity', '<=', 0)->get();
-        @endphp
-
-        @if($outOfStock->count() > 0)
-            <table class="table table-striped table-hover">
-                <thead>
-                    <tr>
-                        <th>ID</th>
-                        <th>Tên sản phẩm</th>
-                        <th>Danh mục</th>
-                        <th>Giá</th>
-                        <th class="text-center">Tồn kho</th>
-                        <th>Hành động</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @foreach($outOfStock as $product)
-                        <tr>
-                            <td>{{ $product->id }}</td>
-                            <td>{{ $product->name }}</td>
-                            <td>{{ $product->category->name ?? 'N/A' }}</td>
-                            <td>{{ number_format($product->price, 0, ',', '.') }} VND</td>
-                            <td class="text-center">
-                                <span class="badge bg-danger">{{ $product->stock_quantity }}</span>
-                            </td>
-                            <td>
-                                <a href="{{ route('admin.products.edit', $product) }}" class="btn btn-sm btn-primary">
-                                    <i class="bi bi-pencil"></i> Sửa
-                                </a>
-                            </td>
-                        </tr>
-                    @endforeach
-                </tbody>
-            </table>
-        @else
-            <div class="alert alert-success">
-                <i class="bi bi-check-circle"></i> Tất cả sản phẩm đều còn hàng.
             </div>
         @endif
     </div>
