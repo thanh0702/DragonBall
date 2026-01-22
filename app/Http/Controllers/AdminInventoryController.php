@@ -263,18 +263,18 @@ class AdminInventoryController extends Controller
             ->paginate(20);
 
         $summary = [
-            'total_import' => InventoryTransaction::where('type', InventoryTransaction::TYPE_IMPORT)
+            'total_import' => (int)(InventoryTransaction::where('type', InventoryTransaction::TYPE_IMPORT)
                 ->whereBetween('performed_at', [$startDate, $endDate])
-                ->sum('quantity'),
-            'total_export' => InventoryTransaction::where('type', InventoryTransaction::TYPE_EXPORT)
+                ->sum('quantity') ?? 0),
+            'total_export' => (int)(InventoryTransaction::where('type', InventoryTransaction::TYPE_EXPORT)
                 ->whereBetween('performed_at', [$startDate, $endDate])
-                ->sum('quantity'),
-            'total_transfer' => InventoryTransaction::where('type', InventoryTransaction::TYPE_TRANSFER)
+                ->sum('quantity') ?? 0),
+            'total_transfer' => (int)(InventoryTransaction::where('type', InventoryTransaction::TYPE_TRANSFER)
                 ->whereBetween('performed_at', [$startDate, $endDate])
-                ->sum('quantity'),
-            'total_damage' => InventoryTransaction::where('type', InventoryTransaction::TYPE_DAMAGE)
+                ->sum('quantity') ?? 0),
+            'total_damage' => (int)(InventoryTransaction::where('type', InventoryTransaction::TYPE_DAMAGE)
                 ->whereBetween('performed_at', [$startDate, $endDate])
-                ->sum('quantity'),
+                ->sum('quantity') ?? 0),
         ];
 
         return view('admin.inventory.reports', compact('transactions', 'summary', 'startDate', 'endDate'));
