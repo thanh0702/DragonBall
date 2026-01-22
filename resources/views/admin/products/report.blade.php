@@ -18,6 +18,16 @@
     </button>
 </div>
 
+<!-- Print Header (chỉ hiển thị khi in) -->
+<div class="print-header" style="display: none;">
+    <h1>SHOP THỜI TRANG</h1>
+    <p>Báo Cáo Quản Lý Sản Phẩm</p>
+    <p style="font-size: 11px; margin-top: 8px;">
+        Từ ngày: <strong>{{ $startDate->format('d/m/Y') }}</strong> đến <strong>{{ $endDate->format('d/m/Y') }}</strong>
+    </p>
+    <p style="font-size: 11px;">Ngày in: {{ now()->format('d/m/Y H:i') }}</p>
+</div>
+
 <!-- Date Filter -->
 <div class="card mb-4">
     <div class="card-body">
@@ -57,6 +67,26 @@
 </div>
 
 <!-- Thống kê tổng quan -->
+<div class="print-meta" style="display: none;">
+    <div class="print-meta-item">
+        <label>Tổng sản phẩm</label>
+        <span class="value">{{ $totalProducts }}</span>
+    </div>
+    <div class="print-meta-item">
+        <label>Sắp hết hàng</label>
+        <span class="value">{{ $lowStockProducts }}</span>
+    </div>
+    <div class="print-meta-item">
+        <label>Đơn hàng thành công</label>
+        <span class="value">{{ $successfulOrders }}</span>
+    </div>
+    <div class="print-meta-item">
+        <label>Tổng doanh thu</label>
+        <span class="value">{{ number_format($totalRevenue / 1000000, 1) }}M VND</span>
+    </div>
+</div>
+
+<!-- Thống kê tổng quan (web) -->
 <div class="row mb-4">
     <div class="col-md-3">
         <div class="card bg-primary text-white">
@@ -274,31 +304,258 @@
         <i class="bi bi-arrow-left"></i> Quay lại danh sách sản phẩm
     </a>
 </div>
+
+<!-- Print Footer -->
+<div class="print-footer" style="display: none;">
+    <p><strong>SHOP THỜI TRANG</strong></p>
+    <p>Báo cáo được in vào lúc: {{ now()->format('d/m/Y H:i:s') }}</p>
+    <p style="margin-top: 10px; font-size: 10px; color: #999;">--- Kết thúc báo cáo ---</p>
+</div>
+
 @endsection
 
 <style>
     @media print {
-        .breadcrumb,
-        .btn,
-        form {
-            display: none !important;
+        * {
+            margin: 0;
+            padding: 0;
         }
-        
+
         body {
             background: white;
+            font-family: 'Arial', sans-serif;
+            color: #333;
+            line-height: 1.5;
         }
-        
+
+        .breadcrumb,
+        .btn,
+        form,
+        .card-header .btn,
+        a {
+            display: none !important;
+        }
+
+        /* Print Header */
+        .print-header {
+            text-align: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #333;
+        }
+
+        .print-header h1 {
+            font-size: 24px;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        .print-header p {
+            font-size: 12px;
+            margin: 3px 0;
+            color: #666;
+        }
+
+        .print-meta {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 25px;
+            page-break-inside: avoid;
+        }
+
+        .print-meta-item {
+            text-align: center;
+            padding: 12px;
+            border: 1px solid #ddd;
+            background: #f9f9f9;
+        }
+
+        .print-meta-item label {
+            display: block;
+            font-size: 11px;
+            color: #666;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        .print-meta-item .value {
+            display: block;
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        h2 {
+            display: none;
+        }
+
+        h5 {
+            font-size: 14px;
+            margin-top: 15px;
+            margin-bottom: 10px;
+            page-break-after: avoid;
+            border-bottom: 2px solid #007bff;
+            padding-bottom: 5px;
+        }
+
         .card {
             page-break-inside: avoid;
             border: 1px solid #ddd;
+            margin-bottom: 20px;
+            page-break-after: auto;
         }
-        
+
+        .card-header {
+            background: #f8f9fa !important;
+            border-bottom: 2px solid #ddd;
+            padding: 10px;
+        }
+
+        .card-body {
+            padding: 10px;
+        }
+
         .table {
+            font-size: 11px;
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 15px;
+        }
+
+        .table thead {
+            background: #e9ecef;
+            border-bottom: 2px solid #333;
+        }
+
+        .table th {
+            padding: 8px;
+            text-align: left;
+            font-weight: bold;
+            border: 1px solid #ddd;
+        }
+
+        .table td {
+            padding: 6px 8px;
+            border: 1px solid #ddd;
+        }
+
+        .table tbody tr:nth-child(odd) {
+            background: #f9f9f9;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 3px 8px;
+            font-size: 10px;
+            border-radius: 3px;
+            font-weight: bold;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .text-end {
+            text-align: right;
+        }
+
+        .text-muted {
+            color: #666;
+        }
+
+        .alert {
+            padding: 10px;
+            margin-bottom: 10px;
+            border: 1px solid #ddd;
+            border-radius: 3px;
+        }
+
+        .alert-info {
+            background: #e7f3ff;
+            border-color: #b3d9ff;
+        }
+
+        .alert-success {
+            background: #dff0d8;
+            border-color: #c6e9b5;
+        }
+
+        .row {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .row.mb-4 {
+            margin-bottom: 25px;
+        }
+
+        .col-md-6 {
+            page-break-inside: avoid;
+        }
+
+        /* Print Footer */
+        .print-footer {
+            margin-top: 30px;
+            padding-top: 15px;
+            border-top: 2px solid #333;
+            text-align: center;
+            font-size: 11px;
+            color: #666;
+        }
+
+        /* Report Information */
+        .report-info {
+            background: #f0f0f0;
+            padding: 12px;
+            margin-bottom: 20px;
+            border-left: 4px solid #007bff;
             font-size: 12px;
         }
-        
-        h2, h5, h6 {
-            page-break-after: avoid;
+
+        /* Page Break */
+        .page-break {
+            page-break-after: always;
+        }
+
+        /* Prevent elements from breaking */
+        .card,
+        table,
+        h5 {
+            page-break-inside: avoid;
+        }
+
+        /* Print spacing */
+        .mb-4 {
+            margin-bottom: 20px;
+        }
+
+        .mb-3 {
+            margin-bottom: 15px;
+        }
+
+        /* Hide navbar, breadcrumb when printing */
+        nav,
+        .breadcrumb,
+        .d-flex.justify-content-between {
+            display: none;
+        }
+
+        /* Adjust container for printing */
+        .container-fluid,
+        body {
+            max-width: 100%;
+            margin: 0;
+            padding: 20px;
+        }
+    }
+
+    @page {
+        size: A4;
+        margin: 15mm;
+        @bottom-center {
+            content: "Trang " counter(page) " / " counter(pages);
         }
     }
 </style>
