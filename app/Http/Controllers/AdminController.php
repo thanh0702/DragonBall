@@ -5,12 +5,15 @@ namespace App\Http\Controllers;
 use App\Models\Banner;
 use App\Models\Category;
 use App\Models\Product;
+use App\Models\Order;
+use App\Models\OrderItem;
 use App\Models\QrCode;
 use App\Models\ChatMessage;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 use Cloudinary\Api\Upload\UploadApi;
 use Cloudinary\Configuration\Configuration;
+use Carbon\Carbon;
 
 class AdminController extends Controller
 {
@@ -279,13 +282,16 @@ class AdminController extends Controller
         return redirect()->route('admin.products.index')->with('success', 'Product deleted successfully!');
     }
 
-    public function productReport()
+    public function productReport(Request $request)
     {
+        // Lấy tham số ngày từ request
+        $startDate = $request->input('start_date') ? Carbon::parse($request->input('start_date'))->startOfDay() : Carbon::now()->startOfDay();
+        $endDate = $request->input('end_date') ? Carbon::parse($request->input('end_date'))->endOfDay() : Carbon::now()->endOfDay();
+        
         // Load tất cả sản phẩm cùng category
         $allProducts = Product::with('category')->get();
         
         $totalProducts = $allProducts->count();
-        $outOfStockProducts = $allProducts->where('stock_quantity', '<=', 0)->count();
         $lowStockProducts = $allProducts->where('stock_quantity', '>', 0)->where('stock_quantity', '<=', 10)->count();
         
         // Tính giá trị hàng tồn kho
@@ -304,7 +310,7 @@ class AdminController extends Controller
                 ];
             })->values();
         
-        // Sản phẩm sắp hết hàng
+        // Sản phẩm sắp hết hàng (≤10 cái)
         $almostOutOfStock = $allProducts
             ->filter(function($product) {
                 return $product->stock_quantity > 0 && $product->stock_quantity <= 10;
@@ -313,17 +319,80 @@ class AdminController extends Controller
             ->take(10)
             ->values();
         
-        // Sản phẩm có giá cao nhất
-        $topPriceProducts = $allProducts->sortByDesc('price')->take(10)->values();
+        // Sản phẩm được bán chạy (Top 10 - số lượng bán trong khoảng thời gian)
+        $completedOrders = Order::whereIn('status', [Order::STATUS_COMPLETED, Order::STATUS_PAID])
+            ->whereBetween('created_at', [$startDate, $endDate])
+            ->with('orderItems.product')
+            ->get();
+        
+        $bestSellingMap = [];
+        foreach ($completedOrders as $order) {
+            foreach ($order->orderItems as $item) {
+                if (!isset($bestSellingMap[$item->product_id])) {
+                    $bestSellingMap[$item->product_id] = [
+                        'product' => $item->product,
+                        'quantity' => 0,
+                        'revenue' => 0
+                    ];
+                }
+                $bestSellingMap[$item->product_id]['quantity'] += $item->quantity;
+                $bestSellingMap[$item->product_id]['revenue'] += $item->price * $item->quantity;
+            }
+        }
+        
+        $bestSellingProducts = collect($bestSellingMap)
+            ->sortByDesc('quantity')
+            ->take(10)
+            ->values();
+        
+        // Sản phẩm được tạo trong khoảng thời gian
+        $productsCreatedInRange = $allProducts->filter(function($product) use ($startDate, $endDate) {
+            return $product->created_at >= $startDate && $product->created_at <= $endDate;
+        })->count();
+        
+        // Tổng số đơn hàng thành công trong khoảng thời gian
+        $successfulOrders = $completedOrders->count();
+        
+        // Tổng doanh thu trong khoảng thời gian
+        $totalRevenue = $completedOrders->sum('total_amount');
+        
+        // Sản phẩm đã bán theo ngày
+        $soldByDay = Order::whereIn('status', [Order::STATUS_COMPLETED, Order::STATUS_PAID])
+            ->whereBetween('created_at', [$startDate, $endDate])
+            ->with('orderItems.product')
+            ->get()
+            ->groupBy(function($order) {
+                return $order->created_at->format('d/m/Y');
+            })
+            ->map(function($ordersByDay) {
+                $totalQty = 0;
+                $totalAmount = 0;
+                foreach ($ordersByDay as $order) {
+                    foreach ($order->orderItems as $item) {
+                        $totalQty += $item->quantity;
+                        $totalAmount += $item->price * $item->quantity;
+                    }
+                }
+                return [
+                    'quantity' => $totalQty,
+                    'amount' => $totalAmount,
+                    'orders' => $ordersByDay->count()
+                ];
+            });
         
         return view('admin.products.report', compact(
             'totalProducts',
-            'outOfStockProducts',
             'lowStockProducts',
             'inventoryValue',
             'productsByCategory',
             'almostOutOfStock',
-            'topPriceProducts'
+            'bestSellingProducts',
+            'productsCreatedInRange',
+            'successfulOrders',
+            'totalRevenue',
+            'soldByDay',
+            'startDate',
+            'endDate'
         ));
     }
 
