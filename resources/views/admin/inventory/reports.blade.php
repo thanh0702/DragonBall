@@ -14,25 +14,59 @@
     <div class="card mb-4">
         <div class="card-body">
             <form method="GET" class="row g-3">
-                <div class="col-md-3">
+                <div class="col-md-2">
                     <label for="start_date" class="form-label">Từ Ngày</label>
                     <input type="date" name="start_date" id="start_date" class="form-control" 
                            value="{{ $startDate->format('Y-m-d') }}">
                 </div>
-                <div class="col-md-3">
+                <div class="col-md-2">
                     <label for="end_date" class="form-label">Đến Ngày</label>
                     <input type="date" name="end_date" id="end_date" class="form-control" 
                            value="{{ $endDate->format('Y-m-d') }}">
                 </div>
-                <div class="col-md-3">
+                <div class="col-md-8">
                     <label>&nbsp;</label>
-                    <button type="submit" class="btn btn-primary w-100">
-                        <i class="bi bi-search"></i> Lọc
-                    </button>
+                    <div class="btn-group w-100" role="group">
+                        <button type="button" class="btn btn-outline-secondary" onclick="setDateRange(7)">
+                            7 Ngày
+                        </button>
+                        <button type="button" class="btn btn-outline-secondary" onclick="setDateRange(30)">
+                            30 Ngày
+                        </button>
+                        <button type="button" class="btn btn-outline-secondary" onclick="setDateRange(90)">
+                            90 Ngày
+                        </button>
+                        <button type="submit" class="btn btn-primary flex-grow-1">
+                            <i class="bi bi-search"></i> Lọc
+                        </button>
+                    </div>
                 </div>
             </form>
         </div>
     </div>
+
+    <script>
+        function setDateRange(days) {
+            const endDate = new Date();
+            const startDate = new Date(endDate);
+            startDate.setDate(startDate.getDate() - days);
+
+            document.getElementById('start_date').value = formatDate(startDate);
+            document.getElementById('end_date').value = formatDate(endDate);
+        }
+
+        function formatDate(date) {
+            const year = date.getFullYear();
+            const month = String(date.getMonth() + 1).padStart(2, '0');
+            const day = String(date.getDate()).padStart(2, '0');
+            return `${year}-${month}-${day}`;
+        }
+
+        // Mặc định: lọc 7 ngày gần nhất khi load trang lần đầu
+        if (!new URLSearchParams(window.location.search).has('start_date')) {
+            setDateRange(7);
+        }
+    </script>
 
     <!-- Summary Stats -->
     <div class="row mb-4">

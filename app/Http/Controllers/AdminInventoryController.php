@@ -254,8 +254,8 @@ class AdminInventoryController extends Controller
     // Báo Cáo
     public function reports(Request $request)
     {
-        $startDate = $request->input('start_date') ? Carbon::parse($request->input('start_date')) : Carbon::now()->subMonth();
-        $endDate = $request->input('end_date') ? Carbon::parse($request->input('end_date')) : Carbon::now();
+        $startDate = $request->input('start_date') ? Carbon::parse($request->input('start_date'))->startOfDay() : Carbon::now()->subMonth()->startOfDay();
+        $endDate = $request->input('end_date') ? Carbon::parse($request->input('end_date'))->endOfDay() : Carbon::now()->endOfDay();
 
         $transactions = InventoryTransaction::whereBetween('performed_at', [$startDate, $endDate])
             ->with('product', 'warehouse')
