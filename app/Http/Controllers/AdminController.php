@@ -285,20 +285,22 @@ class AdminController extends Controller
         $outOfStockProducts = Product::where('stock_quantity', '<=', 0)->count();
         $lowStockProducts = Product::where('stock_quantity', '>', 0)->where('stock_quantity', '<=', 10)->count();
         
-        // Tính giá trị hàng tồn kho
-        $inventoryValue = Product::selectRaw('COALESCE(SUM(price * stock_quantity), 0) as total_value')->first();
+        // Tính giá trị hàng tồn kho - lấy tất cả rồi tính
+        $allProducts = Product::all();
+        $totalValue = $allProducts->sum(function($product) {
+            return $product->price * $product->stock_quantity;
+        });
+        $inventoryValue = (object)['total_value' => $totalValue];
         
         // Sản phẩm theo danh mục
-        $productsByCategory = Product::with('category')
-            ->selectRaw('category_id, COUNT(*) as count')
+        $productsByCategory = Product::with('category')->get()
             ->groupBy('category_id')
-            ->get()
-            ->map(function($item) {
+            ->map(function($items) {
                 return [
-                    'category' => $item->category->name ?? 'N/A',
-                    'count' => $item->count
+                    'category' => $items->first()->category->name ?? 'N/A',
+                    'count' => $items->count()
                 ];
-            });
+            })->values();
         
         // Sản phẩm sắp hết hàng
         $almostOutOfStock = Product::where('stock_quantity', '>', 0)
