@@ -535,8 +535,9 @@
         .container-fluid {
             width: 100%;
             max-width: 100%;
-            margin: 0;
-            padding: 20px;
+            margin: 0 !important;
+            padding: 0 !important;
+            box-sizing: border-box;
         }
 
         main,
@@ -544,7 +545,39 @@
         .main-content {
             width: 100% !important;
             margin: 0 !important;
-            padding: 20px !important;
+            padding: 0 !important;
+        }
+
+        .layout-content,
+        .layout-page,
+        [class*="wrapper"],
+        [class*="container"] {
+            width: 100% !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            overflow: visible !important;
+        }
+
+        /* Content area */
+        @page {
+            size: A4;
+            margin: 0;
+        }
+
+        html,
+        body {
+            width: 100%;
+            margin: 0;
+            padding: 0;
+            overflow: visible;
+        }
+
+        /* Print area wrapper */
+        .container-print {
+            width: 100%;
+            margin: 0;
+            padding: 20mm;
+            box-sizing: border-box;
         }
 
         /* Page Break */
