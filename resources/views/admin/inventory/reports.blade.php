@@ -136,10 +136,225 @@
 </div>
 
 <style>
+    /* Bản in */
     @media print {
-        .btn, .pagination, .form-control {
+        /* Ẩn các phần không cần in */
+        body {
+            background: white !important;
+            margin: 0 !important;
+            padding: 0 !important;
+        }
+
+        .sidebar, header, .pagination, .btn, form, input {
             display: none !important;
         }
+
+        .content {
+            margin-left: 0 !important;
+            padding: 0 !important;
+        }
+
+        .container-fluid {
+            max-width: 100% !important;
+            padding: 20mm !important;
+        }
+
+        /* Chỉnh print */
+        @page {
+            size: A4;
+            margin: 10mm;
+        }
+
+        /* Tiêu đề báo cáo */
+        .print-header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #333;
+            padding-bottom: 15px;
+        }
+
+        .print-header h1 {
+            margin: 0 0 5px 0;
+            font-size: 28px;
+            color: #000;
+        }
+
+        .print-header p {
+            margin: 5px 0;
+            font-size: 12px;
+            color: #666;
+        }
+
+        .report-period {
+            text-align: right;
+            font-size: 12px;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        /* Thống kê */
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-bottom: 30px;
+            page-break-inside: avoid;
+        }
+
+        .summary-box {
+            border: 1px solid #333;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .summary-box h6 {
+            margin: 0 0 10px 0;
+            font-size: 11px;
+            font-weight: bold;
+            color: #333;
+            text-transform: uppercase;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 8px;
+        }
+
+        .summary-box h3 {
+            margin: 0;
+            font-size: 24px;
+            font-weight: bold;
+            color: #000;
+        }
+
+        /* Bảng */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            font-size: 11px;
+        }
+
+        table thead {
+            background-color: #f5f5f5;
+        }
+
+        table th {
+            border: 1px solid #333;
+            padding: 10px;
+            text-align: left;
+            font-weight: bold;
+            color: #000;
+        }
+
+        table td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            color: #000;
+        }
+
+        table tbody tr:nth-child(even) {
+            background-color: #fafafa;
+        }
+
+        table tbody tr:nth-child(odd) {
+            background-color: #fff;
+        }
+
+        /* Badge in không màu */
+        .badge {
+            border: 1px solid #000 !important;
+            background-color: #f5f5f5 !important;
+            color: #000 !important;
+            padding: 3px 6px;
+            font-size: 10px;
+        }
+
+        /* Footer */
+        .print-footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #333;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            font-size: 11px;
+        }
+
+        .footer-left {
+            flex: 1;
+            text-align: left;
+        }
+
+        .footer-right {
+            flex: 1;
+            text-align: right;
+        }
+
+        .signature-line {
+            margin-top: 30px;
+            height: 40px;
+            border-top: 1px solid #000;
+            text-align: center;
+            font-size: 11px;
+            color: #666;
+            padding-top: 5px;
+        }
+
+        /* Không in các link */
+        a {
+            text-decoration: none !important;
+            color: #000 !important;
+        }
+
+        /* Tránh cắt giữa bảng */
+        .card, .table-responsive {
+            page-break-inside: avoid;
+        }
+    }
+
+    /* CSS cho màn hình */
+    .print-header {
+        display: none;
+    }
+
+    .print-footer {
+        display: none;
+    }
+
+    .report-period {
+        display: none;
     }
 </style>
+
+<!-- In được ẩn - Chỉ hiện khi in -->
+<div class="d-none">
+    <div class="print-header">
+        <h1>📋 BÁOCHOCÁO KHO HÀNG</h1>
+        <p>Shop Thời Trang Online</p>
+    </div>
+    <div class="report-period">
+        <p>Từ ngày: <strong>{{ $startDate->format('d/m/Y') }}</strong> đến <strong>{{ $endDate->format('d/m/Y') }}</strong></p>
+        <p>Ngày in: {{ now()->format('d/m/Y H:i') }}</p>
+    </div>
+
+    <div class="summary-grid">
+        <div class="summary-box">
+            <h6>Tổng Nhập Kho</h6>
+            <h3>{{ number_format($summary['total_import']) }}</h3>
+        </div>
+        <div class="summary-box">
+            <h6>Tổng Xuất Kho</h6>
+            <h3>{{ number_format($summary['total_export']) }}</h3>
+        </div>
+        <div class="summary-box">
+            <h6>Tổng Chuyển Kho</h6>
+            <h3>{{ number_format($summary['total_transfer']) }}</h3>
+        </div>
+        <div class="summary-box">
+            <h6>Tổng Hư Hỏng</h6>
+            <h3>{{ number_format($summary['total_damage']) }}</h3>
+        </div>
+    </div>
+
+    <div style="page-break-after: always;"></div>
+</div>
+
 @endsection
