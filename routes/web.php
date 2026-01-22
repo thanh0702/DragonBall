@@ -99,6 +99,7 @@ Route::middleware(['auth', 'admin'])->group(function () {
 
     // Product management
     Route::get('/admin/products', [App\Http\Controllers\AdminController::class, 'indexProducts'])->name('admin.products.index');
+    Route::get('/admin/products/report', [App\Http\Controllers\AdminController::class, 'productReport'])->name('admin.products.report');
     Route::get('/admin/products/create', [App\Http\Controllers\AdminController::class, 'createProduct'])->name('admin.products.create');
     Route::post('/admin/products', [App\Http\Controllers\AdminController::class, 'storeProduct'])->name('admin.products.store');
     Route::get('/admin/products/{product}/edit', [App\Http\Controllers\AdminController::class, 'editProduct'])->name('admin.products.edit');

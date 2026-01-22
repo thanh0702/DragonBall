@@ -279,6 +279,48 @@ class AdminController extends Controller
         return redirect()->route('admin.products.index')->with('success', 'Product deleted successfully!');
     }
 
+    public function productReport()
+    {
+        $totalProducts = Product::count();
+        $outOfStockProducts = Product::where('stock_quantity', '<=', 0)->count();
+        $lowStockProducts = Product::where('stock_quantity', '>', 0)->where('stock_quantity', '<=', 10)->count();
+        
+        // Tính giá trị hàng tồn kho
+        $inventoryValue = Product::selectRaw('COALESCE(SUM(price * stock_quantity), 0) as total_value')->first();
+        
+        // Sản phẩm theo danh mục
+        $productsByCategory = Product::with('category')
+            ->selectRaw('category_id, COUNT(*) as count')
+            ->groupBy('category_id')
+            ->get()
+            ->map(function($item) {
+                return [
+                    'category' => $item->category->name ?? 'N/A',
+                    'count' => $item->count
+                ];
+            });
+        
+        // Sản phẩm sắp hết hàng
+        $almostOutOfStock = Product::where('stock_quantity', '>', 0)
+            ->where('stock_quantity', '<=', 10)
+            ->orderBy('stock_quantity', 'asc')
+            ->take(10)
+            ->get();
+        
+        // Sản phẩm có giá cao nhất
+        $topPriceProducts = Product::orderBy('price', 'desc')->take(10)->get();
+        
+        return view('admin.products.report', compact(
+            'totalProducts',
+            'outOfStockProducts',
+            'lowStockProducts',
+            'inventoryValue',
+            'productsByCategory',
+            'almostOutOfStock',
+            'topPriceProducts'
+        ));
+    }
+
     public function editCategory(Category $category)
     {
         return view('admin.categories.edit', compact('category'));

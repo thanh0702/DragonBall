@@ -41,6 +41,9 @@
         </form>
     </div>
     <div class="col-md-4 text-end">
+        <a href="{{ route('admin.products.report') }}" class="btn btn-info me-2">
+            <i class="bi bi-bar-chart"></i> Báo cáo
+        </a>
         <a href="{{ route('admin.products.create') }}" class="btn btn-primary">Thêm sản phẩm mới</a>
     </div>
 </div>
