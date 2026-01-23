@@ -59,6 +59,23 @@
                     </div>
                 </div>
 
+                @if($order->payment_method == 'transfer')
+                    <div class="row mt-3">
+                        <div class="col-12">
+                            <h6>Bank Transfer Information</h6>
+                            @php
+                                $qrContent = 'Order ID: ' . $order->_id;
+                                $amount = intval($order->total_amount);
+                                $accountNumber = '9624762B70';
+                                $bankCode = 'MBBank';
+                                $qrUrl = "https://qr.sepay.vn/img?acc={$accountNumber}&bank={$bankCode}&amount={$amount}&des=" . urlencode($qrContent) . "&template=print&download=0";
+                            @endphp
+                            <img src="{{ $qrUrl }}" alt="VietQR" style="max-width: 200px;">
+                            <p><strong>Transfer Content:</strong> {{ $qrContent }} - Amount: ${{ number_format($order->total_amount, 2) }}</p>
+                        </div>
+                    </div>
+                @endif
+
                 @if($order->status == 'pending')
                     <div class="row mt-3">
                         <div class="col-12 text-center">
