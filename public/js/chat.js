@@ -16,6 +16,22 @@ document.addEventListener('DOMContentLoaded', function() {
         chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
     }
 
+    function typeMessage(content, type) {
+        const messageDiv = document.createElement('div');
+        messageDiv.className = `message ${type}`;
+        chatbotMessages.appendChild(messageDiv);
+        let index = 0;
+        const interval = setInterval(() => {
+            if (index < content.length) {
+                messageDiv.textContent += content[index];
+                index++;
+                chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+            } else {
+                clearInterval(interval);
+            }
+        }, 50); // Adjust speed here, 50ms per character
+    }
+
     function showTyping() {
         typingIndicator.style.display = 'block';
         chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
@@ -51,16 +67,16 @@ document.addEventListener('DOMContentLoaded', function() {
                 sendMessage.disabled = false;
 
                 if (data.success) {
-                    setTimeout(() => addMessage(data.response, 'bot'), 500);
+                    setTimeout(() => typeMessage(data.response, 'bot'), 500);
                 } else {
-                    setTimeout(() => addMessage(data.response || 'Xin lỗi, có lỗi xảy ra. Vui lòng thử lại.', 'bot'), 500);
+                    setTimeout(() => typeMessage(data.response || 'Xin lỗi, có lỗi xảy ra. Vui lòng thử lại.', 'bot'), 500);
                 }
             })
             .catch(error => {
                 hideTyping();
                 sendMessage.disabled = false;
                 console.error('Error:', error);
-                setTimeout(() => addMessage('Xin lỗi, không thể kết nối đến máy chủ. Vui lòng thử lại sau.', 'bot'), 500);
+                setTimeout(() => typeMessage('Xin lỗi, không thể kết nối đến máy chủ. Vui lòng thử lại sau.', 'bot'), 500);
             });
         }
     }
