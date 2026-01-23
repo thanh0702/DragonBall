@@ -24,7 +24,7 @@ class ChatController extends Controller
             $userName = $user ? $user->name : 'Khách';
 
             // Get products for context
-            $products = Product::with('category', 'warehouseStocks')->limit(10)->get(['category_id', 'name', 'price', 'description', 'stock_quantity', 'size', 'slug', 'images']);
+            $products = Product::with('category', 'warehouseStocks')->limit(50)->get(['category_id', 'name', 'price', 'description', 'stock_quantity', 'size', 'slug', 'images']);
             $productContext = $products->map(function($product) {
                 $sizeInfo = $product->size ? " - Kích thước: {$product->size}" : "";
                 $categoryInfo = $product->category ? " (Danh mục: {$product->category->name})" : "";
