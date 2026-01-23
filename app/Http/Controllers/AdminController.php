@@ -665,11 +665,12 @@ class AdminController extends Controller
                 $cartItem->save();
             } else {
                 $cartItem = new CartItem([
+                    'cart_id' => $cart->_id,
                     'product_id' => $productId,
                     'quantity' => $quantity,
                     'size' => $size,
                 ]);
-                $cart->items()->save($cartItem);
+                $cartItem->save();
             }
 
             return response()->json([
