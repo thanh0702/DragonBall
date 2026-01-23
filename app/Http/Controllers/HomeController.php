@@ -156,7 +156,13 @@ class HomeController extends Controller
         }
 
         $order->load('orderItems.product');
-        return view('account.order_details', compact('order'));
+
+        $user = auth()->user();
+        $wishlistCount = Wishlist::where('user_id', $user->id)->count();
+        $cart = Cart::where('user_id', $user->id)->with('items')->first();
+        $cartCount = $cart ? $cart->items->sum('quantity') : 0;
+
+        return view('account.order_details', compact('order', 'wishlistCount', 'cartCount'));
     }
 
     public function cancelOrder(Order $order)
@@ -311,7 +317,7 @@ class HomeController extends Controller
     public function addToCart(Request $request)
     {
         $request->validate([
-            'product_id' => 'required|exists:products,id',
+            'product_id' => 'required|exists:products,_id',
             'quantity' => 'required|integer|min:1',
             'size' => 'nullable|string|max:255',
         ]);
@@ -346,7 +352,7 @@ class HomeController extends Controller
     public function toggleWishlist(Request $request)
     {
         $request->validate([
-            'product_id' => 'required|exists:products,id',
+            'product_id' => 'required|exists:products,_id',
         ]);
 
         $user = auth()->user();
@@ -388,7 +394,7 @@ class HomeController extends Controller
     public function updateCart(Request $request)
     {
         $request->validate([
-            'cart_item_id' => 'required|exists:cart_items,id',
+            'cart_item_id' => 'required|exists:cart_items,_id',
             'quantity' => 'required|integer|min:1',
         ]);
 
@@ -421,7 +427,7 @@ class HomeController extends Controller
     public function deleteCartItem(Request $request)
     {
         $request->validate([
-            'cart_item_id' => 'required|exists:cart_items,id',
+            'cart_item_id' => 'required|exists:cart_items,_id',
         ]);
 
         $user = auth()->user();
@@ -447,13 +453,16 @@ class HomeController extends Controller
         $addresses = Address::where('user_id', $user->id)->get();
         $qrCode = QrCode::first(); // Assume first QR code for transfer
 
-        return view('checkout', compact('cartItems', 'addresses', 'qrCode'));
+        $wishlistCount = Wishlist::where('user_id', $user->id)->count();
+        $cartCount = $cartItems->sum('quantity');
+
+        return view('checkout', compact('cartItems', 'addresses', 'qrCode', 'wishlistCount', 'cartCount'));
     }
 
     public function processPayment(Request $request)
     {
         $request->validate([
-            'address_id' => 'required|exists:addresses,id',
+            'address_id' => 'required|exists:addresses,_id',
             'payment_method' => 'required|in:cash,transfer',
         ]);
 
