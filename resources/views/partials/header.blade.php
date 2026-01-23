@@ -55,11 +55,8 @@
                     <li class="nav-item"><a class="nav-link" href="/cart">CART</a></li>
                     <li class="nav-item"><a class="nav-link" href="/about">ABOUT</a></li>
                     <li class="nav-item"><a class="nav-link" href="/contact">CONTACT</a></li>
-                    @if(Auth::check() && Auth::user()->is_admin)
-                    <li class="nav-item"><a class="nav-link" href="{{ route('admin.dashboard') }}">ADMIN</a></li>
-                    @endif
-                    @if(Auth::check() && Auth::user()->is_employee)
-                    <li class="nav-item"><a class="nav-link" href="{{ route('employee.sales') }}">EMPLOYEE</a></li>
+                    @if(Auth::check() && (Auth::user()->isAdmin() || Auth::user()->isEmployee()))
+                    <li class="nav-item"><a class="nav-link" href="{{ Auth::user()->isAdmin() ? route('admin.dashboard') : route('admin.sales') }}">ADMIN</a></li>
                     @endif
                 </ul>
                 <ul class="navbar-nav mb-2 mb-lg-0 d-flex align-items-center">
