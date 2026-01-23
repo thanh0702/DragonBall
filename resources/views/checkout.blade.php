@@ -49,6 +49,7 @@
                 <div class="card-body">
                     @php $total = 0; @endphp
                     @foreach($cartItems as $item)
+                    @if($item->product)
                     <div class="d-flex align-items-center mb-3">
                         @if ($item->product->images && is_array($item->product->images) && count($item->product->images) > 0)
                         <img src="{{ $item->product->images[0] }}" alt="{{ $item->product->name }}" class="img-thumbnail me-3" style="width: 80px; height: 80px;">
@@ -67,6 +68,7 @@
                         </div>
                     </div>
                     @php $total += $item->product->price * $item->quantity; @endphp
+                    @endif
                     @endforeach
                     <hr>
                     <div class="d-flex justify-content-between">

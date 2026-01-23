@@ -449,7 +449,9 @@ class HomeController extends Controller
     {
         $user = auth()->user();
         $cart = Cart::where('user_id', $user->id)->with('items.product')->first();
-        $cartItems = $cart ? $cart->items : collect();
+        $cartItems = $cart ? $cart->items->filter(function($item) {
+            return $item->product;
+        }) : collect();
         $addresses = Address::where('user_id', $user->id)->get();
         $qrCode = QrCode::first(); // Assume first QR code for transfer
 
@@ -472,8 +474,17 @@ class HomeController extends Controller
             return back()->with('error', 'Giỏ hàng trống.');
         }
 
+        // Filter items with valid products
+        $validItems = $cart->items->filter(function($item) {
+            return $item->product;
+        });
+
+        if ($validItems->isEmpty()) {
+            return back()->with('error', 'Giỏ hàng không có sản phẩm hợp lệ.');
+        }
+
         $address = Address::where('user_id', $user->id)->findOrFail($request->address_id);
-        $total = $cart->items->sum(function($item) {
+        $total = $validItems->sum(function($item) {
             return $item->product->price * $item->quantity;
         });
 
@@ -487,7 +498,7 @@ class HomeController extends Controller
         ]);
 
         // Create order items
-        foreach ($cart->items as $item) {
+        foreach ($validItems as $item) {
             OrderItem::create([
                 'order_id' => $order->id,
                 'product_id' => $item->product_id,
