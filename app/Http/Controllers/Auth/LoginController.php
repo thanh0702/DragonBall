@@ -25,11 +25,11 @@ class LoginController extends Controller
             $request->session()->regenerate();
 
             $user = Auth::user();
-            if ($user->is_employee) {
-                return redirect()->intended(route('employee.sales'));
-            }
-            if ($user->is_admin) {
+            if ($user->isAdmin()) {
                 return redirect()->intended(route('admin.dashboard'));
+            }
+            if ($user->isEmployee()) {
+                return redirect()->intended(route('admin.sales'));
             }
 
             return redirect()->intended('/');
