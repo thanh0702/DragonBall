@@ -30,7 +30,7 @@ document.addEventListener('DOMContentLoaded', function() {
             } else {
                 clearInterval(interval);
             }
-        }, 200); // Adjust speed here, 200ms per word
+        }, 10); // Adjust speed here, 100ms per word
     }
 
     function showTyping() {
