@@ -15,7 +15,7 @@
     <div class="col-12">
         <div class="card">
             <div class="card-header">
-                <h5 class="card-title">Shopping Cart</h5>
+                <h5 class="card-title">Shopping Cart ({{ $cart->items->sum('quantity') }} items)</h5>
                 <a href="{{ route('admin.sales') }}" class="btn btn-secondary">Continue Shopping</a>
             </div>
             <div class="card-body">
