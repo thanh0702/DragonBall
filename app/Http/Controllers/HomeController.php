@@ -11,7 +11,7 @@ use App\Models\CartItem;
 use App\Models\Wishlist;
 use App\Models\Order;
 use App\Models\OrderItem;
-use App\Models\QrCode;
+
 use App\Models\ChatMessage;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
@@ -450,15 +450,14 @@ class HomeController extends Controller
         $user = auth()->user();
         $cart = Cart::where('user_id', $user->id)->with('items.product')->first();
         $cartItems = $cart ? $cart->items->filter(function($item) {
-            return $item->product;
+            return $item->product && $item->product->price !== null;
         }) : collect();
         $addresses = Address::where('user_id', $user->id)->get();
-        $qrCode = QrCode::first(); // Assume first QR code for transfer
 
         $wishlistCount = Wishlist::where('user_id', $user->id)->count();
         $cartCount = $cartItems->sum('quantity');
 
-        return view('checkout', compact('cartItems', 'addresses', 'qrCode', 'wishlistCount', 'cartCount'));
+        return view('checkout', compact('cartItems', 'addresses', 'wishlistCount', 'cartCount'));
     }
 
     public function processPayment(Request $request)
@@ -476,7 +475,7 @@ class HomeController extends Controller
 
         // Filter items with valid products
         $validItems = $cart->items->filter(function($item) {
-            return $item->product;
+            return $item->product && $item->product->price !== null;
         });
 
         if ($validItems->isEmpty()) {

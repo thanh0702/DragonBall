@@ -46,7 +46,7 @@ class MigrateToMongo extends Command
         $this->migrateTable('qr_codes', \App\Models\QrCode::class);
 
         // Migrate receipt_qrs
-        $this->migrateTable('receipt_qrs', \App\Models\ReceiptQr::class);
+
 
         // Migrate wishlists (has user_id, product_id)
         $this->migrateTableWithForeignKey('wishlists', \App\Models\Wishlist::class, ['user_id' => 'users', 'product_id' => 'products']);

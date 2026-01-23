@@ -7,7 +7,7 @@ use App\Models\Category;
 use App\Models\Product;
 use App\Models\Order;
 use App\Models\OrderItem;
-use App\Models\QrCode;
+
 use App\Models\ChatMessage;
 use App\Models\Cart;
 use App\Models\CartItem;
@@ -57,7 +57,7 @@ class AdminController extends Controller
 
     public function showOrder(\App\Models\Order $order)
     {
-        $order->load('user', 'orderItems.product', 'receiptQrs');
+        $order->load('user', 'orderItems.product');
         return view('admin.orders.show', compact('order'));
     }
 
@@ -546,98 +546,7 @@ class AdminController extends Controller
         return redirect()->route('admin.banners.index')->with('success', 'Banner deleted successfully!');
     }
 
-    // QR Code management methods
-    public function indexQrCodes()
-    {
-        $qrCodes = QrCode::all();
-        return view('admin.qr_codes.index', compact('qrCodes'));
-    }
 
-    public function createQrCode()
-    {
-        return view('admin.qr_codes.create');
-    }
-
-    public function storeQrCode(Request $request)
-    {
-        $request->validate([
-            'content' => 'required|string',
-            'title' => 'nullable|string|max:255',
-            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:5120',
-        ]);
-
-        $imageUrl = null;
-        if ($request->hasFile('image')) {
-            try {
-                Configuration::instance()->cloud->cloudName = config('services.cloudinary.cloud_name');
-                Configuration::instance()->cloud->apiKey = config('services.cloudinary.api_key');
-                Configuration::instance()->cloud->apiSecret = config('services.cloudinary.api_secret');
-
-                $uploadApi = new UploadApi();
-                $uploadResult = $uploadApi->upload($request->file('image')->getRealPath(), [
-                    'folder' => 'qr_codes'
-                ]);
-                $imageUrl = $uploadResult['secure_url'];
-            } catch (\Exception $e) {
-                \Log::error('Image upload failed: ' . $e->getMessage());
-                return redirect()->back()->withErrors(['image' => 'The image failed to upload. Please try again.']);
-            }
-        }
-
-        QrCode::create([
-            'content' => $request->content,
-            'title' => $request->title,
-            'image' => $imageUrl,
-        ]);
-
-        return redirect()->route('admin.qr_codes.index')->with('success', 'QR Code created successfully!');
-    }
-
-    public function editQrCode(QrCode $qrCode)
-    {
-        return view('admin.qr_codes.edit', compact('qrCode'));
-    }
-
-    public function updateQrCode(Request $request, QrCode $qrCode)
-    {
-        $request->validate([
-            'content' => 'required|string',
-            'title' => 'nullable|string|max:255',
-            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:5120',
-        ]);
-
-        $imageUrl = $qrCode->image;
-        if ($request->hasFile('image')) {
-            try {
-                Configuration::instance()->cloud->cloudName = config('services.cloudinary.cloud_name');
-                Configuration::instance()->cloud->apiKey = config('services.cloudinary.api_key');
-                Configuration::instance()->cloud->apiSecret = config('services.cloudinary.api_secret');
-
-                $uploadApi = new UploadApi();
-                $uploadResult = $uploadApi->upload($request->file('image')->getRealPath(), [
-                    'folder' => 'qr_codes'
-                ]);
-                $imageUrl = $uploadResult['secure_url'];
-            } catch (\Exception $e) {
-                \Log::error('Image upload failed: ' . $e->getMessage());
-                return redirect()->back()->withErrors(['image' => 'The image failed to upload. Please try again.']);
-            }
-        }
-
-        $qrCode->update([
-            'content' => $request->content,
-            'title' => $request->title,
-            'image' => $imageUrl,
-        ]);
-
-        return redirect()->route('admin.qr_codes.index')->with('success', 'QR Code updated successfully!');
-    }
-
-    public function deleteQrCode(QrCode $qrCode)
-    {
-        $qrCode->delete();
-        return redirect()->route('admin.qr_codes.index')->with('success', 'QR Code deleted successfully!');
-    }
 
     // Chat Message management methods
     public function indexChatMessages()
@@ -1006,7 +915,7 @@ class AdminController extends Controller
     // Show order details for any order (employee management)
     public function showSalesOrder($orderId)
     {
-        $order = Order::with('orderItems.product', 'receiptQrs')->findOrFail($orderId);
+        $order = Order::with('orderItems.product')->findOrFail($orderId);
         return view('admin.order_show', compact('order'));
     }
 

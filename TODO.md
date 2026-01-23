@@ -8,5 +8,9 @@
 - [x] Merge EmployeeController sales logic into AdminController
 - [x] Update admin/layout.blade.php to conditionally show menus based on role
 - [x] Remove resources/views/employee/ directory
-- [ ] Run migration and update existing users' roles
-- [ ] Test menu visibility and access for admin and employee roles
+- [x] Remove QrCode related code
+- [x] Remove ReceiptQr related code
+- [x] Add jQuery to admin layout
+- [x] Remove QR Codes menu from layout
+- [ ] Update existing users to have role field set (admin or employee)
+- [ ] Test admin dashboard and employee sales page

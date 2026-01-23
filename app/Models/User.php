@@ -79,8 +79,5 @@ class User extends Authenticatable
         return $this->role === 'admin';
     }
 
-    public function receiptQrs()
-    {
-        return $this->hasMany(ReceiptQr::class);
-    }
+
 }

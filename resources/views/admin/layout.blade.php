@@ -8,6 +8,7 @@
     <!-- Bootstrap & Icons -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" />
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 
     <style>
         body {
@@ -216,12 +217,7 @@
                 </ul>
             </li>
 
-            <!-- QR Codes -->
-            <li class="{{ request()->routeIs('admin.qr_codes.*') ? 'active' : '' }}">
-                <a href="{{ route('admin.qr_codes.index') }}">
-                    <span><i class="bi bi-qr-code"></i> QR Codes</span>
-                </a>
-            </li>
+
             @endif
 
             <!-- Warehouse & Inventory Management -->

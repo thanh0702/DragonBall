@@ -135,12 +135,7 @@ Route::middleware(['auth', StaffMiddleware::class])->group(function () {
     Route::delete('/admin/banners/{banner}', [App\Http\Controllers\AdminController::class, 'deleteBanner'])->name('admin.banners.delete');
 
     // QR Code management
-    Route::get('/admin/qr_codes', [App\Http\Controllers\AdminController::class, 'indexQrCodes'])->name('admin.qr_codes.index');
-    Route::get('/admin/qr_codes/create', [App\Http\Controllers\AdminController::class, 'createQrCode'])->name('admin.qr_codes.create');
-    Route::post('/admin/qr_codes', [App\Http\Controllers\AdminController::class, 'storeQrCode'])->name('admin.qr_codes.store');
-    Route::get('/admin/qr_codes/{qrCode}/edit', [App\Http\Controllers\AdminController::class, 'editQrCode'])->name('admin.qr_codes.edit');
-    Route::put('/admin/qr_codes/{qrCode}', [App\Http\Controllers\AdminController::class, 'updateQrCode'])->name('admin.qr_codes.update');
-    Route::delete('/admin/qr_codes/{qrCode}', [App\Http\Controllers\AdminController::class, 'deleteQrCode'])->name('admin.qr_codes.delete');
+
 
     // Order management
     Route::get('/admin/orders', [App\Http\Controllers\AdminController::class, 'indexOrders'])->name('admin.orders.index');
