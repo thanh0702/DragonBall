@@ -91,7 +91,7 @@
     </style>
 </head>
 <body>
-    @include('partials.header')
+
 
     <!-- Sidebar -->
     <div class="sidebar">

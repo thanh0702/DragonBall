@@ -12,5 +12,8 @@
 - [x] Remove ReceiptQr related code
 - [x] Add jQuery to admin layout
 - [x] Remove QR Codes menu from layout
+- [x] Fix product slug uniqueness to prevent wrong product display
+- [x] Run php artisan products:update-slugs to update existing products with duplicate slugs
+- [x] Remove partials.header from admin layout to fix undefined variables
 - [ ] Update existing users to have role field set (admin or employee)
 - [ ] Test admin dashboard and employee sales page

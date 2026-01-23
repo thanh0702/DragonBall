@@ -641,7 +641,7 @@ class AdminController extends Controller
     {
         try {
             $request->validate([
-                'product_id' => 'required|exists:products,_id',
+                'product_id' => 'required|string',
                 'quantity' => 'sometimes|integer|min:1',
                 'size' => 'sometimes|string|nullable',
             ]);
