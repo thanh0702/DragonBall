@@ -22,8 +22,7 @@ class User extends Authenticatable
         'email',
         'mobile',
         'password',
-        'is_admin',
-        'is_employee',
+        'role',
         'shift_notes',
     ];
 
@@ -47,14 +46,12 @@ class User extends Authenticatable
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
-            'is_admin' => 'boolean',
-            'is_employee' => 'boolean',
         ];
     }
 
     public function isEmployee()
     {
-        return $this->is_employee;
+        return $this->role === 'employee';
     }
 
     public function carts()
@@ -74,7 +71,7 @@ class User extends Authenticatable
 
     public function isAdmin()
     {
-        return $this->is_admin;
+        return $this->role === 'admin';
     }
 
     public function receiptQrs()

@@ -7,6 +7,7 @@ use App\Http\Controllers\AdminUserController;
 use App\Http\Controllers\EmployeeController;
 use App\Http\Controllers\AdminWarehouseController;
 use App\Http\Controllers\AdminInventoryController;
+use App\Http\Middleware\StaffMiddleware;
 use App\Http\Middleware\EmployeeMiddleware;
 use Illuminate\Support\Facades\Route;
 
@@ -79,8 +80,25 @@ Route::post('/chat/save', [App\Http\Controllers\HomeController::class, 'saveChat
     });
 });
 
-Route::middleware(['auth', 'admin'])->group(function () {
+Route::middleware(['auth', StaffMiddleware::class])->group(function () {
     Route::get('/admin/dashboard', [App\Http\Controllers\AdminController::class, 'dashboard'])->name('admin.dashboard');
+
+    // Sales (for employees)
+    Route::get('/admin/sales', [App\Http\Controllers\AdminController::class, 'salesPage'])->name('admin.sales');
+    Route::get('/admin/sales/cart', [App\Http\Controllers\AdminController::class, 'cartPage'])->name('admin.sales.cart');
+    Route::post('/admin/sales/cart/add', [App\Http\Controllers\AdminController::class, 'addToCart'])->name('admin.sales.cart.add');
+    Route::get('/admin/sales/cart/count', [App\Http\Controllers\AdminController::class, 'getCartCount'])->name('admin.sales.cart.count');
+    Route::post('/admin/sales/cart/update', [App\Http\Controllers\AdminController::class, 'updateCartItem'])->name('admin.sales.cart.update');
+    Route::post('/admin/sales/cart/delete', [App\Http\Controllers\AdminController::class, 'deleteCartItem'])->name('admin.sales.cart.delete');
+    Route::post('/admin/sales/payment', [App\Http\Controllers\AdminController::class, 'processEmployeePayment'])->name('admin.sales.payment.process');
+    Route::get('/admin/sales/orders', [App\Http\Controllers\AdminController::class, 'ordersList'])->name('admin.sales.orders');
+    Route::get('/admin/sales/orders/{order}', [App\Http\Controllers\AdminController::class, 'orderDetails'])->name('admin.sales.order.details');
+    Route::put('/admin/sales/orders/{order}/complete', [App\Http\Controllers\AdminController::class, 'completeOrder'])->name('admin.sales.order.complete');
+    Route::put('/admin/sales/orders/{order}/cancel', [App\Http\Controllers\AdminController::class, 'cancelOrder'])->name('admin.sales.order.cancel');
+    Route::put('/admin/sales/orders/{order}/status', [App\Http\Controllers\AdminController::class, 'updateOrderStatus'])->name('admin.sales.orders.update');
+    Route::get('/admin/sales/orders/{order}/invoice', [App\Http\Controllers\AdminController::class, 'showInvoice'])->name('admin.sales.order.invoice');
+    Route::get('/admin/sales/all-orders', [App\Http\Controllers\AdminController::class, 'allOrders'])->name('admin.sales.all-orders');
+    Route::get('/admin/sales/orders/show/{order}', [App\Http\Controllers\AdminController::class, 'showSalesOrder'])->name('admin.sales.orders.show');
 
     // Employee user management
     Route::get('/admin/employees', [App\Http\Controllers\AdminEmployeeController::class, 'index'])->name('admin.employees.index');

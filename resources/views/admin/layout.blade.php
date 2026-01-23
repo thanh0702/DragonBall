@@ -103,6 +103,7 @@
                 </a>
             </li>
 
+            @if(auth()->user()->isAdmin())
             <!-- Category -->
             <li class="{{ request()->routeIs('admin.categories.*') ? 'active' : '' }}">
                 <a href="#" onclick="event.preventDefault(); toggleSubmenu('category-submenu', this)">
@@ -118,6 +119,7 @@
                     </li>
                 </ul>
             </li>
+            @endif
 
             <!-- Product -->
             <li class="{{ request()->routeIs('admin.products.*') ? 'active' : '' }}">
@@ -132,9 +134,15 @@
                     <li class="{{ request()->routeIs('admin.products.index') ? 'active' : '' }}">
                         <a href="{{ route('admin.products.index') }}">Products</a>
                     </li>
+                    @if(auth()->user()->isAdmin())
+                    <li class="{{ request()->routeIs('admin.products.report') ? 'active' : '' }}">
+                        <a href="{{ route('admin.products.report') }}">Report</a>
+                    </li>
+                    @endif
                 </ul>
             </li>
 
+            @if(auth()->user()->isAdmin())
             <!-- Banner -->
             <li class="{{ request()->routeIs('admin.banners.*') ? 'active' : '' }}">
                 <a href="#" onclick="event.preventDefault(); toggleSubmenu('banner-submenu', this)">
@@ -150,16 +158,25 @@
                     </li>
                 </ul>
             </li>
-
-           
+            @endif
 
             <!-- Orders -->
-            <li class="{{ request()->routeIs('admin.orders.*') ? 'active' : '' }}">
+            <li class="{{ request()->routeIs('admin.orders.*', 'admin.sales.*') ? 'active' : '' }}">
                 <a href="{{ route('admin.orders.index') }}">
                     <span><i class="bi bi-receipt"></i> Orders</span>
                 </a>
             </li>
 
+            @if(auth()->user()->isEmployee())
+            <!-- Sales -->
+            <li class="{{ request()->routeIs('admin.sales') ? 'active' : '' }}">
+                <a href="{{ route('admin.sales') }}">
+                    <span><i class="bi bi-cash"></i> Sales</span>
+                </a>
+            </li>
+            @endif
+
+            @if(auth()->user()->isAdmin())
             <!-- Chat Messages -->
             <li class="{{ request()->routeIs('admin.chat_messages.*') ? 'active' : '' }}">
                 <a href="{{ route('admin.chat_messages.index') }}">
@@ -198,6 +215,14 @@
                     </li>
                 </ul>
             </li>
+
+            <!-- QR Codes -->
+            <li class="{{ request()->routeIs('admin.qr_codes.*') ? 'active' : '' }}">
+                <a href="{{ route('admin.qr_codes.index') }}">
+                    <span><i class="bi bi-qr-code"></i> QR Codes</span>
+                </a>
+            </li>
+            @endif
 
             <!-- Warehouse & Inventory Management -->
             <li class="{{ request()->routeIs('admin.inventory.*', 'admin.warehouses.*') ? 'active' : '' }}">
