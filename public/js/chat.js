@@ -20,16 +20,17 @@ document.addEventListener('DOMContentLoaded', function() {
         const messageDiv = document.createElement('div');
         messageDiv.className = `message ${type}`;
         chatbotMessages.appendChild(messageDiv);
-        let index = 0;
+        const words = content.split(' ');
+        let wordIndex = 0;
         const interval = setInterval(() => {
-            if (index < content.length) {
-                messageDiv.textContent += content[index];
-                index++;
+            if (wordIndex < words.length) {
+                messageDiv.textContent += words[wordIndex] + ' ';
+                wordIndex++;
                 chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
             } else {
                 clearInterval(interval);
             }
-        }, 50); // Adjust speed here, 50ms per character
+        }, 200); // Adjust speed here, 200ms per word
     }
 
     function showTyping() {
