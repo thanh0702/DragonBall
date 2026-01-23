@@ -24,11 +24,15 @@ class ChatController extends Controller
             $userName = $user ? $user->name : 'Khách';
 
             // Get products for context
-            $products = Product::with('category')->limit(10)->get(['category_id', 'name', 'price', 'description', 'stock_quantity', 'size']);
+            $products = Product::with('category', 'warehouseStocks')->limit(10)->get(['category_id', 'name', 'price', 'description', 'stock_quantity', 'size', 'slug', 'images']);
             $productContext = $products->map(function($product) {
                 $sizeInfo = $product->size ? " - Kích thước: {$product->size}" : "";
                 $categoryInfo = $product->category ? " (Danh mục: {$product->category->name})" : "";
-                return "- {$product->name}{$categoryInfo}: {$product->price} VND - Số lượng còn: {$product->stock_quantity}{$sizeInfo} - {$product->description}";
+                $imageInfo = $product->images ? " - Số ảnh: " . count($product->images) : "";
+                $slugInfo = $product->slug ? " - Slug: {$product->slug}" : "";
+                $categoryDesc = $product->category && $product->category->description ? " - Mô tả danh mục: {$product->category->description}" : "";
+                $categorySizes = $product->category && $product->category->sizes ? " - Kích thước có sẵn: " . implode(', ', $product->category->sizes) : "";
+                return "- {$product->name}{$categoryInfo}: {$product->price} VND - Số lượng còn: {$product->total_stock}{$sizeInfo}{$imageInfo}{$slugInfo}{$categoryDesc}{$categorySizes} - {$product->description}";
             })->join("\n");
 
             // Create pre-prompt
