@@ -72,7 +72,7 @@ class EmployeeController extends Controller
             $cart = $this->getEmployeeCart();
 
             $quantity = $request->input('quantity', 1);
-            $productId = $request->product_id;
+            $productId = new MongoDB\BSON\ObjectId($request->product_id);
             $size = $request->input('size', null);
 
             // Check if item exists in cart already with same product and size
