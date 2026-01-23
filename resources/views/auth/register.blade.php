@@ -95,17 +95,6 @@
                                 @enderror
                             </div>
                             <div class="mb-3">
-                                <label for="role" class="form-label">Role</label>
-                                <select class="form-control @error('role') is-invalid @enderror" id="role" name="role" required>
-                                    <option value="">Select Role</option>
-                                    <option value="admin" {{ old('role') == 'admin' ? 'selected' : '' }}>Admin</option>
-                                    <option value="employee" {{ old('role') == 'employee' ? 'selected' : '' }}>Employee</option>
-                                </select>
-                                @error('role')
-                                    <div class="invalid-feedback">{{ $message }}</div>
-                                @enderror
-                            </div>
-                            <div class="mb-3">
                                 <label for="password" class="form-label">Password</label>
                                 <input type="password" class="form-control @error('password') is-invalid @enderror" id="password" name="password" required>
                                 @error('password')

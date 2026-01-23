@@ -26,6 +26,7 @@ class AdminEmployeeController extends Controller
             'name' => 'required|string|max:255',
             'email' => 'required|email|unique:users,email',
             'mobile' => ['required', 'string', 'max:12', 'regex:/^\d+$/', 'unique:users,mobile'],
+            'role' => 'required|in:admin,employee',
             'password' => 'required|string|confirmed|min:8',
             'shift_notes' => 'nullable|string|max:1000',
         ]);
@@ -34,7 +35,7 @@ class AdminEmployeeController extends Controller
             'name' => $request->name,
             'email' => $request->email,
             'mobile' => $request->mobile,
-            'is_employee' => true,
+            'role' => $request->role,
             'password' => Hash::make($request->password),
             'shift_notes' => $request->shift_notes,
         ]);
@@ -45,15 +46,15 @@ class AdminEmployeeController extends Controller
     // List all employee users
     public function index(Request $request)
     {
-        $query = User::where('is_employee', true);
-        
+        $query = User::whereIn('role', ['admin', 'employee']);
+
         if ($request->has('search') && $request->search != '') {
             $search = $request->search;
             $query->where('name', 'like', '%' . $search . '%')
                   ->orWhere('email', 'like', '%' . $search . '%')
                   ->orWhere('mobile', 'like', '%' . $search . '%');
         }
-        
+
         $employees = $query->get();
         return view('admin.employees.index', compact('employees'));
     }
@@ -71,6 +72,7 @@ class AdminEmployeeController extends Controller
             'name' => 'required|string|max:255',
             'email' => 'required|email|unique:users,email,' . $employee->_id,
             'mobile' => ['required', 'string', 'max:12', 'regex:/^\d+$/', 'unique:users,mobile,' . $employee->_id],
+            'role' => 'required|in:admin,employee',
             'shift_notes' => 'nullable|string|max:1000',
         ]);
 
@@ -78,6 +80,7 @@ class AdminEmployeeController extends Controller
             'name' => $request->name,
             'email' => $request->email,
             'mobile' => $request->mobile,
+            'role' => $request->role,
             'shift_notes' => $request->shift_notes,
         ]);
 
@@ -90,10 +93,10 @@ class AdminEmployeeController extends Controller
         if ($employee->id === auth()->id()) {
             return redirect()->route('admin.employees.index')->withErrors('You cannot delete your own account.');
         }
-        if ($employee->is_employee) {
+        if (in_array($employee->role, ['admin', 'employee'])) {
             $employee->delete();
-            return redirect()->route('admin.employees.index')->with('success', 'Employee user deleted successfully.');
+            return redirect()->route('admin.employees.index')->with('success', 'User deleted successfully.');
         }
-        return redirect()->route('admin.employees.index')->withErrors('User is not an employee.');
+        return redirect()->route('admin.employees.index')->withErrors('User is not staff.');
     }
 }

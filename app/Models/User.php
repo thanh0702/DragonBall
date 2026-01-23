@@ -54,6 +54,11 @@ class User extends Authenticatable
         return $this->role === 'employee';
     }
 
+    public function isUser()
+    {
+        return $this->role === 'user';
+    }
+
     public function carts()
     {
         return $this->hasMany(Cart::class);

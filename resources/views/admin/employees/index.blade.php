@@ -49,6 +49,7 @@
             <th>Name</th>
             <th>Email</th>
             <th>Mobile</th>
+            <th>Role</th>
             <th>Ghi chú ca làm</th>
             <th>Actions</th>
         </tr>
@@ -59,6 +60,11 @@
                 <td>{{ $employee->name }}</td>
                 <td>{{ $employee->email }}</td>
                 <td>{{ $employee->mobile }}</td>
+                <td>
+                    <span class="badge bg-{{ $employee->role === 'admin' ? 'primary' : 'secondary' }}">
+                        {{ ucfirst($employee->role) }}
+                    </span>
+                </td>
                 <td>
                     @if($employee->shift_notes)
                         <small class="text-muted">{{ Str::limit($employee->shift_notes, 40) }}</small>
@@ -83,7 +89,7 @@
             </tr>
         @empty
             <tr>
-                <td colspan="4">No employees found.</td>
+                <td colspan="6">No employees found.</td>
             </tr>
         @endforelse
     </tbody>
