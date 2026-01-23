@@ -258,13 +258,14 @@ class EmployeeController extends Controller
         foreach ($order->orderItems as $item) {
             $product = $item->product;
             if ($product) {
+                $stock = $product->stock_quantity ?? 0;
                 // Check if enough stock
-                if ($product->stock_quantity < $item->quantity) {
+                if ($stock < $item->quantity) {
                     return redirect()->back()->with('error', 'Không đủ số lượng sản phẩm "' . $product->name . '" trong kho.');
                 }
 
                 // Deduct stock
-                $product->stock_quantity -= $item->quantity;
+                $product->stock_quantity = $stock - $item->quantity;
                 $product->save();
             }
         }
@@ -360,7 +361,8 @@ class EmployeeController extends Controller
             foreach ($order->orderItems as $item) {
                 $product = $item->product;
                 if ($product) {
-                    $product->stock_quantity = max(0, $product->stock_quantity - $item->quantity);
+                    $stock = $product->stock_quantity ?? 0;
+                    $product->stock_quantity = max(0, $stock - $item->quantity);
                     $product->save();
                 }
             }
@@ -374,7 +376,8 @@ class EmployeeController extends Controller
             foreach ($order->orderItems as $item) {
                 $product = $item->product;
                 if ($product) {
-                    $product->stock_quantity += $item->quantity;
+                    $stock = $product->stock_quantity ?? 0;
+                    $product->stock_quantity = $stock + $item->quantity;
                     $product->save();
                 }
             }

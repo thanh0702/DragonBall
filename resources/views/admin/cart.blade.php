@@ -57,7 +57,7 @@
                             <h5>Total: ${{ number_format($cart->items->sum(function($item) { return ($item->product->price ?? 0) * $item->quantity; }), 2) }}</h5>
                         </div>
                         <div class="col-md-6 text-end">
-                            <form method="POST" action="{{ route('admin.sales.payment') }}">
+                            <form method="POST" action="{{ route('admin.sales.payment.process') }}">
                                 @csrf
                                 <div class="mb-3">
                                     <label for="payment_method" class="form-label">Payment Method</label>
