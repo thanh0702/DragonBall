@@ -9,7 +9,7 @@ class AdminWarehouseController extends Controller
 {
     public function __construct()
     {
-        $this->middleware('admin');
+        // Removed admin middleware to allow staff (admins and employees) access
     }
 
     public function index()

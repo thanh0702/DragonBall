@@ -13,7 +13,7 @@ class AdminInventoryController extends Controller
 {
     public function __construct()
     {
-        $this->middleware('admin');
+        // Removed admin middleware to allow staff (admins and employees) access
     }
 
     // Dashboard
