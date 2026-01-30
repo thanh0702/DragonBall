@@ -78,17 +78,26 @@ class SePayWebhookController extends Controller
             return true;
         }
 
+        // Check API Key authentication (Authorization header)
+        $authHeader = $request->header('Authorization');
+        if ($authHeader) {
+            // Format: "Apikey YOUR_API_KEY" or "Bearer YOUR_API_KEY"
+            if (preg_match('/^(?:Apikey|Bearer)\s+(.+)$/i', $authHeader, $matches)) {
+                return hash_equals($secret, trim($matches[1]));
+            }
+        }
+
+        // Check HMAC signature authentication
         $signature = $request->header('X-SePay-Signature')
             ?? $request->header('X-Signature')
             ?? $request->header('X-Webhook-Signature');
 
-        if (!$signature) {
-            return false;
+        if ($signature) {
+            $computed = hash_hmac('sha256', $rawBody, $secret);
+            return hash_equals($computed, $signature);
         }
 
-        $computed = hash_hmac('sha256', $rawBody, $secret);
-
-        return hash_equals($computed, $signature);
+        return false;
     }
 
     private function extractOrderId(array $payload, string $rawBody): ?string
