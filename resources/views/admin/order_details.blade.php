@@ -64,11 +64,14 @@
                         <div class="col-12">
                             <h6>Bank Transfer Information</h6>
                             @php
-                                $qrContent = 'Order ID: ' . $order->_id;
+                                $qrContent = 'Order ID: ' . $order->id;
                                 $amount = intval($order->total_amount);
-                                $accountNumber = '9624762B70';
-                                $bankCode = 'BIDV';
-                                $qrUrl = "https://qr.sepay.vn/img?acc={$accountNumber}&bank={$bankCode}&amount={$amount}&des=" . urlencode($qrContent) . "&template=print&download=0";
+                                $accountNumber = config('sepay.account_number');
+                                $bankCode = config('sepay.bank_code');
+                                $qrBaseUrl = config('sepay.qr_base_url');
+                                $qrTemplate = config('sepay.qr_template', 'print');
+                                $qrDownload = config('sepay.qr_download', '0');
+                                $qrUrl = "{$qrBaseUrl}?acc={$accountNumber}&bank={$bankCode}&amount={$amount}&des=" . urlencode($qrContent) . "&template={$qrTemplate}&download={$qrDownload}";
                             @endphp
                             <img src="{{ $qrUrl }}" alt="VietQR" style="max-width: 200px;">
                             <p><strong>Transfer Content:</strong> {{ $qrContent }} - Amount: ${{ number_format($order->total_amount, 2) }}</p>

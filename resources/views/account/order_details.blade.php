@@ -118,9 +118,12 @@
                             @php
                                 $qrContent = 'Mã đơn hàng: ' . $order->id;
                                 $amount = intval($order->total_amount);
-                                $bankCode = 'BIDV';
-                                $accountNumber = '9624762B70';
-                                $qrUrl = "https://qr.sepay.vn/img?acc={$accountNumber}&bank={$bankCode}&amount={$amount}&des=" . urlencode($qrContent) . "&template=print&download=0";
+                                $bankCode = config('sepay.bank_code');
+                                $accountNumber = config('sepay.account_number');
+                                $qrBaseUrl = config('sepay.qr_base_url');
+                                $qrTemplate = config('sepay.qr_template', 'print');
+                                $qrDownload = config('sepay.qr_download', '0');
+                                $qrUrl = "{$qrBaseUrl}?acc={$accountNumber}&bank={$bankCode}&amount={$amount}&des=" . urlencode($qrContent) . "&template={$qrTemplate}&download={$qrDownload}";
                             @endphp
                             <img src="{{ $qrUrl }}" alt="VietQR" style="max-width: 200px;">
                             <p><strong>Nội dung chuyển khoản:</strong> {{ $qrContent }} - Số tiền: {{ number_format($order->total_amount, 0, ',', '.') }} VND</p>
