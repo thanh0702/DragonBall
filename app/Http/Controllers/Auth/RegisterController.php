@@ -23,6 +23,7 @@ $request->validate([
     'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
     'mobile' => ['required', 'string', 'max:12', 'regex:/^\d+$/', 'unique:users,mobile'],
     'password' => ['required', 'confirmed', Rules\Password::defaults()],
+    'role' => ['required', 'in:user,employee,admin'],
 ]);
 
 $user = User::create([
@@ -30,7 +31,7 @@ $user = User::create([
     'email' => $request->email,
     'mobile' => $request->mobile,
     'password' => Hash::make($request->password),
-    'role' => 'user',
+    'role' => $request->role,
     'is_active' => true,
 ]);
 
