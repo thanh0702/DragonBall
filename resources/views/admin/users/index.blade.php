@@ -83,9 +83,9 @@
                             </td>
                             <td>{{ $user->created_at->format('d/m/Y H:i') }}</td>
                             <td>
-                                <div class="btn-group" role="group">
-                                    <a href="{{ route('admin.users.show', $user->_id) }}" class="btn btn-sm btn-info">
-                                        <i class="fas fa-eye"></i>
+                                <div class="d-flex gap-2">
+                                    <a href="{{ route('admin.users.show', $user->_id) }}" class="btn btn-sm btn-info" title="Xem chi tiết">
+                                        <i class="fas fa-eye me-1"></i> Xem
                                     </a>
                                     
                                     @if ($user->is_active)
@@ -95,7 +95,7 @@
                                             @csrf
                                             @method('PATCH')
                                             <button type="submit" class="btn btn-sm btn-warning" title="Khóa tài khoản">
-                                                <i class="fas fa-lock"></i>
+                                                <i class="fas fa-lock me-1"></i> Khóa
                                             </button>
                                         </form>
                                     @else
@@ -105,7 +105,7 @@
                                             @csrf
                                             @method('PATCH')
                                             <button type="submit" class="btn btn-sm btn-success" title="Kích hoạt tài khoản">
-                                                <i class="fas fa-unlock"></i>
+                                                <i class="fas fa-unlock me-1"></i> Mở
                                             </button>
                                         </form>
                                     @endif
@@ -130,8 +130,11 @@
 </div>
 
 <style>
-.btn-group .btn {
-    margin-right: 2px;
+.d-flex {
+    display: flex;
+}
+.gap-2 {
+    gap: 0.5rem;
 }
 </style>
 @endsection
