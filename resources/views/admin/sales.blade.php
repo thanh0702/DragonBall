@@ -12,12 +12,12 @@
 @section('content')
 <style>
     .sales-header {
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        background: linear-gradient(135deg, #2d3748 0%, #1a202c 100%);
         color: white;
         padding: 30px;
         border-radius: 10px;
         margin-bottom: 30px;
-        box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
     }
 
     .sales-header h2 {
@@ -63,12 +63,12 @@
 
     .filter-section .form-control:focus,
     .filter-section .form-select:focus {
-        border-color: #667eea;
-        box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.15);
+        border-color: #2d3748;
+        box-shadow: 0 0 0 0.2rem rgba(45, 55, 72, 0.15);
     }
 
     .filter-section .btn-search {
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        background: linear-gradient(135deg, #2d3748 0%, #1a202c 100%);
         border: none;
         padding: 10px 30px;
         font-weight: 600;
@@ -77,7 +77,7 @@
 
     .filter-section .btn-search:hover {
         transform: translateY(-2px);
-        box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
     }
 
     .product-grid {
@@ -100,7 +100,7 @@
     .product-card:hover {
         transform: translateY(-8px);
         box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
-        border-color: #667eea;
+        border-color: #2d3748;
     }
 
     .product-image {
@@ -136,7 +136,7 @@
     .product-price {
         font-size: 20px;
         font-weight: 700;
-        color: #667eea;
+        color: #1a202c;
         margin-bottom: 8px;
     }
 
@@ -166,7 +166,7 @@
     }
 
     .add-to-cart-btn {
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        background: linear-gradient(135deg, #2d3748 0%, #1a202c 100%);
         border: none;
         color: white;
         padding: 10px 16px;
@@ -179,7 +179,7 @@
 
     .add-to-cart-btn:hover {
         transform: translateY(-2px);
-        box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
     }
 
     .add-to-cart-btn:disabled {
@@ -209,20 +209,20 @@
 
     .pagination .page-link {
         border-color: #e2e8f0;
-        color: #667eea;
+        color: #2d3748;
         border-radius: 6px;
         margin: 0 4px;
     }
 
     .pagination .page-link:hover {
-        background: #667eea;
-        border-color: #667eea;
+        background: #2d3748;
+        border-color: #2d3748;
         color: white;
     }
 
     .pagination .page-item.active .page-link {
-        background: #667eea;
-        border-color: #667eea;
+        background: #2d3748;
+        border-color: #2d3748;
     }
 </style>
 
@@ -345,4 +345,17 @@ $(document).ready(function() {
                     setTimeout(function() {
                         $btn.html('<i class="bi bi-cart-plus"></i> Add to Cart');
                         $btn.css('background', '');
+                    }, 2000);
+                } else {
+                    alert(response.message || 'Failed to add product to cart');
+                }
+            },
+            error: function(xhr) {
+                alert('Error adding product to cart');
+                console.error(xhr);
+            }
+        });
+    });
+});
+</script>
 @endsection
