@@ -966,4 +966,69 @@ class AdminController extends Controller
 
         return redirect()->route('admin.sales.orders.show', $order)->with('success', 'Trạng thái đơn hàng đã được cập nhật thành công.');
     }
+
+    // User status management methods
+    public function indexUsers(Request $request)
+    {
+        $query = \App\Models\User::query();
+        
+        if ($request->has('search') && $request->search != '') {
+            $search = $request->search;
+            $query->where('name', 'like', '%' . $search . '%')
+                  ->orWhere('email', 'like', '%' . $search . '%')
+                  ->orWhere('mobile', 'like', '%' . $search . '%');
+        }
+
+        if ($request->has('role') && $request->role != '') {
+            $query->where('role', $request->role);
+        }
+
+        if ($request->has('status') && $request->status != '') {
+            if ($request->status == 'active') {
+                $query->where('is_active', true);
+            } elseif ($request->status == 'inactive') {
+                $query->where('is_active', false);
+            }
+        }
+        
+        $users = $query->paginate(15);
+        return view('admin.users.index', compact('users'));
+    }
+
+    public function showUser($id)
+    {
+        $user = \App\Models\User::findOrFail($id);
+        return view('admin.users.show', compact('user'));
+    }
+
+    public function toggleUserStatus($id)
+    {
+        $user = \App\Models\User::findOrFail($id);
+        $oldStatus = $user->is_active;
+        $user->is_active = !$user->is_active;
+        $user->save();
+
+        $statusText = $user->is_active ? 'kích hoạt' : 'khóa';
+        $message = "Tài khoản của {$user->name} đã được {$statusText} thành công.";
+
+        return redirect()->back()->with('success', $message);
+    }
+
+    public function lockUser($id)
+    {
+        $user = \App\Models\User::findOrFail($id);
+        $user->is_active = false;
+        $user->save();
+
+        return redirect()->back()->with('success', "Tài khoản của {$user->name} đã bị khóa.");
+    }
+
+    public function unlockUser($id)
+    {
+        $user = \App\Models\User::findOrFail($id);
+        $user->is_active = true;
+        $user->save();
+
+        return redirect()->back()->with('success', "Tài khoản của {$user->name} đã được kích hoạt.");
+    }
 }

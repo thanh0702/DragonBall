@@ -146,6 +146,13 @@ Route::middleware(['auth', StaffMiddleware::class])->group(function () {
     Route::get('/admin/chat_messages', [App\Http\Controllers\AdminController::class, 'indexChatMessages'])->name('admin.chat_messages.index');
     Route::get('/admin/chat_messages/{chatMessage}/edit', [App\Http\Controllers\AdminController::class, 'editChatMessage'])->name('admin.chat_messages.edit');
 
+    // User management
+    Route::get('/admin/users', [App\Http\Controllers\AdminController::class, 'indexUsers'])->name('admin.users.index');
+    Route::get('/admin/users/{id}', [App\Http\Controllers\AdminController::class, 'showUser'])->name('admin.users.show');
+    Route::patch('/admin/users/{id}/toggle-status', [App\Http\Controllers\AdminController::class, 'toggleUserStatus'])->name('admin.users.toggle-status');
+    Route::patch('/admin/users/{id}/lock', [App\Http\Controllers\AdminController::class, 'lockUser'])->name('admin.users.lock');
+    Route::patch('/admin/users/{id}/unlock', [App\Http\Controllers\AdminController::class, 'unlockUser'])->name('admin.users.unlock');
+
     // Supplier management
     Route::get('/admin/suppliers', [App\Http\Controllers\AdminSupplierController::class, 'index'])->name('admin.suppliers.index');
     Route::get('/admin/suppliers/create', [App\Http\Controllers\AdminSupplierController::class, 'create'])->name('admin.suppliers.create');

@@ -31,6 +31,7 @@ $user = User::create([
     'mobile' => $request->mobile,
     'password' => Hash::make($request->password),
     'role' => 'user',
+    'is_active' => true,
 ]);
 
         Auth::login($user);

@@ -185,6 +185,13 @@
                 </a>
             </li>
 
+            <!-- User Management -->
+            <li class="{{ request()->routeIs('admin.users.*') ? 'active' : '' }}">
+                <a href="{{ route('admin.users.index') }}">
+                    <span><i class="bi bi-person-check"></i> Quản Lý Người Dùng</span>
+                </a>
+            </li>
+
             <!-- Employee Management -->
             <li class="{{ request()->routeIs('admin.employees.*') ? 'active' : '' }}">
                 <a href="#" onclick="event.preventDefault(); toggleSubmenu('employee-submenu', this)">
@@ -226,7 +233,7 @@
                     <span><i class="bi bi-box2-heart"></i> Warehouse</span>
                     <i class="bi bi-chevron-down arrow"></i>
                 </a>
-                <ul id="inventory-submenu" class="submenu d-none">
+                <ul id="inventory-submenu" class="submenu {{ request()->routeIs('admin.inventory.*', 'admin.warehouses.*') ? '' : 'd-none' }}">
                     <li class="{{ request()->routeIs('admin.inventory.index') ? 'active' : '' }}">
                         <a href="{{ route('admin.inventory.index') }}">Dashboard</a>
                     </li>

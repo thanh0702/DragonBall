@@ -10,69 +10,321 @@
 @endsection
 
 @section('content')
-<div class="row">
-    <div class="col-12">
-        <div class="card">
-            <div class="card-header">
-                <h5 class="card-title">Sales - Point of Sale</h5>
-                <a href="{{ route('admin.sales.cart') }}" class="btn btn-primary float-end">
-                    <i class="bi bi-cart"></i> Cart (<span id="cart-count">{{ $cartCount }}</span>)
-                </a>
-            </div>
-            <div class="card-body">
-                <!-- Search and Filter -->
-                <form method="GET" class="mb-4">
-                    <div class="row">
-                        <div class="col-md-4">
-                            <input type="text" name="search" class="form-control" placeholder="Search products..." value="{{ $search }}">
-                        </div>
-                        <div class="col-md-3">
-                            <select name="category" class="form-control">
-                                <option value="">All Categories</option>
-                                @foreach($categories as $category)
-                                    <option value="{{ $category->_id }}" {{ $selectedCategory == $category->_id ? 'selected' : '' }}>
-                                        {{ $category->name }}
-                                    </option>
-                                @endforeach
-                            </select>
-                        </div>
-                        <div class="col-md-2">
-                            <button type="submit" class="btn btn-secondary">Search</button>
-                        </div>
-                    </div>
-                </form>
+<style>
+    .sales-header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 30px;
+        border-radius: 10px;
+        margin-bottom: 30px;
+        box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+    }
 
-                <!-- Products Grid -->
-                <div class="row">
-                    @foreach($products as $product)
-                        <div class="col-md-3 mb-4">
-                            <div class="card h-100">
-                                <img src="{{ $product->images[0] ?? 'https://via.placeholder.com/300x200' }}" class="card-img-top" alt="{{ $product->name }}" style="height: 200px; object-fit: cover;">
-                                <div class="card-body">
-                                    <h6 class="card-title">{{ $product->name }}</h6>
-                                    <p class="card-text text-muted">{{ Str::limit($product->description, 50) }}</p>
-                                    <p class="card-text"><strong>${{ number_format($product->price, 2) }}</strong></p>
-                                    <p class="card-text">Stock: {{ $product->stock_quantity }}</p>
-                                    <button class="btn btn-success btn-sm add-to-cart" data-product-id="{{ $product->_id }}">Add to Cart</button>
-                                </div>
-                            </div>
-                        </div>
-                    @endforeach
-                </div>
+    .sales-header h2 {
+        margin: 0;
+        font-weight: 700;
+        font-size: 28px;
+    }
 
-                <!-- Pagination -->
-                {{ $products->appends(request()->query())->links() }}
-            </div>
+    .sales-header .cart-link {
+        display: inline-block;
+        background: rgba(255, 255, 255, 0.2);
+        padding: 10px 20px;
+        border-radius: 25px;
+        color: white;
+        text-decoration: none;
+        font-weight: 600;
+        margin-top: 10px;
+        transition: all 0.3s ease;
+        border: 2px solid rgba(255, 255, 255, 0.4);
+    }
+
+    .sales-header .cart-link:hover {
+        background: rgba(255, 255, 255, 0.3);
+        border-color: white;
+    }
+
+    .filter-section {
+        background: white;
+        padding: 25px;
+        border-radius: 10px;
+        margin-bottom: 30px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    .filter-section .form-control,
+    .filter-section .form-select {
+        border: 2px solid #e2e8f0;
+        border-radius: 6px;
+        padding: 10px 15px;
+        font-size: 14px;
+        transition: all 0.3s ease;
+    }
+
+    .filter-section .form-control:focus,
+    .filter-section .form-select:focus {
+        border-color: #667eea;
+        box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.15);
+    }
+
+    .filter-section .btn-search {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border: none;
+        padding: 10px 30px;
+        font-weight: 600;
+        border-radius: 6px;
+    }
+
+    .filter-section .btn-search:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+    }
+
+    .product-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 24px;
+    }
+
+    .product-card {
+        background: white;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        transition: all 0.3s ease;
+        border: 1px solid #e2e8f0;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .product-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+        border-color: #667eea;
+    }
+
+    .product-image {
+        width: 100%;
+        height: 240px;
+        object-fit: cover;
+        background: #f7fafc;
+    }
+
+    .product-info {
+        padding: 20px;
+        flex-grow: 1;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .product-name {
+        font-size: 16px;
+        font-weight: 700;
+        color: #1a202c;
+        margin-bottom: 8px;
+        line-height: 1.4;
+        min-height: 38px;
+    }
+
+    .product-description {
+        font-size: 13px;
+        color: #718096;
+        margin-bottom: 12px;
+        line-height: 1.5;
+    }
+
+    .product-price {
+        font-size: 20px;
+        font-weight: 700;
+        color: #667eea;
+        margin-bottom: 8px;
+    }
+
+    .product-stock {
+        font-size: 12px;
+        color: #a0aec0;
+        margin-bottom: 16px;
+    }
+
+    .stock-badge {
+        display: inline-block;
+        padding: 4px 12px;
+        background: #edf2f7;
+        border-radius: 20px;
+        font-weight: 600;
+        color: #2d3748;
+    }
+
+    .stock-badge.low {
+        background: #fed7d7;
+        color: #c53030;
+    }
+
+    .stock-badge.out {
+        background: #fed7d7;
+        color: #c53030;
+    }
+
+    .add-to-cart-btn {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border: none;
+        color: white;
+        padding: 10px 16px;
+        border-radius: 6px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        width: 100%;
+    }
+
+    .add-to-cart-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+    }
+
+    .add-to-cart-btn:disabled {
+        opacity: 0.7;
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 60px 20px;
+    }
+
+    .empty-state-icon {
+        font-size: 64px;
+        color: #cbd5e0;
+        margin-bottom: 20px;
+    }
+
+    .empty-state-text {
+        font-size: 18px;
+        color: #718096;
+    }
+
+    .pagination {
+        margin-top: 40px;
+        justify-content: center;
+    }
+
+    .pagination .page-link {
+        border-color: #e2e8f0;
+        color: #667eea;
+        border-radius: 6px;
+        margin: 0 4px;
+    }
+
+    .pagination .page-link:hover {
+        background: #667eea;
+        border-color: #667eea;
+        color: white;
+    }
+
+    .pagination .page-item.active .page-link {
+        background: #667eea;
+        border-color: #667eea;
+    }
+</style>
+
+<!-- Sales Header -->
+<div class="sales-header">
+    <div class="d-flex justify-content-between align-items-start">
+        <div>
+            <h2><i class="bi bi-shop"></i> Point of Sale</h2>
+            <p style="margin: 10px 0 0 0; opacity: 0.9;">Manage product sales and track inventory</p>
         </div>
+        <a href="{{ route('admin.sales.cart') }}" class="cart-link">
+            <i class="bi bi-cart-fill"></i> Cart (<span id="cart-count">{{ $cartCount }}</span>)
+        </a>
     </div>
 </div>
+
+<!-- Filter Section -->
+<div class="filter-section">
+    <form method="GET" id="filter-form">
+        <div class="row g-3 align-items-end">
+            <div class="col-md-5">
+                <label class="form-label fw-600">Search Products</label>
+                <input type="text" name="search" class="form-control" placeholder="Search by name..." value="{{ $search }}">
+            </div>
+            <div class="col-md-4">
+                <label class="form-label fw-600">Category</label>
+                <select name="category" class="form-select">
+                    <option value="">All Categories</option>
+                    @foreach($categories as $category)
+                        <option value="{{ $category->_id }}" {{ $selectedCategory == $category->_id ? 'selected' : '' }}>
+                            {{ $category->name }}
+                        </option>
+                    @endforeach
+                </select>
+            </div>
+            <div class="col-md-3">
+                <button type="submit" class="btn btn-search w-100">
+                    <i class="bi bi-search"></i> Search
+                </button>
+            </div>
+        </div>
+    </form>
+</div>
+
+<!-- Products Grid -->
+@if($products->count() > 0)
+    <div class="product-grid">
+        @foreach($products as $product)
+            <div class="product-card">
+                <img src="{{ $product->images[0] ?? 'https://via.placeholder.com/300x240?text=No+Image' }}" 
+                     class="product-image" alt="{{ $product->name }}">
+                <div class="product-info">
+                    <h5 class="product-name">{{ $product->name }}</h5>
+                    <p class="product-description">{{ Str::limit($product->description ?? 'No description', 60) }}</p>
+                    
+                    <div class="product-price">${{ number_format($product->price, 2) }}</div>
+                    
+                    <div class="product-stock">
+                        @if($product->stock_quantity > 10)
+                            <span class="stock-badge">Stock: {{ $product->stock_quantity }}</span>
+                        @elseif($product->stock_quantity > 0)
+                            <span class="stock-badge low">Low Stock: {{ $product->stock_quantity }}</span>
+                        @else
+                            <span class="stock-badge out">Out of Stock</span>
+                        @endif
+                    </div>
+
+                    <button class="add-to-cart-btn add-to-cart" 
+                            data-product-id="{{ $product->_id }}"
+                            {{ $product->stock_quantity <= 0 ? 'disabled' : '' }}>
+                        <i class="bi bi-cart-plus"></i> Add to Cart
+                    </button>
+                </div>
+            </div>
+        @endforeach
+    </div>
+
+    <!-- Pagination -->
+    <div class="d-flex justify-content-center mt-5">
+        {{ $products->appends(request()->query())->links() }}
+    </div>
+@else
+    <div class="empty-state">
+        <div class="empty-state-icon">
+            <i class="bi bi-inbox"></i>
+        </div>
+        <h4 class="empty-state-text">No products found</h4>
+        <p style="color: #a0aec0;">Try adjusting your search filters</p>
+    </div>
+@endif
+
 @endsection
 
 @section('scripts')
 <script>
 $(document).ready(function() {
-    $('.add-to-cart').click(function() {
+    $('.add-to-cart').click(function(e) {
+        e.preventDefault();
+        
         var productId = $(this).data('product-id');
+        var $btn = $(this);
+        
         $.ajax({
             url: '{{ route("admin.sales.cart.add") }}',
             method: 'POST',
@@ -83,17 +335,14 @@ $(document).ready(function() {
             },
             success: function(response) {
                 if (response.success) {
+                    // Update cart count
                     $('#cart-count').text(response.cartCount);
-                    alert('Product added to cart!');
-                } else {
-                    alert('Error: ' + response.message);
-                }
-            },
-            error: function(xhr) {
-                alert('Error adding product to cart');
-            }
-        });
-    });
-});
-</script>
+                    
+                    // Visual feedback
+                    $btn.html('<i class="bi bi-check-circle"></i> Added!');
+                    $btn.css('background', 'linear-gradient(135deg, #48bb78 0%, #38a169 100%)');
+                    
+                    setTimeout(function() {
+                        $btn.html('<i class="bi bi-cart-plus"></i> Add to Cart');
+                        $btn.css('background', '');
 @endsection

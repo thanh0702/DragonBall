@@ -22,9 +22,18 @@ class LoginController extends Controller
         ]);
 
         if (Auth::attempt($request->only('email', 'password'), $request->boolean('remember'))) {
+            $user = Auth::user();
+
+            // Kiểm tra xem tài khoản có bị khóa không
+            if (!$user->is_active) {
+                Auth::logout();
+                throw ValidationException::withMessages([
+                    'email' => ['Tài khoản này đã bị khóa. Vui lòng liên hệ quản trị viên.'],
+                ]);
+            }
+
             $request->session()->regenerate();
 
-            $user = Auth::user();
             if ($user->isAdmin()) {
                 return redirect()->intended(route('admin.dashboard'));
             }

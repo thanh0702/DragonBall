@@ -28,23 +28,51 @@ class ChatController extends Controller
              * ========================= */
             $products = Product::with(['category', 'warehouseStocks'])
                 ->limit(30)
-                ->get();
+                ->get()
+                ->each(function ($product) {
+                    // Tính tổng stock từ warehouse
+                    $product->total_stock = $product->warehouseStocks->sum('quantity');
+                });
 
             /* =========================
-             * 3. TẠO CONTEXT GỬI AI
+             * 3. TÌM SẢN PHẨM NẾU KHÁCH NHẬP TÊN CỤ THỂ
+             * ========================= */
+            $userMessage = $request->message;
+            $foundProduct = null;
+            
+            foreach ($products as $product) {
+                // Tìm sản phẩm có tên trùng hoặc gần trùng
+                if (stripos($product->name, trim($userMessage)) !== false || 
+                    stripos($userMessage, trim($product->name)) !== false) {
+                    $foundProduct = $product;
+                    break;
+                }
+            }
+
+            /* =========================
+             * 4. TẠO CONTEXT GỬI AI
              * ========================= */
             $productContext = $products->map(function ($product) {
                 $stock = (int) $product->total_stock;
 
-                return "- {$product->name}
-Giá: {$product->price} VND
-Còn hàng: {$stock}
-Size: {$product->size}
-Danh mục: {$product->category?->name}";
-            })->join("\n\n");
+                return "{$product->name} | Giá: {$product->price} VND | Còn hàng: {$stock} | Size: {$product->size}";
+            })->join("\n");
+
+            // Nếu tìm được sản phẩm cụ thể, thêm thông tin chi tiết
+            $productDetailContext = '';
+            if ($foundProduct) {
+                $stock = (int) $foundProduct->total_stock;
+                $productDetailContext = "\n\n🎯 THÔNG TIN SẢN PHẨM KHÁCH HỎI:\n";
+                $productDetailContext .= "Tên: {$foundProduct->name}\n";
+                $productDetailContext .= "Giá: {$foundProduct->price} VND\n";
+                $productDetailContext .= "Còn hàng: {$stock}\n";
+                $productDetailContext .= "Size: {$foundProduct->size}\n";
+                $productDetailContext .= "Danh mục: {$foundProduct->category?->name}\n";
+                $productDetailContext .= "Mô tả: {$foundProduct->description}";
+            }
 
             /* =========================
-             * 4. PRE-PROMPT ÉP AI TRẢ LỜI ĐÚNG
+             * 5. PRE-PROMPT ÉP AI TRẢ LỜI ĐÚNG
              * ========================= */
             $prePrompt = <<<PROMPT
 Bạn là chatbot tư vấn bán hàng của Shop Thời Trang.
@@ -53,21 +81,22 @@ Trả lời bằng tiếng Việt, thân thiện, dễ hiểu.
 Khách hàng: {$userName}
 
 DANH SÁCH SẢN PHẨM:
-{$productContext}
+{$productContext}{$productDetailContext}
 
 QUY TẮC BẮT BUỘC:
-- Chỉ nói "hết hàng" khi Còn hàng = 0
-- Nếu Còn hàng > 0 thì PHẢI tư vấn
+- Chỉ nói "hết hàng" nếu Còn hàng = 0
+- Nếu Còn hàng > 0 thì PHẢI tư vấn, không được nói hết hàng
+- Nếu tôi cung cấp THÔNG TIN SẢN PHẨM KHÁCH HỎI, hãy dùng đó làm cơ sở
 - Không được nói sản phẩm không tồn tại nếu có trong danh sách
-- Nếu khách hỏi chung chung, hãy gợi ý 2–3 sản phẩm phù hợp
-- Trả lời đầy đủ câu, rõ ràng, không cắt ngang
+- Luôn trả lời đầy đủ câu, rõ ràng, không cắt ngang
+- Nếu khách hỏi chung chung, gợi ý 2–3 sản phẩm phù hợp
 
 Khách hàng hỏi:
-{$request->message}
+{$userMessage}
 PROMPT;
 
             /* =========================
-             * 5. GỌI GEMINI API
+             * 6. GỌI GEMINI API
              * ========================= */
             $apiKey = config('services.gemini.api_key');
 
@@ -103,7 +132,7 @@ PROMPT;
                 ?? 'Xin lỗi, tôi chưa hiểu câu hỏi của bạn.';
 
             /* =========================
-             * 6. LƯU LỊCH SỬ CHAT
+             * 7. LƯU LỊCH SỬ CHAT
              * ========================= */
             $sessionId = $request->session_id ?: session()->getId();
 
