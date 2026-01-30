@@ -1,25 +1,4 @@
-<style>
-    html, body {
-        height: 100%;
-        margin: 0;
-        padding: 0;
-    }
-
-    body {
-        display: flex;
-        flex-direction: column;
-    }
-
-    main, .main-content {
-        flex: 1;
-    }
-
-    footer {
-        margin-top: auto !important;
-    }
-</style>
-
-<footer class="bg-dark text-white py-5" style="width: 100%;">
+<footer class="bg-dark text-white py-5 mt-5" style="width: 100%;">
     <div class="container">
         <div class="row">
             <div class="col-md-4 mb-4 mb-md-0">
@@ -61,3 +40,4 @@
         </div>
     </div>
 </footer>
+
