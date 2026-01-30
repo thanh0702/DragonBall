@@ -240,21 +240,6 @@
                     <li class="{{ request()->routeIs('admin.warehouses.*') ? 'active' : '' }}">
                         <a href="{{ route('admin.warehouses.index') }}">Manage Warehouses</a>
                     </li>
-                    <li class="{{ request()->routeIs('admin.inventory.stock') ? 'active' : '' }}">
-                        <a href="{{ route('admin.inventory.stock') }}">Stock Management</a>
-                    </li>
-                    <li class="{{ request()->routeIs('admin.inventory.import') ? 'active' : '' }}">
-                        <a href="{{ route('admin.inventory.import') }}">Import Stock</a>
-                    </li>
-                    <li class="{{ request()->routeIs('admin.inventory.export') ? 'active' : '' }}">
-                        <a href="{{ route('admin.inventory.export') }}">Export Stock</a>
-                    </li>
-                    <li class="{{ request()->routeIs('admin.inventory.transfer') ? 'active' : '' }}">
-                        <a href="{{ route('admin.inventory.transfer') }}">Transfer Stock</a>
-                    </li>
-                    <li class="{{ request()->routeIs('admin.inventory.reports') ? 'active' : '' }}">
-                        <a href="{{ route('admin.inventory.reports') }}">Reports</a>
-                    </li>
                 </ul>
             </li>
 
