@@ -14,6 +14,12 @@ class SePayWebhookController extends Controller
         $rawBody = $request->getContent();
         $payload = $request->all();
 
+        Log::info('SePay webhook received.', [
+            'headers' => $request->headers->all(),
+            'payload' => $payload,
+            'raw_body' => $rawBody,
+        ]);
+
         if (!$this->verifySignature($request, $rawBody)) {
             Log::warning('SePay webhook signature verification failed.', [
                 'headers' => $request->headers->all(),
@@ -24,9 +30,12 @@ class SePayWebhookController extends Controller
         }
 
         $orderId = $this->extractOrderId($payload, $rawBody);
+        Log::info('SePay webhook: extracted order ID.', ['order_id' => $orderId]);
+        
         if (!$orderId) {
             Log::warning('SePay webhook: order id not found.', [
                 'payload' => $payload,
+                'raw_body' => $rawBody,
             ]);
 
             return response()->json(['ok' => false, 'message' => 'order_id_not_found']);
@@ -67,6 +76,11 @@ class SePayWebhookController extends Controller
 
         $order->status = Order::STATUS_PAID;
         $order->save();
+
+        Log::info('SePay webhook: order updated to paid.', [
+            'order_id' => $order->id,
+            'amount_received' => $amount,
+        ]);
 
         return response()->json(['ok' => true]);
     }
