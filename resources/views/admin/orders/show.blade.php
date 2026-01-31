@@ -65,15 +65,25 @@
             </div>
         </div>
 
-        @if($order->payment_method == 'transfer' && $order->receiptQrs->count() > 0)
+        @if($order->payment_method == 'transfer')
         <div class="card mb-4">
             <div class="card-header">
-                <h5>Biên lai thanh toán</h5>
+                <h5>Thông tin chuyển khoản</h5>
             </div>
             <div class="card-body">
-                @foreach($order->receiptQrs as $receipt)
-                    <img src="{{ $receipt->image }}" alt="Receipt" style="max-width: 100%; height: auto; margin-bottom: 10px;">
-                @endforeach
+                @php
+                    $qrContent = 'Mã đơn hàng: ' . $order->id;
+                    $amount = intval($order->total_amount);
+                    $bankCode = config('sepay.bank_code');
+                    $accountNumber = config('sepay.account_number');
+                    $qrBaseUrl = config('sepay.qr_base_url');
+                    $qrTemplate = config('sepay.qr_template', 'print');
+                    $qrDownload = config('sepay.qr_download', '0');
+                    $qrUrl = "{$qrBaseUrl}?acc={$accountNumber}&bank={$bankCode}&amount={$amount}&des=" . urlencode($qrContent) . "&template={$qrTemplate}&download={$qrDownload}";
+                @endphp
+                <img src="{{ $qrUrl }}" alt="VietQR" style="max-width: 100%; height: auto;">
+                <p><strong>Nội dung chuyển khoản:</strong> {{ $qrContent }}</p>
+                <p><strong>Số tiền:</strong> {{ number_format($order->total_amount, 0, ',', '.') }} VND</p>
             </div>
         </div>
         @endif

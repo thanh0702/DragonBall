@@ -79,7 +79,7 @@
                     </div>
                 @endif
 
-                @if($order->status == 'pending')
+                @if(in_array($order->status, ['pending', 'paid']))
                     <div class="row mt-3">
                         <div class="col-12 text-center">
                             <form method="POST" action="{{ route('admin.sales.order.complete', $order->_id) }}" class="d-inline">
