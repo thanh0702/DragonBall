@@ -33,7 +33,7 @@ RUN sed -i 's|/var/www/html|/var/www/html/public|g' /etc/apache2/sites-available
 RUN rm -rf public/storage && ln -s ../storage/app/public public/storage
 
 # 6. Cài đặt các dependency PHP của Laravel
-RUN composer install --no-dev --optimize-autoloader --no-scripts --ignore-platform-reqs
+RUN composer install --optimize-autoloader --no-scripts --ignore-platform-reqs
 
 # 7. Cấp quyền cho Laravel storage và cache
 RUN chown -R www-data:www-data /var/www/html/storage /var/www/html/bootstrap/cache
