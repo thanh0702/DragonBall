@@ -167,15 +167,6 @@
                     <i class="bi bi-arrow-left"></i> Back to Orders
                 </a>
                 @if($order->status == 'pending')
-                    @if($order->payment_method === 'transfer')
-                        <form method="POST" action="{{ route('account.order.markAsPaid', $order) }}" class="d-inline me-2">
-                            @csrf
-                            @method('PUT')
-                            <button type="submit" class="btn btn-success" onclick="return confirm('Are you sure you want to mark this order as paid?')">
-                                <i class="bi bi-check-circle"></i> Đã thanh toán
-                            </button>
-                        </form>
-                    @endif
                     <form method="POST" action="{{ route('account.order.cancel', $order) }}" class="d-inline">
                         @csrf
                         @method('DELETE')
