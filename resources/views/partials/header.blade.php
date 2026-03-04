@@ -53,8 +53,8 @@
                     <li class="nav-item"><a class="nav-link" href="/">HOME</a></li>
                     <li class="nav-item"><a class="nav-link" href="/shop">SHOP</a></li>
                     <li class="nav-item"><a class="nav-link" href="/cart">CART</a></li>
-                    <li class="nav-item"><a class="nav-link" href="/about">ABOUT</a></li>
-                    <li class="nav-item"><a class="nav-link" href="/contact">CONTACT</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ route('about') }}">ABOUT</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ route('contact') }}">CONTACT</a></li>
                     @if(Auth::check() && (Auth::user()->isAdmin() || Auth::user()->isEmployee()))
                     <li class="nav-item"><a class="nav-link" href="{{ Auth::user()->isAdmin() ? route('admin.dashboard') : route('admin.sales') }}">ADMIN</a></li>
                     @endif

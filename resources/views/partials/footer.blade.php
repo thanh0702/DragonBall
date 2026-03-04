@@ -16,7 +16,8 @@
                 <ul style="list-style: none; padding: 0;">
                     <li style="margin-bottom: 10px;"><a href="{{ route('home') }}" style="color: #e0e0e0; text-decoration: none;">Home</a></li>
                     <li style="margin-bottom: 10px;"><a href="{{ route('shop') }}" style="color: #e0e0e0; text-decoration: none;">Shop</a></li>
-                    <li style="margin-bottom: 10px;"><a href="#" style="color: #e0e0e0; text-decoration: none;">Contact</a></li>
+                    <li style="margin-bottom: 10px;"><a href="{{ route('about') }}" style="color: #e0e0e0; text-decoration: none;">About</a></li>
+                    <li style="margin-bottom: 10px;"><a href="{{ route('contact') }}" style="color: #e0e0e0; text-decoration: none;">Contact</a></li>
                     <li style="margin-bottom: 10px;"><a href="#" style="color: #e0e0e0; text-decoration: none;">Privacy Policy</a></li>
                 </ul>
             </div>

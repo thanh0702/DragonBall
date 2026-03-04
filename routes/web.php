@@ -22,6 +22,8 @@ Route::get('/test-mongo', function () {
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/shop', [HomeController::class, 'shop'])->name('shop');
+Route::view('/about', 'about')->name('about');
+Route::view('/contact', 'contact')->name('contact');
 Route::get('/search', [HomeController::class, 'search'])->name('search');
 Route::get('/category/{slug}', [HomeController::class, 'showCategory'])->name('category.show');
 Route::get('/product/{slug}', [HomeController::class, 'showProduct'])->name('product.show');
