@@ -72,6 +72,23 @@
             box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
         }
 
+        .home-banner-inner {
+            min-height: 250px;
+        }
+        .home-banner-image {
+            width: 100%;
+            height: 520px;
+            object-fit: cover;
+            object-position: center;
+        }
+        @media (max-width: 767.98px) {
+            .home-banner-image {
+                height: 72vh;
+                min-height: 420px;
+                max-height: 780px;
+            }
+        }
+
         /* Chatbot Styles */
         .chatbot-icon {
             position: fixed;
@@ -200,15 +217,15 @@
 
     @if($banners->count() > 0)
     <div id="bannerCarousel" class="carousel slide" data-bs-ride="carousel">
-        <div class="carousel-inner" style="min-height: 250px;">
+        <div class="carousel-inner home-banner-inner">
             @foreach ($banners as $index => $banner)
                 <div class="carousel-item @if($index == 0) active @endif">
                     @if($banner->link)
                         <a href="{{ $banner->link }}">
-                            <img src="{{ $banner->image }}" class="d-block w-100" alt="Banner {{ $index + 1 }}">
+                            <img src="{{ $banner->image }}" class="d-block w-100 home-banner-image" alt="Banner {{ $index + 1 }}">
                         </a>
                     @else
-                        <img src="{{ $banner->image }}" class="d-block w-100" alt="Banner {{ $index + 1 }}">
+                        <img src="{{ $banner->image }}" class="d-block w-100 home-banner-image" alt="Banner {{ $index + 1 }}">
                     @endif
                 </div>
             @endforeach
