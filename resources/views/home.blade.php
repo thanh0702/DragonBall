@@ -87,6 +87,27 @@
                 min-height: 420px;
                 max-height: 780px;
             }
+            .home-feature-box {
+                min-height: 0 !important;
+                margin-top: 12px !important;
+                padding-top: 12px !important;
+                padding-bottom: 12px !important;
+            }
+            .home-feature-box .col-6 {
+                margin-bottom: 8px !important;
+            }
+            .home-feature-box h5 {
+                font-size: 0.8rem;
+                margin-top: 0.4rem !important;
+                margin-bottom: 0.35rem;
+            }
+            .home-feature-box p {
+                font-size: 0.75rem;
+                line-height: 1.25;
+            }
+            .home-feature-box i {
+                font-size: 1.35rem !important;
+            }
         }
 
         /* Chatbot Styles */
@@ -241,7 +262,7 @@
     </div>
     
     
-    <div class="container py-4" style="background-color: #4a0b0b; color: white; min-height: 200px; margin: 20px auto 0 auto; max-width: 1140px;">
+    <div class="container py-4 home-feature-box" style="background-color: #4a0b0b; color: white; min-height: 200px; margin: 20px auto 0 auto; max-width: 1140px;">
         <div class="row text-center align-items-center">
             <div class="col-6 col-md-3 mb-3">
                 <i class="bi bi-truck" style="font-size: 2rem;"></i>

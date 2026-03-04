@@ -58,16 +58,24 @@
             color: white !important;
             position: relative;
         }
+        .mobile-menu-toggle {
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            color: white;
+            padding: 0.2rem 0.45rem;
+            margin-left: 6px;
+            line-height: 1;
+        }
         .mobile-nav-links a {
             color: white;
             text-decoration: none;
             font-size: 0.85rem;
-            margin-right: 12px;
-            white-space: nowrap;
+            display: block;
+            padding: 8px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.12);
         }
         @media (max-width: 991.98px) {
             body {
-                padding-top: 120px;
+                padding-top: 108px;
             }
         }
     </style>
@@ -112,9 +120,12 @@
                     </span>
                     @endif
                 </a>
+                <button class="btn mobile-menu-toggle" type="button" data-bs-toggle="collapse" data-bs-target="#mobileNavMenu" aria-controls="mobileNavMenu" aria-expanded="false" aria-label="Toggle navigation">
+                    <i class="bi bi-list" style="font-size: 1rem;"></i>
+                </button>
             </div>
 
-            <div class="d-lg-none w-100 mt-2 mobile-nav-links" style="overflow-x: auto;">
+            <div id="mobileNavMenu" class="collapse d-lg-none w-100 mt-2 mobile-nav-links">
                 <a href="{{ route('home') }}">HOME</a>
                 <a href="{{ route('shop') }}">SHOP</a>
                 <a href="/cart">CART</a>
