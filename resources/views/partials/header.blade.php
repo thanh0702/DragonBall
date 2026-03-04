@@ -85,14 +85,9 @@
                 <a class="navbar-brand d-flex align-items-center m-0" href="{{ route('home') }}">
                     <img src="{{ asset('images/logo.png') }}" alt="Logo" class="mobile-logo" />
                 </a>
-                <form method="GET" action="{{ route('search') }}" class="d-flex mobile-search-form">
-                    <div class="input-group input-group-sm">
-                        <input type="text" name="q" class="form-control mobile-search-input" placeholder="Tìm kiếm..." required>
-                        <button type="submit" class="btn btn-outline-light" title="Search">
-                            <i class="bi bi-search"></i>
-                        </button>
-                    </div>
-                </form>
+                <button class="btn mobile-icon-link" type="button" title="Search" data-bs-toggle="modal" data-bs-target="#mobileSearchModal">
+                    <i class="bi bi-search" style="font-size: 1.1rem;"></i>
+                </button>
                 @if(Auth::check())
                 <a class="mobile-icon-link" href="/account" title="Account">
                     <i class="bi bi-person" style="font-size: 1.1rem;"></i>
@@ -134,6 +129,27 @@
                 @if(Auth::check() && (Auth::user()->isAdmin() || Auth::user()->isEmployee()))
                 <a href="{{ Auth::user()->isAdmin() ? route('admin.dashboard') : route('admin.sales') }}">ADMIN</a>
                 @endif
+            </div>
+
+            <div class="modal fade d-lg-none" id="mobileSearchModal" tabindex="-1" aria-labelledby="mobileSearchModalLabel" aria-hidden="true">
+                <div class="modal-dialog modal-dialog-centered">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title" id="mobileSearchModalLabel">Tìm kiếm sản phẩm</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body">
+                            <form method="GET" action="{{ route('search') }}" class="d-flex">
+                                <div class="input-group">
+                                    <input id="mobileSearchInput" type="text" name="q" class="form-control" placeholder="Nhập tên sản phẩm..." required>
+                                    <button type="submit" class="btn btn-dark">
+                                        <i class="bi bi-search"></i>
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
             </div>
 
             <div class="d-none d-lg-flex align-items-center w-100">
@@ -249,6 +265,16 @@ window.onscroll = function() {
 scrollToTopBtn.addEventListener("click", function() {
     window.scrollTo({top: 0, behavior: 'smooth'});
 });
+
+const mobileSearchModal = document.getElementById('mobileSearchModal');
+if (mobileSearchModal) {
+    mobileSearchModal.addEventListener('shown.bs.modal', function () {
+        const mobileSearchInput = document.getElementById('mobileSearchInput');
+        if (mobileSearchInput) {
+            mobileSearchInput.focus();
+        }
+    });
+}
 </script>
 
 </header>
