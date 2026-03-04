@@ -39,7 +39,7 @@
             filter: brightness(0) invert(1);
         }
         .mobile-logo {
-            width: 120px;
+            width: 108px;
             height: auto;
         }
         .desktop-logo {
@@ -54,15 +54,22 @@
             min-width: 0;
         }
         .mobile-icon-link {
-            padding: 0.25rem 0.35rem;
+            padding: 0.3rem;
             color: white !important;
             position: relative;
+            line-height: 1;
+        }
+        .mobile-actions {
+            display: flex;
+            align-items: center;
+            margin-left: auto;
+            gap: 2px;
         }
         .mobile-menu-toggle {
             border: 1px solid rgba(255, 255, 255, 0.35);
             color: white;
-            padding: 0.2rem 0.45rem;
-            margin-left: 6px;
+            padding: 0.22rem 0.42rem;
+            margin-left: 2px;
             line-height: 1;
         }
         .mobile-nav-links a {
@@ -85,39 +92,41 @@
                 <a class="navbar-brand d-flex align-items-center m-0" href="{{ route('home') }}">
                     <img src="{{ asset('images/logo.png') }}" alt="Logo" class="mobile-logo" />
                 </a>
-                <button class="btn mobile-icon-link" type="button" title="Search" data-bs-toggle="modal" data-bs-target="#mobileSearchModal">
-                    <i class="bi bi-search" style="font-size: 1.1rem;"></i>
-                </button>
-                @if(Auth::check())
-                <a class="mobile-icon-link" href="/account" title="Account">
-                    <i class="bi bi-person" style="font-size: 1.1rem;"></i>
-                </a>
-                @else
-                <a class="mobile-icon-link" href="{{ route('login') }}" title="Account">
-                    <i class="bi bi-person" style="font-size: 1.1rem;"></i>
-                </a>
-                @endif
-                <a class="mobile-icon-link" href="{{ route('wishlist.show') }}" title="Wishlist">
-                    <i class="bi bi-heart" style="font-size: 1.1rem;"></i>
-                    @if($wishlistCount > 0)
-                    <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger text-white">
-                        <span class="wishlist-count">{{ $wishlistCount }}</span>
-                        <span class="visually-hidden">items in wishlist</span>
-                    </span>
+                <div class="mobile-actions">
+                    <button class="btn mobile-icon-link" type="button" title="Search" data-bs-toggle="modal" data-bs-target="#mobileSearchModal">
+                        <i class="bi bi-search" style="font-size: 1.1rem;"></i>
+                    </button>
+                    @if(Auth::check())
+                    <a class="mobile-icon-link" href="/account" title="Account">
+                        <i class="bi bi-person" style="font-size: 1.1rem;"></i>
+                    </a>
+                    @else
+                    <a class="mobile-icon-link" href="{{ route('login') }}" title="Account">
+                        <i class="bi bi-person" style="font-size: 1.1rem;"></i>
+                    </a>
                     @endif
-                </a>
-                <a class="mobile-icon-link" href="/cart" title="Cart">
-                    <i class="bi bi-bag" style="font-size: 1.1rem;"></i>
-                    @if($cartCount > 0)
-                    <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-warning text-dark">
-                        {{ $cartCount }}
-                        <span class="visually-hidden">items in cart</span>
-                    </span>
-                    @endif
-                </a>
-                <button class="btn mobile-menu-toggle" type="button" data-bs-toggle="collapse" data-bs-target="#mobileNavMenu" aria-controls="mobileNavMenu" aria-expanded="false" aria-label="Toggle navigation">
-                    <i class="bi bi-list" style="font-size: 1rem;"></i>
-                </button>
+                    <a class="mobile-icon-link" href="{{ route('wishlist.show') }}" title="Wishlist">
+                        <i class="bi bi-heart" style="font-size: 1.1rem;"></i>
+                        @if($wishlistCount > 0)
+                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger text-white">
+                            <span class="wishlist-count">{{ $wishlistCount }}</span>
+                            <span class="visually-hidden">items in wishlist</span>
+                        </span>
+                        @endif
+                    </a>
+                    <a class="mobile-icon-link" href="/cart" title="Cart">
+                        <i class="bi bi-bag" style="font-size: 1.1rem;"></i>
+                        @if($cartCount > 0)
+                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-warning text-dark">
+                            {{ $cartCount }}
+                            <span class="visually-hidden">items in cart</span>
+                        </span>
+                        @endif
+                    </a>
+                    <button class="btn mobile-menu-toggle" type="button" data-bs-toggle="collapse" data-bs-target="#mobileNavMenu" aria-controls="mobileNavMenu" aria-expanded="false" aria-label="Toggle navigation">
+                        <i class="bi bi-list" style="font-size: 1rem;"></i>
+                    </button>
+                </div>
             </div>
 
             <div id="mobileNavMenu" class="collapse d-lg-none w-100 mt-2 mobile-nav-links">
@@ -266,15 +275,6 @@ scrollToTopBtn.addEventListener("click", function() {
     window.scrollTo({top: 0, behavior: 'smooth'});
 });
 
-const mobileSearchModal = document.getElementById('mobileSearchModal');
-if (mobileSearchModal) {
-    mobileSearchModal.addEventListener('shown.bs.modal', function () {
-        const mobileSearchInput = document.getElementById('mobileSearchInput');
-        if (mobileSearchInput) {
-            mobileSearchInput.focus();
-        }
-    });
-}
 </script>
 
 </header>
