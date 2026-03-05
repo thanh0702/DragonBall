@@ -7,18 +7,87 @@
     <title>Giỏ hàng - Shop Thời Trang</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" />
+    <style>
+        .cart-table td,
+        .cart-table th {
+            vertical-align: middle;
+        }
+        .cart-summary-mobile {
+            display: none;
+        }
+        @media (max-width: 767.98px) {
+            .cart-page-title {
+                font-size: 1.4rem;
+                margin-bottom: 1rem !important;
+            }
+            .cart-table thead,
+            .cart-table tfoot {
+                display: none;
+            }
+            .cart-table,
+            .cart-table tbody,
+            .cart-table tr,
+            .cart-table td {
+                display: block;
+                width: 100%;
+            }
+            .cart-table tr {
+                border: 1px solid #e5e5e5;
+                border-radius: 10px;
+                padding: 10px;
+                margin-bottom: 10px;
+            }
+            .cart-table td {
+                border: 0 !important;
+                padding: 0.35rem 0;
+            }
+            .cart-table td::before {
+                content: attr(data-label);
+                display: block;
+                font-size: 0.8rem;
+                font-weight: 600;
+                color: #6c757d;
+                margin-bottom: 2px;
+            }
+            .product-cell .d-flex {
+                align-items: flex-start !important;
+            }
+            .product-cell img.img-thumbnail {
+                width: 64px !important;
+                height: 64px !important;
+                margin-right: 10px !important;
+            }
+            .cart-table .input-group {
+                width: 120px !important;
+            }
+            .cart-summary-mobile {
+                display: block;
+                text-align: right;
+            }
+            .cart-actions {
+                text-align: initial !important;
+            }
+            .cart-actions .btn {
+                width: 100%;
+                margin: 0 0 8px 0 !important;
+            }
+            .cart-actions .btn:last-child {
+                margin-bottom: 0 !important;
+            }
+        }
+    </style>
 </head>
 <body>
     @include('partials.header')
 
     <div class="container my-5">
-        <h1 class="text-center mb-4">Giỏ hàng của bạn</h1>
+        <h1 class="text-center mb-4 cart-page-title">Giỏ hàng của bạn</h1>
         @if(session('success'))
         <div class="alert alert-success">{{ session('success') }}</div>
         @endif
         @if($cartItems->count() > 0)
         <div class="table-responsive">
-            <table class="table table-bordered">
+            <table class="table table-bordered cart-table">
                 <thead class="table-dark">
                     <tr>
                         <th>Sản phẩm</th>
@@ -32,7 +101,7 @@
                     @php $total = 0; @endphp
                     @foreach($cartItems as $item)
                     <tr>
-                        <td>
+                        <td data-label="Sản phẩm" class="product-cell">
                             <div class="d-flex align-items-center">
                                 @if ($item->product->images && is_array($item->product->images) && count($item->product->images) > 0)
                                 <img src="{{ $item->product->images[0] }}" alt="{{ $item->product->name }}" class="img-thumbnail me-3" style="width: 80px; height: 80px;">
@@ -47,16 +116,16 @@
                                 </div>
                             </div>
                         </td>
-                        <td class="item-price" data-price="{{ $item->product->price }}">{{ number_format($item->product->price, 0, ',', '.') }} VND</td>
-                        <td>
+                        <td data-label="Giá" class="item-price" data-price="{{ $item->product->price }}">{{ number_format($item->product->price, 0, ',', '.') }} VND</td>
+                        <td data-label="Số lượng">
                             <div class="input-group" style="width: 120px;">
                                 <button class="btn btn-outline-secondary btn-sm quantity-btn" type="button" data-cart-item-id="{{ $item->id }}" data-delta="-1">-</button>
                                 <input type="number" class="form-control text-center quantity-input" id="quantity-{{ $item->id }}" value="{{ $item->quantity }}" min="1" data-cart-item-id="{{ $item->id }}">
                                 <button class="btn btn-outline-secondary btn-sm quantity-btn" type="button" data-cart-item-id="{{ $item->id }}" data-delta="1">+</button>
                             </div>
                         </td>
-                        <td class="item-total" data-item-id="{{ $item->id }}">{{ number_format($item->product->price * $item->quantity, 0, ',', '.') }} VND</td>
-                        <td>
+                        <td data-label="Tổng" class="item-total" data-item-id="{{ $item->id }}">{{ number_format($item->product->price * $item->quantity, 0, ',', '.') }} VND</td>
+                        <td data-label="Hành động">
                             <form action="{{ route('cart.delete') }}" method="POST" class="d-inline">
                                 @csrf
                                 <input type="hidden" name="cart_item_id" value="{{ $item->id }}">
@@ -72,13 +141,17 @@
                 <tfoot>
                     <tr>
                         <td colspan="3" class="text-end fw-bold">Tổng cộng:</td>
-                        <td class="fw-bold" id="cart-total">{{ number_format($total, 0, ',', '.') }} VND</td>
+                        <td class="fw-bold cart-total-value" id="cart-total">{{ number_format($total, 0, ',', '.') }} VND</td>
                         <td></td>
                     </tr>
                 </tfoot>
             </table>
         </div>
-        <div class="text-end">
+        <div class="cart-summary-mobile mb-3">
+            <span class="fw-bold">Tổng cộng: </span>
+            <span class="fw-bold cart-total-value" id="cart-total-mobile">{{ number_format($total, 0, ',', '.') }} VND</span>
+        </div>
+        <div class="text-end cart-actions">
             <a href="{{ route('home') }}" class="btn btn-secondary me-2">Tiếp tục mua sắm</a>
             <a href="{{ route('checkout') }}" class="btn btn-success btn-lg">
                 <i class="bi bi-credit-card"></i> Thanh toán
@@ -154,11 +227,15 @@
 
         function updateTotals(updatedItemId, newItemTotal, newCartTotal) {
             // Update the specific item total
-            const itemTotalCell = document.querySelector(`.item-total[data-item-id="${updatedItemId}"]`);
-            itemTotalCell.textContent = new Intl.NumberFormat('vi-VN').format(newItemTotal) + ' VND';
+            const itemTotalCells = document.querySelectorAll(`.item-total[data-item-id="${updatedItemId}"]`);
+            itemTotalCells.forEach(cell => {
+                cell.textContent = new Intl.NumberFormat('vi-VN').format(newItemTotal) + ' VND';
+            });
 
-            // Update overall total
-            document.getElementById('cart-total').textContent = new Intl.NumberFormat('vi-VN').format(newCartTotal) + ' VND';
+            // Update overall totals (desktop + mobile)
+            document.querySelectorAll('.cart-total-value').forEach(totalEl => {
+                totalEl.textContent = new Intl.NumberFormat('vi-VN').format(newCartTotal) + ' VND';
+            });
         }
 
         function checkout() {
