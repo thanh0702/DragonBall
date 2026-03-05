@@ -7,6 +7,9 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" />
     <style>
+        .account-layout {
+            display: flex;
+        }
         .sidebar {
             min-width: 200px;
             padding-top: 20px;
@@ -66,15 +69,94 @@
         .status-badge {
             font-size: 1.1em;
         }
+
+        @media (max-width: 767.98px) {
+            .account-layout {
+                flex-direction: column;
+                gap: 12px;
+            }
+            .sidebar {
+                min-width: 100%;
+                padding-top: 0;
+            }
+            .sidebar h2 {
+                font-size: 1rem;
+                padding-left: 0;
+                margin-bottom: 0.75rem;
+            }
+            .account-sidebar-links {
+                display: grid !important;
+                grid-template-columns: 1fr 1fr;
+                gap: 8px;
+            }
+            .sidebar a {
+                padding: 8px 10px;
+                font-size: 0.8rem;
+                border: 1px solid #ddd;
+                border-radius: 6px;
+                text-align: center;
+            }
+            .sidebar a::after {
+                display: none;
+            }
+            .content {
+                padding: 8px 0;
+            }
+            .content.ps-4 {
+                padding-left: 0 !important;
+            }
+            .order-info {
+                padding: 12px;
+                margin-bottom: 12px;
+            }
+            .order-info h5 {
+                font-size: 1rem;
+            }
+            .order-info p {
+                font-size: 0.9rem;
+                margin-bottom: 0.45rem;
+            }
+            .status-badge {
+                font-size: 0.85rem;
+            }
+            .product-card {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 10px;
+                margin-bottom: 10px;
+            }
+            .product-image {
+                width: 68px;
+                height: 68px;
+                margin-right: 0;
+                margin-bottom: 8px;
+            }
+            .product-card h6 {
+                font-size: 0.95rem;
+            }
+            .product-card p {
+                font-size: 0.85rem;
+                margin-bottom: 0.3rem;
+            }
+            .order-actions {
+                flex-direction: column;
+                align-items: stretch !important;
+                gap: 10px;
+            }
+            .order-actions .btn,
+            .order-actions form {
+                width: 100%;
+            }
+        }
     </style>
 </head>
 <body>
     @include('partials.header')
 
-    <div class="container my-4 d-flex">
+    <div class="container my-4 account-layout">
         <nav class="sidebar d-flex flex-column">
             <h2>MY ACCOUNT</h2>
-            <div class="d-flex flex-column mb-3">
+            <div class="d-flex flex-column mb-3 account-sidebar-links">
                 <a href="{{ route('account') }}" class="mb-2">DASHBOARD</a>
                 <a href="{{ route('account.orders') }}" class="mb-2">ORDERS</a>
                 <a href="{{ route('account.details') }}" class="mb-2">ACCOUNT DETAILS</a>
@@ -162,7 +244,7 @@
                 </div>
             @endforeach
 
-            <div class="d-flex justify-content-between align-items-center mt-4">
+            <div class="d-flex justify-content-between align-items-center mt-4 order-actions">
                 <a href="{{ route('account.orders') }}" class="btn btn-secondary">
                     <i class="bi bi-arrow-left"></i> Back to Orders
                 </a>
