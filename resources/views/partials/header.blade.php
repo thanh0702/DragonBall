@@ -1,7 +1,7 @@
 <header>
     <style>
         body {
-            padding-top: 100px;
+            padding-top: 0;
         }
         .navbar-nav .nav-link {
             position: relative;
@@ -79,11 +79,6 @@
             display: block;
             padding: 8px 0;
             border-top: 1px solid rgba(255, 255, 255, 0.12);
-        }
-        @media (max-width: 991.98px) {
-            body {
-                padding-top: 108px;
-            }
         }
     </style>
     <nav class="navbar navbar-expand-lg navbar-dark border-bottom py-3 sticky-header">
@@ -260,6 +255,26 @@
 <script>
 // Lấy button
 const scrollToTopBtn = document.getElementById("scrollToTopBtn");
+
+const stickyHeader = document.querySelector('.sticky-header');
+
+function applyHeaderOffset() {
+    if (!stickyHeader) {
+        return;
+    }
+    const headerHeight = stickyHeader.offsetHeight;
+    document.body.style.paddingTop = `${headerHeight}px`;
+}
+
+applyHeaderOffset();
+window.addEventListener('load', applyHeaderOffset);
+window.addEventListener('resize', applyHeaderOffset);
+
+const mobileNavMenu = document.getElementById('mobileNavMenu');
+if (mobileNavMenu) {
+    mobileNavMenu.addEventListener('shown.bs.collapse', applyHeaderOffset);
+    mobileNavMenu.addEventListener('hidden.bs.collapse', applyHeaderOffset);
+}
 
 // Hiện nút khi scroll xuống 100px
 window.onscroll = function() {
