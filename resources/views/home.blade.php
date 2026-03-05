@@ -108,6 +108,40 @@
             .home-feature-box i {
                 font-size: 1.35rem !important;
             }
+
+            .category-products-row {
+                display: flex;
+                flex-wrap: nowrap;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: thin;
+                padding-bottom: 8px;
+            }
+            .category-products-row > .col {
+                flex: 0 0 62%;
+                max-width: 62%;
+            }
+            .category-products-row .product-card .card-body {
+                font-size: 13px;
+                padding: 0.6rem;
+            }
+            .category-products-row .product-card .card-title {
+                font-size: 14px;
+            }
+            .category-products-row .product-image-container .card-img-top {
+                height: 165px;
+                object-fit: cover;
+            }
+            .category-products-row .badge {
+                font-size: 0.65rem;
+            }
+            .category-products-row .wishlist-btn i {
+                font-size: 1.1rem !important;
+            }
+            .category-products-row .product-detail-btn {
+                padding: 4px 10px;
+                font-size: 0.8rem;
+            }
         }
 
         /* Chatbot Styles */
@@ -294,7 +328,7 @@
     @foreach ($categories as $category)
     <div class="container my-5">
         <h2 class="text-center mb-4"><a href="{{ route('category.show', $category->slug) }}" class="text-decoration-none fw-bold text-dark">{{ $category->name }}</a></h2>
-        <div class="row row-cols-1 row-cols-md-5 g-4">
+        <div class="row row-cols-1 row-cols-md-5 g-4 category-products-row">
             @foreach ($category->products->take(10) as $product)
             <div class="col">
                 <div class="card h-100 position-relative product-card">
