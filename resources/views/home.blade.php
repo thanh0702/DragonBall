@@ -77,14 +77,14 @@
         }
         .home-banner-image {
             width: 100%;
-            height: 520px;
+            height: 550px;
             object-fit: cover;
             object-position: center;
         }
         @media (max-width: 767.98px) {
             .home-banner-image {
                 height: 72vh;
-                min-height: 520px;
+                min-height: 420px;
                 max-height: 780px;
             }
             .home-feature-box {
