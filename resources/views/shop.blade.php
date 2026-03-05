@@ -61,15 +61,66 @@
             -webkit-box-orient: vertical;
             overflow: hidden;
         }
+        @media (max-width: 767.98px) {
+            .shop-title {
+                font-size: 1.35rem;
+                margin-bottom: 1rem !important;
+            }
+            .shop-filter-toggle {
+                width: 100%;
+                margin-bottom: 0.75rem;
+            }
+            .shop-filters .card {
+                margin-bottom: 0.75rem !important;
+            }
+            .shop-filters .card h5 {
+                font-size: 1rem;
+                margin-bottom: 0.6rem;
+            }
+            .shop-filters .form-check-label,
+            .shop-filters .form-check-input {
+                font-size: 0.9rem;
+            }
+            .shop-products-grid {
+                --bs-gutter-x: 0.6rem;
+                --bs-gutter-y: 0.6rem;
+            }
+            .shop-products-grid .card-body {
+                padding: 0.65rem;
+            }
+            .shop-products-grid .card-title {
+                font-size: 0.9rem;
+                margin-bottom: 0.35rem;
+            }
+            .shop-products-grid .card-text {
+                font-size: 0.8rem;
+                margin-bottom: 0.35rem;
+            }
+            .shop-products-grid .product-image-container .card-img-top {
+                height: 150px;
+                object-fit: cover;
+            }
+            .shop-products-grid .product-detail-btn {
+                font-size: 0.78rem;
+                padding: 4px 8px;
+            }
+            .pagination .page-link {
+                padding: 0.35rem 0.6rem;
+                font-size: 0.85rem;
+            }
+        }
     </style>
 </head>
 <body>
     @include('partials.header')
 
     <div class="container my-5">
-        <h2 class="text-center mb-4">Shop</h2>
+        <h2 class="text-center mb-4 shop-title">Shop</h2>
+        <button class="btn btn-outline-dark d-md-none shop-filter-toggle" type="button" data-bs-toggle="collapse" data-bs-target="#shopFilters" aria-expanded="false" aria-controls="shopFilters">
+            <i class="bi bi-sliders"></i> Sắp xếp & Danh mục
+        </button>
         <div class="row">
-            <div class="col-md-3">
+            <div class="col-md-3 collapse d-md-block shop-filters" id="shopFilters">
                 <div class="card p-3 mb-4">
                     <h5>Sắp xếp</h5>
                     <form method="GET" action="{{ route('shop') }}">
@@ -127,7 +178,7 @@
                 </div>
             </div>
             <div class="col-md-9">
-                <div class="row row-cols-1 row-cols-md-4 g-4">
+                <div class="row row-cols-2 row-cols-md-4 g-4 shop-products-grid">
                     @foreach ($products as $product)
                     <div class="col">
                         <div class="card h-100 position-relative product-card">
