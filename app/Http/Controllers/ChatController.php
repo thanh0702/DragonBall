@@ -37,15 +37,30 @@ class ChatController extends Controller
             /* =========================
              * 3. TÌM SẢN PHẨM NẾU KHÁCH NHẬP TÊN CỤ THỂ
              * ========================= */
-            $userMessage = $request->message;
+             $userMessage = trim($request->message);
             $foundProduct = null;
             
-            foreach ($products as $product) {
-                // Tìm sản phẩm có tên trùng hoặc gần trùng
-                if (stripos($product->name, trim($userMessage)) !== false || 
-                    stripos($userMessage, trim($product->name)) !== false) {
-                    $foundProduct = $product;
-                    break;
+            // Nếu khách gửi URL /product/{slug}, ưu tiên tìm theo slug
+            if (preg_match('/\/product\/([a-z0-9\-]+)/i', $userMessage, $matches)) {
+                $slug = strtolower($matches[1]);
+
+                $foundProduct = Product::with(['category', 'warehouseStocks'])
+                    ->where('slug', $slug)
+                    ->first();
+
+                if ($foundProduct) {
+                    $foundProduct->total_stock = $foundProduct->warehouseStocks->sum('quantity');
+                }
+            }
+
+            if (!$foundProduct) {
+                foreach ($products as $product) {
+                    // Tìm sản phẩm có tên trùng hoặc gần trùng
+                    if (stripos($product->name, $userMessage) !== false || 
+                        stripos($userMessage, trim($product->name)) !== false) {
+                        $foundProduct = $product;
+                        break;
+                    }
                 }
             }
 
