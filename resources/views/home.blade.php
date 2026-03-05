@@ -84,7 +84,7 @@
         @media (max-width: 767.98px) {
             .home-banner-image {
                 height: 72vh;
-                min-height: 420px;
+                min-height: 520px;
                 max-height: 780px;
             }
             .home-feature-box {
